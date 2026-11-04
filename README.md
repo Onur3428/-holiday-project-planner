@@ -1,0 +1,2 @@
+#  holiday-project-planner
+🚀 Features Interactive Questionnaire: A step-by-step, engaging survey to understand the user's budget, travel style (adventure vs. relaxation), and climate preferences.  Smart Destination Matching: A custom algorithm that matches user inputs to the most suitable travel destinations.  AI-Generated Itineraries: Integration with AI (OpenAI/Gemini) to create personalized, day-by-day vacation plans.  Responsive UI: A clean, modern interface that beautifully displays destination cards, hotel options, and travel routes.
