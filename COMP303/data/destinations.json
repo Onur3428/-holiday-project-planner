@@ -1,0 +1,1996 @@
+{
+  "destinations": [
+    {
+      "id": "istanbul",
+      "city": "Istanbul",
+      "country": "Turkey",
+      "name": "Istanbul, Turkey",
+      "descriptor": "Culture · Bazaars · Bosphorus",
+      "vibes": [
+        "cultural",
+        "food"
+      ],
+      "related_vibes": [
+        "relaxing"
+      ],
+      "best_seasons": [
+        "spring",
+        "autumn"
+      ],
+      "budget_fit": [
+        2,
+        3
+      ],
+      "base_score": 100,
+      "date_windows": {
+        "spring": {
+          "range": "Apr 12 – Apr 19",
+          "note": "7 days · Tulip Festival season",
+          "weather": "Mild 16–20°C weather",
+          "reason": "Fewer summer crowds · 8.8/10 experience score",
+          "context": "Tulip Festival season, mild 16–20°C weather, fewer summer crowds"
+        },
+        "summer": {
+          "range": "Jun 14 – Jun 21",
+          "note": "7 days · Long Bosphorus evenings",
+          "weather": "Warm 27°C days",
+          "reason": "Busier waterfronts · 8.1/10 experience score",
+          "context": "long Bosphorus evenings, warm 27°C days, busier waterfronts"
+        },
+        "autumn": {
+          "range": "Sep 20 – Sep 27",
+          "note": "7 days · Golden light and harvest",
+          "weather": "Pleasant 21°C weather",
+          "reason": "Moderate crowds · 8.6/10 experience score",
+          "context": "golden light and harvest, pleasant 21°C weather, moderate crowds"
+        },
+        "winter": {
+          "range": "Jan 11 – Jan 18",
+          "note": "7 days · Quiet museums and cafés",
+          "weather": "Cool 9°C weather",
+          "reason": "Lowest crowds · 7.9/10 experience score",
+          "context": "quiet museums and cafés, cool 9°C weather, lowest crowds"
+        },
+        "flexible": {
+          "range": "Apr 12 – Apr 19",
+          "note": "7 days · Best-value tulip window",
+          "weather": "Mild 16–20°C weather",
+          "reason": "Fewer summer crowds · 8.8/10 experience score",
+          "context": "tulip season, mild 16–20°C weather, fewer summer crowds"
+        }
+      },
+      "hotels": [
+        {
+          "name": "Four Seasons Sultanahmet",
+          "neighborhood": "Sultanahmet",
+          "price": 285,
+          "rating": "4.9"
+        },
+        {
+          "name": "Karaköy Port Hotel",
+          "neighborhood": "Karaköy",
+          "price": 198,
+          "rating": "4.7"
+        },
+        {
+          "name": "Bebek Palace",
+          "neighborhood": "Bebek",
+          "price": 340,
+          "rating": "4.8"
+        }
+      ],
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Historic Peninsula & Bazaars",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:00 AM",
+              "activity": "Hagia Sophia & Blue Mosque",
+              "detail": "Landmarks, domes, and quiet courtyards"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "01:30 PM",
+              "activity": "Grand Bazaar & Süleymaniye",
+              "detail": "Spices, textiles, and a mosque viewpoint"
+            },
+            {
+              "period": "EVENING",
+              "time": "06:30 PM",
+              "activity": "Gülhane Park dinner",
+              "detail": "Mezze plates and tulip-lit walkways"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "title": "Bosphorus Ferry & Karaköy",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:30 AM",
+              "activity": "Bosphorus public ferry",
+              "detail": "Waterfront palaces and gull-watching"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Karaköy galleries & Galata",
+              "detail": "Coffee roasters, art, and tower views"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Karaköy fish market",
+              "detail": "Seafood, pickles, and a rooftop tea"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "title": "Kadıköy Food Walk & Sunset Pier",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "10:00 AM",
+              "activity": "Kadıköy market",
+              "detail": "Olives, cheeses, and fresh simit"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:30 PM",
+              "activity": "Moda coastal walk",
+              "detail": "Bookshops, street art, and seaside cafés"
+            },
+            {
+              "period": "EVENING",
+              "time": "06:30 PM",
+              "activity": "Sunset at Kadıköy pier",
+              "detail": "Ferry lights, dessert, and people-watching"
+            }
+          ]
+        }
+      ],
+      "region": "Marmara, Turkey",
+      "currency": {
+        "name": "Turkish Lira",
+        "code": "TRY",
+        "symbol": "₺",
+        "daily_budget": {
+          "min": 1800,
+          "max": 4500,
+          "note": "per person / day, mid-range travel"
+        }
+      }
+    },
+    {
+      "id": "cappadocia",
+      "city": "Cappadocia (Göreme)",
+      "country": "Turkey",
+      "name": "Cappadocia (Göreme), Turkey",
+      "descriptor": "Valleys · Cave Stays · Balloons",
+      "vibes": [
+        "nature",
+        "cultural"
+      ],
+      "related_vibes": [
+        "food"
+      ],
+      "best_seasons": [
+        "spring",
+        "autumn"
+      ],
+      "budget_fit": [
+        1,
+        2
+      ],
+      "base_score": 94,
+      "date_windows": {
+        "spring": {
+          "range": "Apr 26 – May 03",
+          "note": "7 days · Wildflowers and mild hikes",
+          "weather": "Cool 17°C days",
+          "reason": "Shoulder-season crowds · 8.7/10 experience score",
+          "context": "wildflowers and mild hikes, cool 17°C days, shoulder-season crowds"
+        },
+        "summer": {
+          "range": "Jul 05 – Jul 12",
+          "note": "7 days · Early balloon launches",
+          "weather": "Warm 30°C, dry air",
+          "reason": "Peak season · 8.2/10 experience score",
+          "context": "early balloon launches, warm 30°C dry air, peak season"
+        },
+        "autumn": {
+          "range": "Oct 03 – Oct 10",
+          "note": "7 days · Golden valleys",
+          "weather": "Crisp 18°C weather",
+          "reason": "Lower crowd index · 8.9/10 experience score",
+          "context": "golden valleys, crisp 18°C weather, lower crowd index"
+        },
+        "winter": {
+          "range": "Jan 24 – Jan 31",
+          "note": "7 days · Quiet caves and snow",
+          "weather": "Cold 3°C mornings",
+          "reason": "Fewest visitors · 8.0/10 experience score",
+          "context": "quiet caves and snow, cold 3°C mornings, fewest visitors"
+        },
+        "flexible": {
+          "range": "Oct 03 – Oct 10",
+          "note": "7 days · Best-value valley window",
+          "weather": "Crisp 18°C weather",
+          "reason": "Lower crowd index · 8.9/10 experience score",
+          "context": "golden valleys, crisp 18°C weather, lower crowd index"
+        }
+      },
+      "hotels": [
+        {
+          "name": "Cave Valley Suites",
+          "neighborhood": "Göreme Centre",
+          "price": 118,
+          "rating": "4.8"
+        },
+        {
+          "name": "Uçhisar Stone House",
+          "neighborhood": "Uçhisar",
+          "price": 165,
+          "rating": "4.9"
+        },
+        {
+          "name": "Çavuşin Cave Rooms",
+          "neighborhood": "Çavuşin",
+          "price": 96,
+          "rating": "4.6"
+        }
+      ],
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Göreme & Open-Air Museum",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:00 AM",
+              "activity": "Göreme Open-Air Museum",
+              "detail": "Rock-cut churches and frescoes"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Uçhisar Castle & pottery",
+              "detail": "Valley panorama and a ceramic workshop"
+            },
+            {
+              "period": "EVENING",
+              "time": "06:30 PM",
+              "activity": "Sunset Point dinner",
+              "detail": "Almond trees and testi kebab"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "title": "Rose & Red Valleys",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "05:30 AM",
+              "activity": "Balloon launch viewing",
+              "detail": "Sunrise from the terrace"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:30 PM",
+              "activity": "Rose Valley hike",
+              "detail": "Fairy chimneys and church caves"
+            },
+            {
+              "period": "EVENING",
+              "time": "08:00 PM",
+              "activity": "Cave hotel stargazing",
+              "detail": "Quiet courtyard and local wine"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "title": "Underground City & Avanos",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:00 AM",
+              "activity": "Derinkuyu Underground City",
+              "detail": "Tunnels, stone doors, and history"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Avanos pottery",
+              "detail": "Kızılırmak river and wheel demo"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Return to Göreme",
+              "detail": "Farewell meze and mountain air"
+            }
+          ]
+        }
+      ],
+      "region": "Central Anatolia, Turkey",
+      "currency": {
+        "name": "Turkish Lira",
+        "code": "TRY",
+        "symbol": "₺",
+        "daily_budget": {
+          "min": 1500,
+          "max": 3600,
+          "note": "per person / day, mid-range travel"
+        }
+      }
+    },
+    {
+      "id": "antalya",
+      "city": "Antalya",
+      "country": "Turkey",
+      "name": "Antalya, Turkey",
+      "descriptor": "Coast · Old Town · Waterfalls",
+      "vibes": [
+        "relaxing",
+        "nature"
+      ],
+      "related_vibes": [
+        "food"
+      ],
+      "best_seasons": [
+        "summer",
+        "spring",
+        "autumn"
+      ],
+      "budget_fit": [
+        1,
+        2,
+        3
+      ],
+      "base_score": 92,
+      "date_windows": {
+        "spring": {
+          "range": "May 10 – May 17",
+          "note": "7 days · Wildflowers and warm sea",
+          "weather": "Mild 23°C days",
+          "reason": "Shoulder-season value · 8.5/10 experience score",
+          "context": "wildflowers and warm sea, mild 23°C days, shoulder-season value"
+        },
+        "summer": {
+          "range": "Jun 21 – Jun 28",
+          "note": "7 days · Long beach days",
+          "weather": "Hot 31°C and sunny",
+          "reason": "Busy coast · 8.3/10 experience score",
+          "context": "long beach days, hot 31°C sunshine, busy coast"
+        },
+        "autumn": {
+          "range": "Sep 14 – Sep 21",
+          "note": "7 days · Calm sea, softer light",
+          "weather": "Warm 26°C weather",
+          "reason": "Lower crowd index · 8.7/10 experience score",
+          "context": "calm sea and softer light, warm 26°C weather, lower crowd index"
+        },
+        "winter": {
+          "range": "Dec 19 – Dec 26",
+          "note": "7 days · Quiet old town",
+          "weather": "Cool 13°C days",
+          "reason": "Lowest crowds · 7.8/10 experience score",
+          "context": "quiet old town, cool 13°C days, lowest crowds"
+        },
+        "flexible": {
+          "range": "Sep 14 – Sep 21",
+          "note": "7 days · Best-value coast window",
+          "weather": "Warm 26°C weather",
+          "reason": "Lower crowd index · 8.7/10 experience score",
+          "context": "calm sea, warm 26°C weather, lower crowd index"
+        }
+      },
+      "hotels": [
+        {
+          "name": "Kaleiçi Garden Hotel",
+          "neighborhood": "Kaleiçi",
+          "price": 142,
+          "rating": "4.8"
+        },
+        {
+          "name": "Lara Beach Resort",
+          "neighborhood": "Lara",
+          "price": 265,
+          "rating": "4.7"
+        },
+        {
+          "name": "Konyaaltı Boutique",
+          "neighborhood": "Konyaaltı",
+          "price": 175,
+          "rating": "4.6"
+        }
+      ],
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Kaleiçi & Old Harbor",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:30 AM",
+              "activity": "Kaleiçi old streets",
+              "detail": "Hadrian's Gate, clock tower, cafés"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Antalya Museum & harbor",
+              "detail": "Roman finds and a marina walk"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Old harbor sunset",
+              "detail": "Piyaz, grilled fish, and tea"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "title": "Waterfalls & Lara Beach",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:00 AM",
+              "activity": "Düden Waterfalls",
+              "detail": "Upper falls and a cool canyon path"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:30 PM",
+              "activity": "Lara Beach",
+              "detail": "Swim, sand, and a shaded lounge"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:30 PM",
+              "activity": "Beachfront dinner",
+              "detail": "Meze, lahmacun, and sea breeze"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "title": "Aspendos & Perge",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:00 AM",
+              "activity": "Aspendos theatre",
+              "detail": "Roman stage and acoustic history"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Perge ruins",
+              "detail": "Colonnaded street and stadium"
+            },
+            {
+              "period": "EVENING",
+              "time": "06:30 PM",
+              "activity": "Return to Kaleiçi",
+              "detail": "Rooftop tea and a final stroll"
+            }
+          ]
+        }
+      ],
+      "region": "Mediterranean Coast, Turkey",
+      "currency": {
+        "name": "Turkish Lira",
+        "code": "TRY",
+        "symbol": "₺",
+        "daily_budget": {
+          "min": 1700,
+          "max": 4200,
+          "note": "per person / day, mid-range travel"
+        }
+      }
+    },
+    {
+      "id": "izmir-ephesus",
+      "city": "İzmir & Ephesus",
+      "country": "Turkey",
+      "name": "İzmir & Ephesus, Turkey",
+      "descriptor": "Aegean · Flavors · Ruins",
+      "vibes": [
+        "food",
+        "cultural",
+        "relaxing"
+      ],
+      "related_vibes": [
+        "nature"
+      ],
+      "best_seasons": [
+        "spring",
+        "autumn"
+      ],
+      "budget_fit": [
+        1,
+        2
+      ],
+      "base_score": 90,
+      "date_windows": {
+        "spring": {
+          "range": "Apr 05 – Apr 12",
+          "note": "7 days · Blossoms and mild ruins",
+          "weather": "Mild 19°C weather",
+          "reason": "Low crowds · 8.6/10 experience score",
+          "context": "blossoms and mild ruins, mild 19°C weather, low crowds"
+        },
+        "summer": {
+          "range": "Jul 12 – Jul 19",
+          "note": "7 days · Aegean beach time",
+          "weather": "Hot 32°C days",
+          "reason": "Busy resorts · 8.0/10 experience score",
+          "context": "Aegean beach time, hot 32°C days, busy resorts"
+        },
+        "autumn": {
+          "range": "Oct 10 – Oct 17",
+          "note": "7 days · Harvest tables",
+          "weather": "Warm 24°C weather",
+          "reason": "Moderate crowds · 8.8/10 experience score",
+          "context": "harvest tables, warm 24°C weather, moderate crowds"
+        },
+        "winter": {
+          "range": "Jan 17 – Jan 24",
+          "note": "7 days · Quiet coastal cafés",
+          "weather": "Cool 11°C days",
+          "reason": "Fewest visitors · 7.7/10 experience score",
+          "context": "quiet coastal cafés, cool 11°C days, fewest visitors"
+        },
+        "flexible": {
+          "range": "Apr 05 – Apr 12",
+          "note": "7 days · Best-value Aegean window",
+          "weather": "Mild 19°C weather",
+          "reason": "Low crowds · 8.6/10 experience score",
+          "context": "blossoms, mild 19°C weather, low crowds"
+        }
+      },
+      "hotels": [
+        {
+          "name": "Alsancak Townhouse",
+          "neighborhood": "Alsancak",
+          "price": 128,
+          "rating": "4.7"
+        },
+        {
+          "name": "Çeşme Marina Rooms",
+          "neighborhood": "Çeşme",
+          "price": 210,
+          "rating": "4.8"
+        },
+        {
+          "name": "Selçuk Guesthouse",
+          "neighborhood": "Selçuk",
+          "price": 92,
+          "rating": "4.6"
+        }
+      ],
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Alsancak & Kemeraltı",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:30 AM",
+              "activity": "Kemeraltı bazaar",
+              "detail": "Spices, sweets, and tea houses"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Konak & clock tower",
+              "detail": "İzmir Bay views and the bazaar"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Alsancak waterfront",
+              "detail": "Meze, live music, and a seaside walk"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "title": "Ephesus & Şirince",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "08:30 AM",
+              "activity": "Ephesus ancient city",
+              "detail": "Library, theatre, and marble street"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "House of Virgin Mary & Şirince",
+              "detail": "Hillside village and wine tasting"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:30 PM",
+              "activity": "Dinner in Şirince",
+              "detail": "Village cooking and orchard air"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "title": "Çeşme Coast",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "10:00 AM",
+              "activity": "Çeşme castle & marina",
+              "detail": "Genoese walls and harbor cafés"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:30 PM",
+              "activity": "Ilica Beach",
+              "detail": "Shallow turquoise water and sun"
+            },
+            {
+              "period": "EVENING",
+              "time": "06:30 PM",
+              "activity": "Sunset meze",
+              "detail": "Aegean herbs and a slow farewell"
+            }
+          ]
+        }
+      ],
+      "region": "Aegean Coast, Turkey",
+      "currency": {
+        "name": "Turkish Lira",
+        "code": "TRY",
+        "symbol": "₺",
+        "daily_budget": {
+          "min": 1500,
+          "max": 3800,
+          "note": "per person / day, mid-range travel"
+        }
+      }
+    },
+    {
+      "id": "kyoto",
+      "city": "Kyoto",
+      "country": "Japan",
+      "region": "Kansai, Japan",
+      "name": "Kyoto, Japan",
+      "descriptor": "Temples · Tea Houses · Old Streets",
+      "vibes": [
+        "cultural",
+        "food"
+      ],
+      "related_vibes": [
+        "nature"
+      ],
+      "best_seasons": [
+        "spring",
+        "autumn"
+      ],
+      "budget_fit": [
+        2,
+        3
+      ],
+      "base_score": 98,
+      "currency": {
+        "name": "Japanese Yen",
+        "code": "JPY",
+        "symbol": "¥",
+        "daily_budget": {
+          "min": 14000,
+          "max": 32000,
+          "note": "per person / day, mid-range travel"
+        }
+      },
+      "date_windows": {
+        "spring": {
+          "range": "Apr 02 – Apr 09",
+          "note": "7 days · Cherry blossom peaks",
+          "weather": "Mild 15–20°C days",
+          "reason": "Famous blooms · 9.2/10 experience score",
+          "context": "cherry blossom peaks, mild 15–20°C days, early-morning temple visits"
+        },
+        "summer": {
+          "range": "Jul 08 – Jul 15",
+          "note": "7 days · Green hills and festivals",
+          "weather": "Humid 30°C days",
+          "reason": "Fewer foreign visitors · 8.3/10 experience score",
+          "context": "green hills, summer festivals, humid 30°C days"
+        },
+        "autumn": {
+          "range": "Nov 05 – Nov 12",
+          "note": "7 days · Maple season",
+          "weather": "Crisp 16°C weather",
+          "reason": "Quiet gardens · 9.1/10 experience score",
+          "context": "maple season, crisp 16°C weather, quiet gardens"
+        },
+        "winter": {
+          "range": "Jan 15 – Jan 22",
+          "note": "7 days · Snow-tipped temples",
+          "weather": "Cool 6°C days",
+          "reason": "Lowest crowds · 8.2/10 experience score",
+          "context": "snow-tipped temples, cool 6°C days, lowest crowds"
+        },
+        "flexible": {
+          "range": "Nov 05 – Nov 12",
+          "note": "7 days · Best-value maple window",
+          "weather": "Crisp 16°C weather",
+          "reason": "Quiet gardens · 9.1/10 experience score",
+          "context": "maple season, crisp weather, quiet gardens"
+        }
+      },
+      "hotels": [
+        {
+          "name": "Gion Machiya House",
+          "neighborhood": "Gion",
+          "price": 210,
+          "rating": "4.9"
+        },
+        {
+          "name": "Kamo Riverside Ryokan",
+          "neighborhood": "Kamigyō",
+          "price": 265,
+          "rating": "4.8"
+        },
+        {
+          "name": "Arashiyama Bamboo Inn",
+          "neighborhood": "Arashiyama",
+          "price": 180,
+          "rating": "4.7"
+        }
+      ],
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Higashiyama & Gion",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "08:30 AM",
+              "activity": "Fushimi Inari gates",
+              "detail": "Thousands of vermilion torii paths"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "01:30 PM",
+              "activity": "Sannenzaka lanes",
+              "detail": "Sloping streets, tea rooms, and ceramics"
+            },
+            {
+              "period": "EVENING",
+              "time": "06:30 PM",
+              "activity": "Gion dinner",
+              "detail": "Kaiseki plates and lantern-lit alleys"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "title": "Arashiyama & Zen Gardens",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:00 AM",
+              "activity": "Bamboo grove",
+              "detail": "Early walk before the crowds arrive"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Kinkaku-ji & Ryoan-ji",
+              "detail": "Golden pavilion and a rock garden"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Pontochō alley",
+              "detail": "Skewers, sake, and river views"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "title": "Nishiki Market & Philosopher's Path",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "10:00 AM",
+              "activity": "Nishiki Market",
+              "detail": "Pickles, sweets, and knife shops"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:30 PM",
+              "activity": "Philosopher's Path",
+              "detail": "Canal-side stroll past small shrines"
+            },
+            {
+              "period": "EVENING",
+              "time": "06:30 PM",
+              "activity": "Kiyomizu-dera sunset",
+              "detail": "Wooden stage and city views"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tokyo",
+      "city": "Tokyo",
+      "country": "Japan",
+      "region": "Kantō, Japan",
+      "name": "Tokyo, Japan",
+      "descriptor": "Neon · Neighborhoods · Nightlife",
+      "vibes": [
+        "cultural",
+        "food",
+        "nature"
+      ],
+      "related_vibes": [
+        "relaxing"
+      ],
+      "best_seasons": [
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ],
+      "budget_fit": [
+        2,
+        3
+      ],
+      "base_score": 96,
+      "currency": {
+        "name": "Japanese Yen",
+        "code": "JPY",
+        "symbol": "¥",
+        "daily_budget": {
+          "min": 16000,
+          "max": 36000,
+          "note": "per person / day, mid-range travel"
+        }
+      },
+      "date_windows": {
+        "spring": {
+          "range": "Mar 28 – Apr 04",
+          "note": "7 days · Sakura in the parks",
+          "weather": "Mild 17°C days",
+          "reason": "Cherry blossoms · 9.0/10 experience score",
+          "context": "sakura in Ueno Park, mild 17°C days, long evenings"
+        },
+        "summer": {
+          "range": "Jul 18 – Jul 25",
+          "note": "7 days · Night markets",
+          "weather": "Warm 31°C days",
+          "reason": "Festival season · 8.4/10 experience score",
+          "context": "night markets, summer festivals, warm 31°C days"
+        },
+        "autumn": {
+          "range": "Oct 24 – Oct 31",
+          "note": "7 days · Clear skies and maples",
+          "weather": "Crisp 20°C weather",
+          "reason": "Comfortable walking · 8.9/10 experience score",
+          "context": "clear skies, autumn maples, crisp 20°C weather"
+        },
+        "winter": {
+          "range": "Jan 08 – Jan 15",
+          "note": "7 days · Illuminations",
+          "weather": "Cool 9°C days",
+          "reason": "Quiet museums · 8.3/10 experience score",
+          "context": "winter illuminations, cool 9°C days, quiet museums"
+        },
+        "flexible": {
+          "range": "Oct 24 – Oct 31",
+          "note": "7 days · Best-value city window",
+          "weather": "Crisp 20°C weather",
+          "reason": "Comfortable walking · 8.9/10 experience score",
+          "context": "clear skies, crisp weather, comfortable walking"
+        }
+      },
+      "hotels": [
+        {
+          "name": "Shibuya Station Hotel",
+          "neighborhood": "Shibuya",
+          "price": 235,
+          "rating": "4.8"
+        },
+        {
+          "name": "Asakusa Machiya Stay",
+          "neighborhood": "Asakusa",
+          "price": 175,
+          "rating": "4.7"
+        },
+        {
+          "name": "Shinjuku Garden Rooms",
+          "neighborhood": "Shinjuku",
+          "price": 260,
+          "rating": "4.9"
+        }
+      ],
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Shrines & Old Tokyo",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:00 AM",
+              "activity": "Sensō-ji temple",
+              "detail": "Incense, lanterns, and Nakamise shopping"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Ueno Park & museums",
+              "detail": "Ponds, galleries, and a slow stroll"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Shinjuku izakaya",
+              "detail": "Yakitori and a neon-lit alley walk"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "title": "Shibuya & Harajuku",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:30 AM",
+              "activity": "Meiji Jingū forest",
+              "detail": "A quiet shrine approach in the city"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:30 PM",
+              "activity": "Harajuku & Omotesandō",
+              "detail": "Design shops and dessert cafés"
+            },
+            {
+              "period": "EVENING",
+              "time": "08:00 PM",
+              "activity": "Shibuya Crossing",
+              "detail": "Skyline views and a lively dinner"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "title": "Markets & Waterfront",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "08:00 AM",
+              "activity": "Tsukiji outer market",
+              "detail": "Tamagoyaki, seafood, and matcha"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "teamLab & Odaiba",
+              "detail": "Digital art and bay views"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Sumida river walk",
+              "detail": "Bridge lights and a final ramen stop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rome",
+      "city": "Rome",
+      "country": "Italy",
+      "region": "Lazio, Italy",
+      "name": "Rome, Italy",
+      "descriptor": "Ruins · Piazzas · Pasta",
+      "vibes": [
+        "cultural",
+        "food"
+      ],
+      "related_vibes": [
+        "relaxing"
+      ],
+      "best_seasons": [
+        "spring",
+        "autumn"
+      ],
+      "budget_fit": [
+        2,
+        3
+      ],
+      "base_score": 97,
+      "currency": {
+        "name": "Euro",
+        "code": "EUR",
+        "symbol": "€",
+        "daily_budget": {
+          "min": 110,
+          "max": 260,
+          "note": "per person / day, mid-range travel"
+        }
+      },
+      "date_windows": {
+        "spring": {
+          "range": "Apr 09 – Apr 16",
+          "note": "7 days · Blooming orange trees",
+          "weather": "Mild 20°C days",
+          "reason": "Walkable ruins · 9.1/10 experience score",
+          "context": "blossoms, mild 20°C days, long piazza evenings"
+        },
+        "summer": {
+          "range": "Jun 20 – Jun 27",
+          "note": "7 days · Long evenings",
+          "weather": "Hot 32°C afternoons",
+          "reason": "Busy landmarks · 8.1/10 experience score",
+          "context": "long evenings, hot 32°C afternoons, busy landmarks"
+        },
+        "autumn": {
+          "range": "Oct 02 – Oct 09",
+          "note": "7 days · Harvest menus",
+          "weather": "Pleasant 23°C days",
+          "reason": "Lower crowds · 9.0/10 experience score",
+          "context": "harvest menus, pleasant 23°C days, lower crowds"
+        },
+        "winter": {
+          "range": "Jan 12 – Jan 19",
+          "note": "7 days · Museum quiet",
+          "weather": "Cool 10°C days",
+          "reason": "Fewest tourists · 8.0/10 experience score",
+          "context": "quiet museums, cool 10°C days, fewest tourists"
+        },
+        "flexible": {
+          "range": "Oct 02 – Oct 09",
+          "note": "7 days · Best-value autumn window",
+          "weather": "Pleasant 23°C days",
+          "reason": "Lower crowds · 9.0/10 experience score",
+          "context": "harvest menus, pleasant weather, lower crowds"
+        }
+      },
+      "hotels": [
+        {
+          "name": "Monti Art Hotel",
+          "neighborhood": "Monti",
+          "price": 195,
+          "rating": "4.8"
+        },
+        {
+          "name": "Trastevere Courtyard",
+          "neighborhood": "Trastevere",
+          "price": 165,
+          "rating": "4.7"
+        },
+        {
+          "name": "Prati View Suites",
+          "neighborhood": "Prati",
+          "price": 245,
+          "rating": "4.9"
+        }
+      ],
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Ancient Core",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "08:30 AM",
+              "activity": "Colosseum & Forum",
+              "detail": "Arena history and imperial ruins"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Palatine Hill",
+              "detail": "Courtyards, arches, and city views"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:30 PM",
+              "activity": "Trastevere dinner",
+              "detail": "Cacio e pepe and a cobblestone walk"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "title": "Vatican & Baroque Rome",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:00 AM",
+              "activity": "Vatican Museums",
+              "detail": "Galleries and the Sistine Chapel"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:30 PM",
+              "activity": "St. Peter's & Castel Sant'Angelo",
+              "detail": "Domes, river views, and a bridge walk"
+            },
+            {
+              "period": "EVENING",
+              "time": "08:00 PM",
+              "activity": "Trevi & Pantheon",
+              "detail": "Gelato under the lit fountains"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "title": "Neighborhood Flavors",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "10:00 AM",
+              "activity": "Campo de' Fiori market",
+              "detail": "Seasonal produce and street snacks"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:30 PM",
+              "activity": "Monti lanes",
+              "detail": "Vintage shops and a coffee stop"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Testaccio supper",
+              "detail": "Roman classics and a local wine"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "florence",
+      "city": "Florence",
+      "country": "Italy",
+      "region": "Tuscany, Italy",
+      "name": "Florence, Italy",
+      "descriptor": "Renaissance · Art · Wine",
+      "vibes": [
+        "cultural",
+        "food"
+      ],
+      "related_vibes": [
+        "nature"
+      ],
+      "best_seasons": [
+        "spring",
+        "autumn"
+      ],
+      "budget_fit": [
+        2,
+        3
+      ],
+      "base_score": 94,
+      "currency": {
+        "name": "Euro",
+        "code": "EUR",
+        "symbol": "€",
+        "daily_budget": {
+          "min": 100,
+          "max": 240,
+          "note": "per person / day, mid-range travel"
+        }
+      },
+      "date_windows": {
+        "spring": {
+          "range": "Apr 16 – Apr 23",
+          "note": "7 days · Garden season",
+          "weather": "Mild 19°C days",
+          "reason": "Shoulder season · 8.9/10 experience score",
+          "context": "blooming gardens, mild 19°C days, manageable crowds"
+        },
+        "summer": {
+          "range": "Jun 27 – Jul 04",
+          "note": "7 days · Long golden evenings",
+          "weather": "Hot 33°C days",
+          "reason": "Busy galleries · 8.0/10 experience score",
+          "context": "golden evenings, hot 33°C days, busy galleries"
+        },
+        "autumn": {
+          "range": "Oct 09 – Oct 16",
+          "note": "7 days · Harvest and vineyards",
+          "weather": "Warm 22°C days",
+          "reason": "Lower crowd index · 9.0/10 experience score",
+          "context": "harvest season, warm 22°C days, quieter museums"
+        },
+        "winter": {
+          "range": "Jan 19 – Jan 26",
+          "note": "7 days · Cozy cafés",
+          "weather": "Cool 8°C days",
+          "reason": "Fewest visitors · 7.9/10 experience score",
+          "context": "cozy cafés, cool 8°C days, fewest visitors"
+        },
+        "flexible": {
+          "range": "Oct 09 – Oct 16",
+          "note": "7 days · Best-value harvest window",
+          "weather": "Warm 22°C days",
+          "reason": "Lower crowd index · 9.0/10 experience score",
+          "context": "harvest season, warm weather, quieter museums"
+        }
+      },
+      "hotels": [
+        {
+          "name": "Santa Croce Studio",
+          "neighborhood": "Santa Croce",
+          "price": 155,
+          "rating": "4.7"
+        },
+        {
+          "name": "Arno View Palazzo",
+          "neighborhood": "Santa Maria Novella",
+          "price": 230,
+          "rating": "4.9"
+        },
+        {
+          "name": "Oltrarno Garden Rooms",
+          "neighborhood": "Oltrarno",
+          "price": 140,
+          "rating": "4.8"
+        }
+      ],
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Duomo & Old Bridge",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:00 AM",
+              "activity": "Duomo & Baptistery",
+              "detail": "Marble façade and a dome climb"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Uffizi Gallery",
+              "detail": "Renaissance masters and river views"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Ponte Vecchio",
+              "detail": "Sunset on the Arno and a gelato"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "title": "Palazzo & Piazzas",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:30 AM",
+              "activity": "Palazzo Vecchio",
+              "detail": "Courtyards and secret passages"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:30 PM",
+              "activity": "Piazzale Michelangelo",
+              "detail": "Hilltop panorama and a slow descent"
+            },
+            {
+              "period": "EVENING",
+              "time": "08:00 PM",
+              "activity": "Sant'Ambrogio supper",
+              "detail": "Tuscan pasta and a small wine bar"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "title": "Markets & Craft",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "10:00 AM",
+              "activity": "San Lorenzo market",
+              "detail": "Leather, spices, and breakfast pastries"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:30 PM",
+              "activity": "Brancacci Chapel",
+              "detail": "Frescoes and a quiet neighborhood walk"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:30 PM",
+              "activity": "Oltrarno aperitivo",
+              "detail": "Artisan streets and a farewell toast"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lisbon",
+      "city": "Lisbon",
+      "country": "Portugal",
+      "region": "Lisbon Coast, Portugal",
+      "name": "Lisbon, Portugal",
+      "descriptor": "Tiled Streets · Trams · Atlantic Light",
+      "vibes": [
+        "relaxing",
+        "cultural",
+        "food"
+      ],
+      "related_vibes": [
+        "nature"
+      ],
+      "best_seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "budget_fit": [
+        1,
+        2
+      ],
+      "base_score": 92,
+      "currency": {
+        "name": "Euro",
+        "code": "EUR",
+        "symbol": "€",
+        "daily_budget": {
+          "min": 75,
+          "max": 180,
+          "note": "per person / day, mid-range travel"
+        }
+      },
+      "date_windows": {
+        "spring": {
+          "range": "Apr 11 – Apr 18",
+          "note": "7 days · Flowers and mild air",
+          "weather": "Mild 20°C days",
+          "reason": "Shoulder-season value · 8.8/10 experience score",
+          "context": "tiled streets, mild 20°C days, shoulder-season value"
+        },
+        "summer": {
+          "range": "Jun 28 – Jul 05",
+          "note": "7 days · Beach day trips",
+          "weather": "Warm 29°C days",
+          "reason": "Busy tram lines · 8.2/10 experience score",
+          "context": "beach day trips, warm 29°C days, busy tram lines"
+        },
+        "autumn": {
+          "range": "Sep 19 – Sep 26",
+          "note": "7 days · Calm Atlantic light",
+          "weather": "Pleasant 24°C days",
+          "reason": "Lower crowds · 8.9/10 experience score",
+          "context": "calm Atlantic light, pleasant 24°C days, lower crowds"
+        },
+        "winter": {
+          "range": "Dec 15 – Dec 22",
+          "note": "7 days · Quiet cafés",
+          "weather": "Cool 13°C days",
+          "reason": "Fewest visitors · 7.8/10 experience score",
+          "context": "quiet cafés, cool 13°C days, fewest visitors"
+        },
+        "flexible": {
+          "range": "Sep 19 – Sep 26",
+          "note": "7 days · Best-value coast window",
+          "weather": "Pleasant 24°C days",
+          "reason": "Lower crowds · 8.9/10 experience score",
+          "context": "calm light, pleasant weather, lower crowds"
+        }
+      },
+      "hotels": [
+        {
+          "name": "Alfama Tile House",
+          "neighborhood": "Alfama",
+          "price": 128,
+          "rating": "4.8"
+        },
+        {
+          "name": "Baixa Elevator Rooms",
+          "neighborhood": "Baixa",
+          "price": 165,
+          "rating": "4.7"
+        },
+        {
+          "name": "Príncipe Real Suite",
+          "neighborhood": "Príncipe Real",
+          "price": 195,
+          "rating": "4.9"
+        }
+      ],
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Hills & Tiles",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:00 AM",
+              "activity": "São Jorge Castle",
+              "detail": "Ramped lanes and river panoramas"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Alfama & Fado museum",
+              "detail": "Azulejos, stairways, and a fado introduction"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:30 PM",
+              "activity": "Time Out Market",
+              "detail": "Pastéis, seafood, and a sunset viewpoint"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "title": "Belém & the River",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:30 AM",
+              "activity": "Jerónimos Monastery",
+              "detail": "Manueline stonework and river air"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:30 PM",
+              "activity": "Belém Tower & MAAT",
+              "detail": "Riverfront galleries and a tram ride"
+            },
+            {
+              "period": "EVENING",
+              "time": "08:00 PM",
+              "activity": "Cais do Sodré dinner",
+              "detail": "Grilled fish and a riverside walk"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "title": "Day Trip to Sintra",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "08:30 AM",
+              "activity": "Pena Palace",
+              "detail": "Colorful turrets above the hills"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Quinta da Regaleira",
+              "detail": "Gardens, tunnels, and a stone well"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Return to Lisbon",
+              "detail": "Bairro Alto views and a final coffee"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "porto",
+      "city": "Porto",
+      "country": "Portugal",
+      "region": "Norte, Portugal",
+      "name": "Porto, Portugal",
+      "descriptor": "Riverfront · Port Wine · Bridges",
+      "vibes": [
+        "food",
+        "cultural"
+      ],
+      "related_vibes": [
+        "relaxing"
+      ],
+      "best_seasons": [
+        "spring",
+        "autumn"
+      ],
+      "budget_fit": [
+        1,
+        2
+      ],
+      "base_score": 90,
+      "currency": {
+        "name": "Euro",
+        "code": "EUR",
+        "symbol": "€",
+        "daily_budget": {
+          "min": 70,
+          "max": 165,
+          "note": "per person / day, mid-range travel"
+        }
+      },
+      "date_windows": {
+        "spring": {
+          "range": "Apr 24 – May 01",
+          "note": "7 days · Riverside blossoms",
+          "weather": "Mild 18°C days",
+          "reason": "Good value · 8.7/10 experience score",
+          "context": "riverside blossoms, mild 18°C days, good value"
+        },
+        "summer": {
+          "range": "Jul 12 – Jul 19",
+          "note": "7 days · Festival nights",
+          "weather": "Warm 28°C days",
+          "reason": "Busy riverfront · 8.1/10 experience score",
+          "context": "festival nights, warm 28°C days, busy riverfront"
+        },
+        "autumn": {
+          "range": "Oct 10 – Oct 17",
+          "note": "7 days · Wine harvest",
+          "weather": "Pleasant 21°C days",
+          "reason": "Lower crowds · 8.8/10 experience score",
+          "context": "wine harvest, pleasant 21°C days, lower crowds"
+        },
+        "winter": {
+          "range": "Jan 10 – Jan 17",
+          "note": "7 days · Quiet cellars",
+          "weather": "Cool 11°C days",
+          "reason": "Fewest visitors · 7.7/10 experience score",
+          "context": "quiet cellars, cool 11°C days, fewest visitors"
+        },
+        "flexible": {
+          "range": "Oct 10 – Oct 17",
+          "note": "7 days · Best-value harvest window",
+          "weather": "Pleasant 21°C days",
+          "reason": "Lower crowds · 8.8/10 experience score",
+          "context": "wine harvest, pleasant weather, lower crowds"
+        }
+      },
+      "hotels": [
+        {
+          "name": "Ribeira River Rooms",
+          "neighborhood": "Ribeira",
+          "price": 112,
+          "rating": "4.7"
+        },
+        {
+          "name": "Cedofeita Studio",
+          "neighborhood": "Cedofeita",
+          "price": 138,
+          "rating": "4.8"
+        },
+        {
+          "name": "Douro Valley House",
+          "neighborhood": "Vila Nova de Gaia",
+          "price": 158,
+          "rating": "4.9"
+        }
+      ],
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Ribeira & Bridges",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:00 AM",
+              "activity": "São Bento station",
+              "detail": "Blue-and-white tile panels"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Porto Cathedral & Ribeira",
+              "detail": "Stone lanes and river views"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:30 PM",
+              "activity": "Gaia cellars",
+              "detail": "Port tasting above the water"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "title": "Gardens & Galleries",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:30 AM",
+              "activity": "Casa da Música",
+              "detail": "Modern architecture and a café"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:30 PM",
+              "activity": "Crystal Palace Gardens",
+              "detail": "Peacocks, lawns, and a city panorama"
+            },
+            {
+              "period": "EVENING",
+              "time": "08:00 PM",
+              "activity": "Francesinha dinner",
+              "detail": "A hearty local classic with a view"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "title": "Douro Valley",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "08:30 AM",
+              "activity": "Douro boat ride",
+              "detail": "Terraced vineyards and river banks"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Quinta visit",
+              "detail": "A small winery and a tasting lunch"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Return to Porto",
+              "detail": "Sunset from the upper bridge"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chiang-mai",
+      "city": "Chiang Mai",
+      "country": "Thailand",
+      "region": "Northern Thailand",
+      "name": "Chiang Mai, Thailand",
+      "descriptor": "Temples · Mountains · Night Markets",
+      "vibes": [
+        "nature",
+        "food",
+        "cultural"
+      ],
+      "related_vibes": [
+        "relaxing"
+      ],
+      "best_seasons": [
+        "winter",
+        "spring",
+        "autumn"
+      ],
+      "budget_fit": [
+        1,
+        2
+      ],
+      "base_score": 91,
+      "currency": {
+        "name": "Thai Baht",
+        "code": "THB",
+        "symbol": "฿",
+        "daily_budget": {
+          "min": 900,
+          "max": 2200,
+          "note": "per person / day, mid-range travel"
+        }
+      },
+      "date_windows": {
+        "spring": {
+          "range": "Feb 20 – Feb 27",
+          "note": "7 days · Flower festivals",
+          "weather": "Warm 27°C days",
+          "reason": "Bright season · 8.7/10 experience score",
+          "context": "flower festivals, warm 27°C days, clear skies"
+        },
+        "summer": {
+          "range": "Jun 10 – Jun 17",
+          "note": "7 days · Green mountains",
+          "weather": "Hot 33°C days",
+          "reason": "Rainy season · 7.8/10 experience score",
+          "context": "green mountains, hot 33°C days, occasional showers"
+        },
+        "autumn": {
+          "range": "Oct 18 – Oct 25",
+          "note": "7 days · Cooler trails",
+          "weather": "Pleasant 28°C days",
+          "reason": "Shoulder season · 8.5/10 experience score",
+          "context": "cooler trails, pleasant 28°C days, shoulder season"
+        },
+        "winter": {
+          "range": "Dec 05 – Dec 12",
+          "note": "7 days · Cool nights & lanterns",
+          "weather": "Mild 25°C days",
+          "reason": "Peak season · 9.0/10 experience score",
+          "context": "lanterns, mild 25°C days, cool evenings"
+        },
+        "flexible": {
+          "range": "Dec 05 – Dec 12",
+          "note": "7 days · Best-value festival window",
+          "weather": "Mild 25°C days",
+          "reason": "Peak season · 9.0/10 experience score",
+          "context": "lanterns, mild weather, cool evenings"
+        }
+      },
+      "hotels": [
+        {
+          "name": "Old City Courtyard",
+          "neighborhood": "Old City",
+          "price": 62,
+          "rating": "4.8"
+        },
+        {
+          "name": "Nimman Studio",
+          "neighborhood": "Nimmanhaemin",
+          "price": 88,
+          "rating": "4.7"
+        },
+        {
+          "name": "Riverside Teak House",
+          "neighborhood": "Charoenrat Road",
+          "price": 115,
+          "rating": "4.9"
+        }
+      ],
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Old City Temples",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "08:30 AM",
+              "activity": "Wat Phra Singh",
+              "detail": "Golden stupas and teak halls"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Wat Chedi Luang",
+              "detail": "Ruined chedi and a monk chat"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Sunday night market",
+              "detail": "Handicrafts and street food"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "title": "Mountains & Waterfalls",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "08:00 AM",
+              "activity": "Doi Suthep",
+              "detail": "Mountain temple and city views"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Phu Phing gardens",
+              "detail": "Cool hillside paths and flowers"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:30 PM",
+              "activity": "Riverside dinner",
+              "detail": "Northern curry and a slow walk"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "title": "Markets & Craft",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:30 AM",
+              "activity": "Warorot Market",
+              "detail": "Spices, textiles, and snacks"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:30 PM",
+              "activity": "Elephant sanctuary",
+              "detail": "Ethical feeding and a river bath"
+            },
+            {
+              "period": "EVENING",
+              "time": "06:30 PM",
+              "activity": "Maya café lane",
+              "detail": "Coffee, dessert, and live music"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bangkok",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "region": "Central Thailand",
+      "name": "Bangkok, Thailand",
+      "descriptor": "Canals · Street Food · Skyline",
+      "vibes": [
+        "food",
+        "cultural"
+      ],
+      "related_vibes": [
+        "relaxing"
+      ],
+      "best_seasons": [
+        "winter",
+        "spring",
+        "autumn"
+      ],
+      "budget_fit": [
+        1,
+        2,
+        3
+      ],
+      "base_score": 89,
+      "currency": {
+        "name": "Thai Baht",
+        "code": "THB",
+        "symbol": "฿",
+        "daily_budget": {
+          "min": 1200,
+          "max": 3000,
+          "note": "per person / day, mid-range travel"
+        }
+      },
+      "date_windows": {
+        "spring": {
+          "range": "Feb 12 – Feb 19",
+          "note": "7 days · Warm and dry",
+          "weather": "Warm 30°C days",
+          "reason": "Comfortable season · 8.6/10 experience score",
+          "context": "warm dry days, 30°C weather, canal boat rides"
+        },
+        "summer": {
+          "range": "Jun 02 – Jun 09",
+          "note": "7 days · Market fruit season",
+          "weather": "Hot 34°C days",
+          "reason": "Rainy afternoons · 7.7/10 experience score",
+          "context": "fruit markets, hot 34°C days, rainy afternoons"
+        },
+        "autumn": {
+          "range": "Oct 26 – Nov 02",
+          "note": "7 days · River breezes",
+          "weather": "Warm 30°C days",
+          "reason": "Shoulder season · 8.4/10 experience score",
+          "context": "river breezes, warm 30°C days, shoulder season"
+        },
+        "winter": {
+          "range": "Dec 18 – Dec 25",
+          "note": "7 days · Cool evenings",
+          "weather": "Pleasant 29°C days",
+          "reason": "Peak season · 8.9/10 experience score",
+          "context": "cool evenings, pleasant 29°C days, peak season"
+        },
+        "flexible": {
+          "range": "Feb 12 – Feb 19",
+          "note": "7 days · Best-value dry window",
+          "weather": "Warm 30°C days",
+          "reason": "Comfortable season · 8.6/10 experience score",
+          "context": "warm dry days, canal rides, street food"
+        }
+      },
+      "hotels": [
+        {
+          "name": "Riverside Teak Lodge",
+          "neighborhood": "Thonburi",
+          "price": 105,
+          "rating": "4.8"
+        },
+        {
+          "name": "Sukhumvit Studio",
+          "neighborhood": "Sukhumvit",
+          "price": 92,
+          "rating": "4.7"
+        },
+        {
+          "name": "Old Town Heritage House",
+          "neighborhood": "Rattanakosin",
+          "price": 135,
+          "rating": "4.9"
+        }
+      ],
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "River & Temples",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "08:30 AM",
+              "activity": "Grand Palace",
+              "detail": "Golden spires and intricate murals"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Wat Pho & ferry",
+              "detail": "Reclining Buddha and a river crossing"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:30 PM",
+              "activity": "Asiatique riverside",
+              "detail": "Food stalls and a skyline walk"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "title": "Canals & Flavors",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:00 AM",
+              "activity": "Khlong boat ride",
+              "detail": "Floating markets and canal houses"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:30 PM",
+              "activity": "Chinatown lanes",
+              "detail": "Street food and golden shrines"
+            },
+            {
+              "period": "EVENING",
+              "time": "08:00 PM",
+              "activity": "Rooftop dinner",
+              "detail": "Skyline views and a cool breeze"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "title": "Green Spaces & Markets",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:30 AM",
+              "activity": "Lumphini Park",
+              "detail": "Morning walkers and lake views"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:30 PM",
+              "activity": "Chatuchak Market",
+              "detail": "Crafts, plants, and iced tea"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Nai Ek noodle stop",
+              "detail": "Boat noodles and a final night stroll"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

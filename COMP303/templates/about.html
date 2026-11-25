@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}About Us — Travel Advisor{% endblock %}
+{% block about_active %}is-current{% endblock %}
+
+{% block content %}
+<section class="about-page container" aria-labelledby="about-title">
+  <p class="eyebrow">ABOUT TRAVEL ADVISOR</p>
+  <h1 class="about-title" id="about-title">The world, matched to you.</h1>
+  <p class="about-intro">Planning an international trip should feel exciting, not overwhelming. Travel Advisor turns a few simple preferences into a destination shortlist, a smart travel window, local currency guidance, and a day-by-day plan you can actually use.</p>
+
+  <div class="about-grid">
+    <article class="about-card">
+      <span class="about-icon" aria-hidden="true">◉</span>
+      <h3>Built for the world</h3>
+      <p>From Istanbul's bazaars to Kyoto's temples and Lisbon's tiled lanes, every plan is shaped around distinct regions and seasons across {{ country_count }} countries.</p>
+    </article>
+    <article class="about-card">
+      <span class="about-icon" aria-hidden="true">¤</span>
+      <h3>Currency-aware budgets</h3>
+      <p>Each destination includes its local currency name, code, symbol, and a typical daily budget range so you know what to expect before you go.</p>
+    </article>
+    <article class="about-card">
+      <span class="about-icon" aria-hidden="true">✦</span>
+      <h3>Timing is everything</h3>
+      <p>Every match includes sweet-spot dates, with weather and crowd context so you know exactly why we picked them.</p>
+    </article>
+  </div>
+
+  <section class="how-section" id="how-it-works" aria-labelledby="how-title">
+    <h2 class="section-title" id="how-title">How it works</h2>
+    <div class="how-steps">
+      <article class="how-step">
+        <span>01</span>
+        <h3>Tell us your vibe</h3>
+        <p>Pick a travel style, budget tier, season, currency, and country using the standard HTML form on the home page.</p>
+      </article>
+      <article class="how-step">
+        <span>02</span>
+        <h3>Get your shortlist</h3>
+        <p>Django filters and scores {{ destination_count }} curated destinations against your preferences, then renders the best matches.</p>
+      </article>
+      <article class="how-step">
+        <span>03</span>
+        <h3>Explore each plan</h3>
+        <p>Review local currency details, stays, and a three-day itinerary on every destination card — all rendered on the server.</p>
+      </article>
+    </div>
+    <a class="btn btn-coral" href="{% url 'home' %}#quiz">Build my trip profile →</a>
+  </section>
+
+  <section class="about-cta">
+    <div>
+      <h2>Ready to find your place in the world?</h2>
+      <p>Four quick choices stand between you and a complete vacation plan.</p>
+    </div>
+    <a class="btn btn-teal" href="{% url 'home' %}#quiz">Generate My Trip Plan</a>
+  </section>
+</section>
+{% endblock %}

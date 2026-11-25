@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Travel Advisor matches your travel style, budget, season, and currency with international destinations and a complete three-day plan." />
+  <title>{% block title %}Travel Advisor — International trips, matched to you{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="{% url 'home' %}" aria-label="Travel Advisor home">
+        <span class="brand-mark">TA</span>
+        <span class="brand-name">Travel Advisor</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="{% url 'home' %}" class="{% block home_active %}{% endblock %}">Home</a>
+        <a href="{% url 'about' %}#how-it-works">How It Works</a>
+        <a href="{% url 'about' %}" class="{% block about_active %}{% endblock %}">About Us</a>
+      </nav>
+      <a class="btn btn-coral nav-cta" href="{% url 'home' %}#quiz">Plan My Trip</a>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>Travel Advisor</strong> — international destinations, local currency, the right time.</span>
+      <span>
+        <a href="{% url 'home' %}">Home</a> ·
+        <a href="{% url 'about' %}">About Us</a> ·
+        <a href="{% url 'home' %}#quiz">Plan My Trip</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>
