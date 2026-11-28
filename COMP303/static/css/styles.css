@@ -437,3 +437,335 @@ button:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+
+/* === Member 4: Enhanced Cards & Destination Detail Page === */
+.card-media {
+  position: relative;
+  height: 170px;
+  border-radius: 12px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 12px;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.card-media--fallback {
+  background: linear-gradient(135deg, #0f766e 0%, #1e293b 100%);
+}
+
+.card-media-label,
+.weather-pill {
+  background: rgba(15, 23, 42, 0.72);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+}
+
+.card-quick-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 12px 0;
+  margin-top: 12px;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.card-quick-stats strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.95rem;
+}
+
+.card-footer-actions {
+  margin-top: 16px;
+}
+
+.card-detail-btn {
+  display: inline-flex;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+
+/* Detail Page */
+.detail-page {
+  padding-top: 28px;
+  padding-bottom: 56px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  color: #0f766e;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.detail-hero {
+  min-height: 280px;
+  border-radius: 20px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-end;
+  padding: 32px;
+  color: #ffffff;
+  margin-bottom: 24px;
+}
+
+.detail-hero--fallback {
+  background: linear-gradient(135deg, #0f766e 0%, #0f172a 100%);
+}
+
+.detail-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.detail-title {
+  margin: 0 0 6px;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+.detail-subtitle {
+  margin: 0;
+  opacity: 0.9;
+}
+
+.detail-summary-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.detail-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.detail-section {
+  margin-bottom: 36px;
+}
+
+.detail-hotel-grid,
+.detail-itinerary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.detail-hotel-card,
+.detail-day-card {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.detail-hotel-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.detail-hotel-meta {
+  text-align: right;
+}
+
+.detail-day-title {
+  margin: 6px 0 14px;
+}
+
+
+/* === Dark Mode Toggle Button === */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: transparent;
+  color: inherit;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.theme-toggle:hover {
+  background: rgba(15, 23, 42, 0.06);
+  transform: translateY(-1px);
+}
+
+/* === Dark Mode Theme Overrides === */
+[data-theme="dark"] body {
+  background-color: #0b1120;
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .site-header {
+  background-color: rgba(11, 17, 32, 0.9);
+  border-bottom-color: rgba(148, 163, 184, 0.15);
+}
+
+[data-theme="dark"] .brand-name,
+[data-theme="dark"] .hero-title,
+[data-theme="dark"] .section-title,
+[data-theme="dark"] .form-heading h2,
+[data-theme="dark"] .step-label,
+[data-theme="dark"] .destination-name,
+[data-theme="dark"] .info-value,
+[data-theme="dark"] .hotel-name,
+[data-theme="dark"] .hotel-price,
+[data-theme="dark"] .mini-activity,
+[data-theme="dark"] .detail-day-title,
+[data-theme="dark"] .card-quick-stats strong,
+[data-theme="dark"] .empty-state h3 {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .hero-subtitle,
+[data-theme="dark"] .section-subtitle,
+[data-theme="dark"] .result-count,
+[data-theme="dark"] .form-hint,
+[data-theme="dark"] .quiz-helper,
+[data-theme="dark"] .destination-location,
+[data-theme="dark"] .destination-descriptor,
+[data-theme="dark"] .card-summary,
+[data-theme="dark"] .info-detail,
+[data-theme="dark"] .info-note,
+[data-theme="dark"] .hotel-place,
+[data-theme="dark"] .mini-detail,
+[data-theme="dark"] .detail-summary-bar p,
+[data-theme="dark"] .empty-state p,
+[data-theme="dark"] .site-footer {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .nav-links a,
+[data-theme="dark"] .footer-inner a {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .nav-links a:hover,
+[data-theme="dark"] .nav-links a.is-current,
+[data-theme="dark"] .back-link {
+  color: #2dd4bf;
+}
+
+[data-theme="dark"] .theme-toggle {
+  border-color: rgba(148, 163, 184, 0.25);
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .theme-toggle:hover {
+  background: rgba(148, 163, 184, 0.14);
+}
+
+/* Surfaces & Cards */
+[data-theme="dark"] .form-card,
+[data-theme="dark"] .destination-card,
+[data-theme="dark"] .detail-hotel-card,
+[data-theme="dark"] .detail-day-card,
+[data-theme="dark"] .empty-state {
+  background-color: #111827;
+  border-color: rgba(148, 163, 184, 0.16);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="dark"] .destination-card.is-featured {
+  border-color: rgba(45, 212, 191, 0.45);
+}
+
+[data-theme="dark"] .info-panel,
+[data-theme="dark"] .mini-block,
+[data-theme="dark"] .hotel-row {
+  background-color: #1e293b;
+  border-color: rgba(148, 163, 184, 0.14);
+}
+
+/* Quiz Options & Inputs */
+[data-theme="dark"] .quiz-step {
+  border-color: rgba(148, 163, 184, 0.14);
+}
+
+[data-theme="dark"] .option {
+  background-color: #1e293b;
+  border-color: rgba(148, 163, 184, 0.22);
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .option:hover {
+  border-color: #2dd4bf;
+  background-color: #243247;
+}
+
+[data-theme="dark"] .option-input:checked + .option {
+  background-color: #0f766e;
+  border-color: #2dd4bf;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .select-field label {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .select-field select {
+  background-color: #1e293b;
+  border-color: rgba(148, 163, 184, 0.25);
+  color: #f8fafc;
+}
+
+/* Tags, Dividers & Footer */
+[data-theme="dark"] .tag {
+  background-color: #1e293b;
+  color: #cbd5e1;
+  border-color: rgba(148, 163, 184, 0.2);
+}
+
+[data-theme="dark"] .tag-teal {
+  background-color: rgba(20, 184, 166, 0.16);
+  color: #5eead4;
+  border-color: rgba(45, 212, 191, 0.3);
+}
+
+[data-theme="dark"] .card-quick-stats {
+  border-top-color: rgba(148, 163, 184, 0.16);
+  border-bottom-color: rgba(148, 163, 184, 0.16);
+}
+
+[data-theme="dark"] .site-footer {
+  background-color: #090e1a;
+  border-top-color: rgba(148, 163, 184, 0.14);
+}

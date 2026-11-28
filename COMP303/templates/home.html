@@ -114,74 +114,57 @@
   <div class="destination-grid">
     {% for destination in destinations %}
     <article class="destination-card{% if forloop.first %} is-featured{% endif %}">
+      <div class="card-media{% if not destination.image_url %} card-media--fallback{% endif %}"{% if destination.image_url %} style="background-image: url('{{ destination.image_url }}');"{% endif %}>
+        <span class="card-media-label">{{ destination.country }}</span>
+        <span class="weather-pill">
+          {% if destination.live_weather %}
+            ☀ {{ destination.live_weather.temp }}°C
+          {% else %}
+            ☀ {{ destination.dates.weather }}
+          {% endif %}
+        </span>
+      </div>
+
       <header class="destination-header">
         <div>
           <p class="card-eyebrow">MATCH {{ forloop.counter }}</p>
           <h3 class="destination-name">{{ destination.name }}</h3>
-          <p class="destination-location">{{ destination.region }} · {{ destination.country }}</p>
+          <p class="destination-location">{{ destination.region }}</p>
           <p class="destination-descriptor">{{ destination.descriptor }}</p>
         </div>
         <span class="match-badge">{{ destination.match_score }}% Match</span>
       </header>
 
       <p class="card-summary">{{ destination.summary }}</p>
+
       <div class="tag-row">
         <span class="tag">{{ destination.vibe_label }}</span>
-        <span class="tag tag-teal">{{ destination.budget_label|capfirst }} budget</span>
-        <span class="tag">{{ destination.season_label|capfirst }} trip</span>
+        <span class="tag tag-teal">{{ destination.budget_label|capfirst }}</span>
+        <span class="tag">{{ destination.dates.range }}</span>
       </div>
 
-      <div class="info-grid">
-        <section class="info-panel">
-          <p class="info-label">LOCAL CURRENCY</p>
-          <p class="info-value">{{ destination.currency.name }} <span class="currency-code">{{ destination.currency.code }}</span></p>
-          <p class="currency-symbol">{{ destination.currency.symbol }} · {{ destination.currency.code }}</p>
-          <p class="info-detail">Typical daily budget: <strong>{{ destination.daily_budget_display }}</strong></p>
-          <p class="info-note">{{ destination.currency.daily_budget.note }}</p>
-        </section>
-        <section class="info-panel">
-          <p class="info-label">OPTIMAL TRAVEL DATES</p>
-          <p class="info-value">{{ destination.dates.range }}</p>
-          <p class="info-detail">{{ destination.dates.note }}</p>
-          <p class="info-note">{{ destination.dates.context }}</p>
-          <p class="info-note">{{ destination.dates.reason }}</p>
-        </section>
+      <div class="card-quick-stats">
+        <div>
+          <span class="info-label">DAILY BUDGET</span>
+          <strong>{{ destination.daily_budget_display }}</strong>
+        </div>
+        <div>
+          <span class="info-label">STAYS FROM</span>
+          <strong>
+            {% with first_hotel=destination.hotels.0 %}
+              {% if first_hotel %}
+                {% if first_hotel.converted_price %}{{ first_hotel.converted_price }}{% else %}${{ first_hotel.price }}/night{% endif %}
+              {% endif %}
+            {% endwith %}
+          </strong>
+        </div>
       </div>
 
-      <section class="card-section">
-        <h4 class="card-subtitle">Recommended stays <span>USD per night</span></h4>
-        <div class="hotel-list">
-          {% for hotel in destination.hotels %}
-          <article class="hotel-row">
-            <div>
-              <p class="hotel-name">{{ hotel.name }}</p>
-              <p class="hotel-place">{{ hotel.neighborhood }}</p>
-            </div>
-            <p class="hotel-price">${{ hotel.price }}<span>/ night</span></p>
-            <span class="rating">★ {{ hotel.rating }}</span>
-          </article>
-          {% endfor %}
-        </div>
-      </section>
-
-      <section class="card-section">
-        <h4 class="card-subtitle">3-day itinerary</h4>
-        <div class="itinerary-grid">
-          {% for day in destination.itinerary %}
-          <article class="mini-day">
-            <p class="day-badge">DAY {{ day.day }}</p>
-            <h5>{{ day.title }}</h5>
-            {% for block in day.blocks %}
-            <div class="mini-block">
-              <p class="mini-period">{{ block.period }} · {{ block.time }}</p>
-              <p class="mini-activity">{{ block.activity }}</p>
-              <p class="mini-detail">{{ block.detail }}</p>
-            </div>
-            {% endfor %}
-          </article>
-          {% endfor %}
-        </div>
-      </section>
+      <div class="card-footer-actions">
+        <a class="btn btn-teal card-detail-btn" href="{% url 'destination_detail' destination.id %}?vibe={{ vibe }}&budget={{ budget }}&season={{ season }}">
+          View Full 3-Day Plan <span aria-hidden="true">→</span>
+        </a>
+      </div>
     </article>
     {% endfor %}
   </div>

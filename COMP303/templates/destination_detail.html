@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ destination.name }} — Travel Advisor{% endblock %}
+
+{% block content %}
+<section class="container detail-page">
+  <a class="back-link" href="{% url 'home' %}?vibe={{ vibe }}&budget={{ budget }}&season={{ season }}#results">
+    ← Back to matched destinations
+  </a>
+
+  <div class="detail-hero{% if not destination.image_url %} detail-hero--fallback{% endif %}"
+       {% if destination.image_url %}style="background-image: linear-gradient(to top, rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.25)), url('{{ destination.image_url }}');"{% endif %}>
+    <div class="detail-hero-content">
+      <div class="detail-badges">
+        <span class="match-badge">{{ destination.match_score }}% Match</span>
+        <span class="weather-pill">
+          {% if destination.live_weather %}
+            ☀ {{ destination.live_weather.temp }}°C · {{ destination.live_weather.condition }}
+          {% else %}
+            ☀ {{ destination.dates.weather }}
+          {% endif %}
+        </span>
+      </div>
+      <h1 class="detail-title">{{ destination.name }}</h1>
+      <p class="detail-subtitle">{{ destination.region }} · {{ destination.descriptor }}</p>
+    </div>
+  </div>
+
+  <div class="detail-summary-bar">
+    <p>{{ destination.summary }}</p>
+    <div class="tag-row">
+      <span class="tag">{{ destination.vibe_label }}</span>
+      <span class="tag tag-teal">{{ destination.budget_label|capfirst }} budget</span>
+      <span class="tag">{{ destination.season_label|capfirst }} window</span>
+    </div>
+  </div>
+
+  <div class="detail-info-grid">
+    <section class="info-panel">
+      <p class="info-label">OPTIMAL TRAVEL WINDOW</p>
+      <p class="info-value">{{ destination.dates.range }}</p>
+      <p class="info-detail">{{ destination.dates.note }}</p>
+      <p class="info-note">{{ destination.dates.context }}</p>
+      <p class="info-note">{{ destination.dates.reason }}</p>
+    </section>
+
+    <section class="info-panel">
+      <p class="info-label">BUDGET &amp; LOCAL CURRENCY</p>
+      <p class="info-value">{{ destination.currency.name }} ({{ destination.currency.code }})</p>
+      <p class="info-detail">Daily estimate: <strong>{{ destination.daily_budget_display }}</strong></p>
+      <p class="info-note">{{ destination.currency.daily_budget.note }}</p>
+    </section>
+
+    <section class="info-panel">
+      <p class="info-label">WEATHER SNAPSHOT</p>
+      {% if destination.live_weather %}
+        <p class="info-value">{{ destination.live_weather.temp }}°C (Live)</p>
+        <p class="info-detail">{{ destination.live_weather.condition }}</p>
+      {% else %}
+        <p class="info-value">{{ destination.dates.weather }}</p>
+        <p class="info-detail">Typical {{ destination.season_label }} conditions</p>
+      {% endif %}
+      <p class="info-note">Best seasons: {{ destination.best_seasons|join:", "|title }}</p>
+    </section>
+  </div>
+
+  <section class="detail-section">
+    <h2 class="section-title">Recommended Stays</h2>
+    <div class="detail-hotel-grid">
+      {% for hotel in destination.hotels %}
+      <article class="detail-hotel-card">
+        <div>
+          <p class="hotel-name">{{ hotel.name }}</p>
+          <p class="hotel-place">{{ hotel.neighborhood }}</p>
+        </div>
+        <div class="detail-hotel-meta">
+          <p class="hotel-price">
+            {% if hotel.converted_price %}
+              {{ hotel.converted_price }} <span>/ night</span>
+            {% else %}
+              ${{ hotel.price }} <span>/ night</span>
+            {% endif %}
+          </p>
+          <span class="rating">★ {{ hotel.rating }}</span>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="detail-section">
+    <h2 class="section-title">Complete 3-Day Itinerary</h2>
+    <div class="detail-itinerary-grid">
+      {% for day in destination.itinerary %}
+      <article class="detail-day-card">
+        <p class="day-badge">DAY {{ day.day }}</p>
+        <h3 class="detail-day-title">{{ day.title }}</h3>
+        <div class="detail-blocks">
+          {% for block in day.blocks %}
+          <div class="mini-block">
+            <p class="mini-period">{{ block.period }} · {{ block.time }}</p>
+            <p class="mini-activity">{{ block.activity }}</p>
+            <p class="mini-detail">{{ block.detail }}</p>
+          </div>
+          {% endfor %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+</section>
+{% endblock %}

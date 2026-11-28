@@ -1,9 +1,12 @@
 import json
+import urllib.parse
+import urllib.request
 from functools import lru_cache
 from pathlib import Path
 
 from django.conf import settings
 from django.shortcuts import render
+from django.http import Http404
 
 VIBE_LABELS = {
     "cultural": "Cultural City",
@@ -20,6 +23,43 @@ SEASON_LABELS = {
 }
 ANY = "any"
 MAX_RESULTS = 6
+WIKI_TITLES = {
+    "istanbul": "Istanbul",
+    "cappadocia": "Cappadocia",
+    "antalya": "Antalya",
+    "izmir-ephesus": "Ephesus",
+    "kyoto": "Kyoto",
+    "tokyo": "Tokyo",
+    "rome": "Rome",
+    "florence": "Florence",
+    "lisbon": "Lisbon",
+    "porto": "Porto",
+    "chiang-mai": "Chiang_Mai",
+    "bangkok": "Bangkok",
+}
+
+
+@lru_cache(maxsize=64)
+def get_city_image(dest_id, fallback_city=""):
+    """Fetch and cache a real city photo URL from Wikipedia REST API."""
+    title = WIKI_TITLES.get(dest_id) or fallback_city.replace(" ", "_")
+    if not title:
+        return ""
+    url = f"https://en.wikipedia.org/api/rest_v1/page/summary/{urllib.parse.quote(title)}"
+    req = urllib.request.Request(
+        url,
+        headers={"User-Agent": "TravelAdvisorStudentProject/1.0"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=5) as response:
+            data = json.loads(response.read().decode("utf-8"))
+            original = data.get("originalimage", {}).get("source", "")
+            thumbnail = data.get("thumbnail", {}).get("source", "")
+            if original and not original.lower().endswith(".svg"):
+                return original
+            return thumbnail
+    except Exception:
+        return ""
 
 
 @lru_cache(maxsize=1)
@@ -97,9 +137,13 @@ def decorate_destination(destination, vibe, budget, season):
     date_window = destination["date_windows"].get(season) or destination["date_windows"]["flexible"]
     budget_info = destination["currency"]["daily_budget"]
     symbol = destination["currency"]["symbol"]
+    image_url = destination.get("image_url") or get_city_image(
+        destination["id"], destination.get("city", "")
+    )
 
     return {
         **destination,
+        "image_url": image_url,
         "match_score": min(98, 82 + score),
         "dates": date_window,
         "vibe_label": VIBE_LABELS[vibe],
@@ -175,5 +219,41 @@ def about(request):
             "destination_count": len(load_destinations()),
             "currency_count": len(currency_options),
             "country_count": len(country_options),
+        },
+    )
+
+
+def destination_detail(request, dest_id):
+    """Render a dedicated detail page for a single destination."""
+    destinations = load_destinations()
+    destination = next((d for d in destinations if d["id"] == dest_id), None)
+    if destination is None:
+        raise Http404("Destination not found")
+
+    vibe = request.GET.get("vibe", "cultural")
+    budget_raw = request.GET.get("budget", "2")
+    season = request.GET.get("season", "spring")
+
+    if vibe not in VIBE_LABELS:
+        vibe = "cultural"
+    try:
+        budget = int(budget_raw)
+    except (TypeError, ValueError):
+        budget = 2
+    if budget not in BUDGET_LABELS:
+        budget = 2
+    if season not in SEASON_LABELS:
+        season = "spring"
+
+    decorated = decorate_destination(destination, vibe, budget, season)
+
+    return render(
+        request,
+        "destination_detail.html",
+        {
+            "destination": decorated,
+            "vibe": vibe,
+            "budget": str(budget),
+            "season": season,
         },
     )
