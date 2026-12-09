@@ -5,7 +5,7 @@
 
 {% block content %}
 <section class="container detail-page">
-  <a class="back-link" href="{% url 'home' %}?vibe={{ vibe }}&budget={{ budget }}&season={{ season }}#results">
+  <a class="back-link" href="{% url 'home' %}?{{ back_query }}#results">
     ← Back to matched destinations
   </a>
 
@@ -30,9 +30,10 @@
   <div class="detail-summary-bar">
     <p>{{ destination.summary }}</p>
     <div class="tag-row">
-      <span class="tag">{{ destination.vibe_label }}</span>
-      <span class="tag tag-teal">{{ destination.budget_label|capfirst }} budget</span>
-      <span class="tag">{{ destination.season_label|capfirst }} window</span>
+      {% for label in destination.destination_vibe_labels %}
+      <span class="tag{% if label == destination.vibe_label %} tag-teal{% endif %}">{{ label }}</span>
+      {% endfor %}
+      <a class="tag tag-link" href="{{ destination.map_url }}" target="_blank" rel="noopener">📍 View on map</a>
     </div>
   </div>
 
@@ -61,27 +62,30 @@
         <p class="info-value">{{ destination.dates.weather }}</p>
         <p class="info-detail">Typical {{ destination.season_label }} conditions</p>
       {% endif %}
-      <p class="info-note">Best seasons: {{ destination.best_seasons|join:", "|title }}</p>
+      <p class="info-note">Best seasons: {{ destination.best_seasons_display }}</p>
     </section>
   </div>
 
   <section class="detail-section">
     <h2 class="section-title">Recommended Stays</h2>
+    <p class="section-subtitle">Sorted by price. Pick a hotel to plan your routes and costs from it.</p>
     <div class="detail-hotel-grid">
       {% for hotel in destination.hotels %}
-      <article class="detail-hotel-card">
+      <article class="detail-hotel-card{% if hotel.is_selected %} is-selected{% endif %}">
         <div>
           <p class="hotel-name">{{ hotel.name }}</p>
           <p class="hotel-place">{{ hotel.neighborhood }}</p>
+          <div class="hotel-badges">
+            {% if hotel.is_recommended %}<span class="tag tag-teal">Fits your {{ destination.budget_label }} budget</span>{% endif %}
+            {% if hotel.is_selected %}<span class="tag tag-coral">Selected</span>{% endif %}
+          </div>
+          <p class="hotel-links">
+            <a href="{{ hotel.map_url }}" target="_blank" rel="noopener">📍 Map</a>
+            {% if not hotel.is_selected %}· <a href="?{{ hotel.select_query }}#plan">Use this hotel</a>{% endif %}
+          </p>
         </div>
         <div class="detail-hotel-meta">
-          <p class="hotel-price">
-            {% if hotel.converted_price %}
-              {{ hotel.converted_price }} <span>/ night</span>
-            {% else %}
-              ${{ hotel.price }} <span>/ night</span>
-            {% endif %}
-          </p>
+          <p class="hotel-price">${{ hotel.price }} <span>/ night</span></p>
           <span class="rating">★ {{ hotel.rating }}</span>
         </div>
       </article>
@@ -89,10 +93,61 @@
     </div>
   </section>
 
+  <section class="detail-section" id="plan">
+    <h2 class="section-title">Trip Cost Estimate</h2>
+    <form class="trip-form" method="get" action="#plan">
+      <input type="hidden" name="vibe" value="{{ vibe }}" />
+      <input type="hidden" name="budget" value="{{ budget }}" />
+      <input type="hidden" name="season" value="{{ season }}" />
+      <input type="hidden" name="currency" value="{{ currency }}" />
+      <input type="hidden" name="country" value="{{ country }}" />
+      <div class="select-field days-field">
+        <label for="days">Number of days</label>
+        <input id="days" name="days" type="number" min="{{ min_days }}" max="{{ max_days }}" value="{{ days }}" />
+      </div>
+      {% if destination.hotels %}
+      <div class="select-field">
+        <label for="hotel">Hotel</label>
+        <select id="hotel" name="hotel">
+          {% for hotel in destination.hotels %}
+          <option value="{{ hotel.index }}" {% if hotel.is_selected %}selected{% endif %}>{{ hotel.name }} — ${{ hotel.price }}/night</option>
+          {% endfor %}
+        </select>
+      </div>
+      {% endif %}
+      <button class="btn btn-teal trip-form-btn" type="submit">Update plan</button>
+    </form>
+
+    <div class="detail-info-grid cost-grid">
+      <section class="info-panel">
+        <p class="info-label">STAY · {{ cost.nights }} NIGHT{{ cost.nights|pluralize:"S" }}</p>
+        <p class="info-value">{{ cost.hotel_total_display }}</p>
+        <p class="info-detail">{{ cost.hotel_name }} · ${{ cost.hotel_price }} × {{ cost.nights }} night{{ cost.nights|pluralize }}</p>
+        <p class="info-note">Hotel prices are listed in USD.</p>
+      </section>
+      <section class="info-panel">
+        <p class="info-label">DAILY SPENDING · {{ cost.days }} DAY{{ cost.days|pluralize:"S" }}</p>
+        <p class="info-value">{{ cost.spend_display }}</p>
+        <p class="info-detail">Food, local transport and tickets, per person</p>
+        <p class="info-note">Shown in {{ cost.currency_code }}, the local currency.</p>
+      </section>
+      <section class="info-panel">
+        <p class="info-label">NOT INCLUDED</p>
+        <p class="info-value">Flights</p>
+        <p class="info-detail">Add your flight price to get the full trip total.</p>
+        <p class="info-note">Estimates only; prices change with dates and availability.</p>
+      </section>
+    </div>
+  </section>
+
   <section class="detail-section">
-    <h2 class="section-title">Complete 3-Day Itinerary</h2>
+    <h2 class="section-title">{{ planned_days }}-Day Itinerary &amp; Routes</h2>
+    <p class="section-subtitle">
+      Every day starts and ends at {% if selected_hotel %}{{ selected_hotel.name }}{% else %}the city centre{% endif %}.
+      {% if free_days %}The other {{ free_days }} day{{ free_days|pluralize }} of your trip {{ free_days|pluralize:"is,are" }} free for your own exploring.{% endif %}
+    </p>
     <div class="detail-itinerary-grid">
-      {% for day in destination.itinerary %}
+      {% for day in routes %}
       <article class="detail-day-card">
         <p class="day-badge">DAY {{ day.day }}</p>
         <h3 class="detail-day-title">{{ day.title }}</h3>
@@ -104,6 +159,10 @@
             <p class="mini-detail">{{ block.detail }}</p>
           </div>
           {% endfor %}
+        </div>
+        <div class="route-box">
+          <p class="route-stops">{{ day.base_name }} → {% for stop in day.stop_names %}{{ stop }} → {% endfor %}{{ day.base_name }}</p>
+          <a class="btn btn-coral route-btn" href="{{ day.route_url }}" target="_blank" rel="noopener">Open day {{ day.day }} route in Maps ↗</a>
         </div>
       </article>
       {% endfor %}

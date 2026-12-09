@@ -769,3 +769,69 @@ button:focus-visible {
   background-color: #090e1a;
   border-top-color: rgba(148, 163, 184, 0.14);
 }
+
+/* === Trip length, hotel choice, cost estimate & routes === */
+.select-field input {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+}
+
+.days-field { flex: 0 1 180px; }
+
+.tag-link { text-decoration: none; }
+.tag-link:hover { color: var(--coral); }
+.tag-coral { background: var(--coral); color: var(--white); }
+
+.detail-hotel-card.is-selected { border-color: var(--coral); box-shadow: var(--shadow); }
+.hotel-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.hotel-badges .tag { font-size: 10px; }
+.hotel-links { margin: 8px 0 0; font-size: 12px; }
+.hotel-links a { color: var(--teal); font-weight: 700; text-decoration: none; }
+.hotel-links a:hover { text-decoration: underline; }
+
+.trip-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  margin: 16px 0 20px;
+}
+
+.trip-form-btn { height: 42px; padding: 0 22px; font-size: 14px; }
+.cost-grid { margin-bottom: 0; }
+
+.route-box {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.route-stops { margin: 0 0 12px; font-size: 11px; line-height: 1.6; color: var(--muted); }
+
+.route-btn {
+  display: inline-flex;
+  width: 100%;
+  justify-content: center;
+  height: 38px;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+[data-theme="dark"] .select-field input {
+  background-color: #1e293b;
+  border-color: rgba(148, 163, 184, 0.25);
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .hotel-links a { color: #2dd4bf; }
+[data-theme="dark"] .detail-hotel-card.is-selected { border-color: var(--coral); }
+[data-theme="dark"] .route-box { border-top-color: rgba(148, 163, 184, 0.16); }
+[data-theme="dark"] .route-stops { color: #94a3b8; }
+[data-theme="dark"] .tag-coral { background-color: var(--coral); color: #ffffff; border-color: var(--coral); }

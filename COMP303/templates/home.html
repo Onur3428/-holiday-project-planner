@@ -13,7 +13,7 @@
   <section class="form-card" id="quiz" aria-labelledby="form-title">
     <div class="form-heading">
       <h2 id="form-title">Build your trip profile</h2>
-      <span class="step-counter">4 QUICK CHOICES</span>
+      <span class="step-counter">5 QUICK CHOICES</span>
     </div>
 
     <form class="preference-form" method="get" action="{% url 'home' %}">
@@ -92,6 +92,17 @@
         </div>
       </fieldset>
 
+      <fieldset class="quiz-step">
+        <legend class="step-label"><span class="step-number">5</span> Trip length</legend>
+        <div class="filter-row">
+          <div class="select-field days-field">
+            <label for="days">Number of days</label>
+            <input id="days" name="days" type="number" min="{{ min_days }}" max="{{ max_days }}" value="{{ days }}" />
+          </div>
+          <p class="form-hint">Used for your hotel and spending estimate ({{ min_days }}–{{ max_days }} days).</p>
+        </div>
+      </fieldset>
+
       <div class="quiz-actions">
         <button class="btn btn-teal generate-btn" type="submit">Generate My Trip Plan <span aria-hidden="true">→</span></button>
         <p class="quiz-helper">Server-rendered results. No account needed.</p>
@@ -104,7 +115,7 @@
   <p class="eyebrow">YOUR SHORTLIST</p>
   <h2 class="section-title" id="results-heading">Destinations matched to your profile</h2>
   <p class="section-subtitle">
-    {{ vibe_label }} · {{ budget_label }} budget · {{ season_label }} travel ·
+    {{ vibe_label }} · {{ budget_label }} budget · {{ season_label }} travel · {{ days }} day{{ days|pluralize }} ·
     {% if currency == "any" %}any currency{% else %}{{ currency }}{% endif %} ·
     {% if country == "any" %}all countries{% else %}{{ country }}{% endif %}
   </p>
@@ -138,8 +149,9 @@
       <p class="card-summary">{{ destination.summary }}</p>
 
       <div class="tag-row">
-        <span class="tag">{{ destination.vibe_label }}</span>
-        <span class="tag tag-teal">{{ destination.budget_label|capfirst }}</span>
+        {% for label in destination.destination_vibe_labels %}
+        <span class="tag{% if label == destination.vibe_label %} tag-teal{% endif %}">{{ label }}</span>
+        {% endfor %}
         <span class="tag">{{ destination.dates.range }}</span>
       </div>
 
@@ -151,18 +163,14 @@
         <div>
           <span class="info-label">STAYS FROM</span>
           <strong>
-            {% with first_hotel=destination.hotels.0 %}
-              {% if first_hotel %}
-                {% if first_hotel.converted_price %}{{ first_hotel.converted_price }}{% else %}${{ first_hotel.price }}/night{% endif %}
-              {% endif %}
-            {% endwith %}
+            {% if destination.cheapest_hotel %}${{ destination.cheapest_hotel.price }}/night{% else %}—{% endif %}
           </strong>
         </div>
       </div>
 
       <div class="card-footer-actions">
-        <a class="btn btn-teal card-detail-btn" href="{% url 'destination_detail' destination.id %}?vibe={{ vibe }}&budget={{ budget }}&season={{ season }}">
-          View Full 3-Day Plan <span aria-hidden="true">→</span>
+        <a class="btn btn-teal card-detail-btn" href="{% url 'destination_detail' destination.id %}?{{ destination.detail_query }}">
+          View Plan, Hotels &amp; Routes <span aria-hidden="true">→</span>
         </a>
       </div>
     </article>
