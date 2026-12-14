@@ -1,0 +1,258 @@
+"""Extra trip details shown on the pages: trip length, hotels, routes and costs.
+
+This module only prepares data for the templates. It does not choose or rank
+destinations: the recommendation logic stays in views.py (score_destination,
+filter_destinations, pick_destinations) so it can be changed independently.
+"""
+
+import urllib.parse
+from concurrent.futures import ThreadPoolExecutor
+
+SEASON_ORDER = ["spring", "summer", "autumn", "winter"]
+
+DEFAULT_DAYS = 7
+MIN_DAYS = 1
+MAX_DAYS = 21
+
+
+# ---------------------------------------------------------------------------
+# Query string helpers
+# ---------------------------------------------------------------------------
+
+def parse_int(raw, default, low, high):
+    """Turn a GET value into an int inside [low, high], or use the default."""
+    try:
+        value = int(raw)
+    except (TypeError, ValueError):
+        return default
+    return min(max(value, low), high)
+
+
+def parse_days(request):
+    """Read the trip length from the query string."""
+    return parse_int(request.GET.get("days"), DEFAULT_DAYS, MIN_DAYS, MAX_DAYS)
+
+
+def build_query(**params):
+    """Build a query string that keeps every choice when moving between pages."""
+    return urllib.parse.urlencode(params)
+
+
+# ---------------------------------------------------------------------------
+# Photos
+# ---------------------------------------------------------------------------
+
+def fetch_all(lookup, items):
+    """Run lookup(item) for every item at the same time.
+
+    Used for the city photos: fetching them one after another could make the
+    page wait several seconds per card when the photo service is slow.
+    """
+    if not items:
+        return []
+    with ThreadPoolExecutor(max_workers=len(items)) as pool:
+        return list(pool.map(lookup, items))
+
+
+# ---------------------------------------------------------------------------
+# Match explanation
+# ---------------------------------------------------------------------------
+
+def match_percent(score, max_score):
+    """Turn a score into a percentage of the best possible score."""
+    if max_score <= 0:
+        return 0
+    return round(score * 100 / max_score)
+
+
+def vibe_fit(destination, vibe):
+    """Return "full", "partial" or "none" for how well the vibe matches."""
+    if vibe in destination.get("vibes", []):
+        return "full"
+    if vibe in destination.get("related_vibes", []):
+        return "partial"
+    return "none"
+
+
+def join_words(words):
+    """["a", "b", "c"] -> "a, b and c"."""
+    if len(words) == 1:
+        return words[0]
+    return ", ".join(words[:-1]) + " and " + words[-1]
+
+
+def build_summary(destination, vibe, vibe_text, budget, budget_text, season):
+    """Explain in one sentence what matches the user's choices and what does not."""
+    matched, missed = [], []
+
+    fit = vibe_fit(destination, vibe)
+    if fit == "full":
+        matched.append(f"{vibe_text} travel")
+    elif fit == "partial":
+        matched.append(f"some {vibe_text} options")
+    else:
+        missed.append(f"{vibe_text} travel")
+
+    if budget in destination.get("budget_fit", []):
+        matched.append(f"{budget_text} spending")
+    else:
+        missed.append(f"{budget_text} spending")
+
+    if season in destination.get("best_seasons", []):
+        matched.append(f"a {season} trip")
+    else:
+        missed.append(f"a {season} trip")
+
+    parts = []
+    if matched:
+        parts.append("Good for " + join_words(matched) + ".")
+    if missed:
+        parts.append("Less ideal for " + join_words(missed) + ".")
+    return " ".join(parts)
+
+
+def best_seasons_display(destination):
+    """Best seasons in calendar order, e.g. "Spring, Autumn"."""
+    seasons = destination.get("best_seasons", [])
+    return ", ".join(s.capitalize() for s in SEASON_ORDER if s in seasons)
+
+
+def build_dates(destination, season, days):
+    """Pick the travel window and make its note match the chosen trip length."""
+    windows = destination["date_windows"]
+    window = dict(windows.get(season) or windows["flexible"])
+    note_parts = window.get("note", "").split(" · ", 1)
+    label = f"{days} day" if days == 1 else f"{days} days"
+    if len(note_parts) == 2 and note_parts[0].endswith("days"):
+        window["note"] = f"{label} · {note_parts[1]}"
+    return window
+
+
+# ---------------------------------------------------------------------------
+# Maps
+# ---------------------------------------------------------------------------
+
+def maps_search_url(*parts):
+    """Google Maps link that searches for a place."""
+    query = ", ".join(part for part in parts if part)
+    return "https://www.google.com/maps/search/?" + urllib.parse.urlencode(
+        {"api": 1, "query": query}
+    )
+
+
+def maps_route_url(origin, stops, destination, travelmode="walking"):
+    """Google Maps directions link: origin -> every stop -> destination."""
+    params = {
+        "api": 1,
+        "origin": origin,
+        "destination": destination,
+        "travelmode": travelmode,
+    }
+    if stops:
+        params["waypoints"] = "|".join(stops)
+    return "https://www.google.com/maps/dir/?" + urllib.parse.urlencode(params)
+
+
+# ---------------------------------------------------------------------------
+# Hotels, routes and costs
+# ---------------------------------------------------------------------------
+
+def prepare_hotels(destination, budget):
+    """Sort hotels by price, add map links, and pick one for the budget tier.
+
+    $ gets the cheapest stay, $$ the middle one and $$$ the priciest.
+    Returns (hotels, recommended_hotel).
+    """
+    city = destination.get("city", "")
+    country = destination.get("country", "")
+    hotels = sorted(destination.get("hotels", []), key=lambda hotel: hotel["price"])
+    if not hotels:
+        return [], None
+
+    recommended_index = min(max(budget - 1, 0), len(hotels) - 1)
+    prepared = []
+    for index, hotel in enumerate(hotels):
+        prepared.append(
+            {
+                **hotel,
+                "index": index,
+                "is_recommended": index == recommended_index,
+                "map_url": maps_search_url(hotel["name"], hotel.get("neighborhood"), city, country),
+            }
+        )
+    return prepared, prepared[recommended_index]
+
+
+def select_hotel(hotels, recommended, raw_index):
+    """Return the hotel the user picked on the page, or the recommended one."""
+    if not hotels:
+        return None
+    default = recommended["index"] if recommended else 0
+    index = parse_int(raw_index, default, 0, len(hotels) - 1)
+    return hotels[index]
+
+
+def build_routes(destination, hotel, days):
+    """Build one walking route per itinerary day, starting and ending at the hotel."""
+    city = destination.get("city", "")
+    country = destination.get("country", "")
+    if hotel:
+        base = ", ".join(p for p in (hotel["name"], hotel.get("neighborhood"), city, country) if p)
+        base_name = hotel["name"]
+    else:
+        base = f"{city}, {country}"
+        base_name = city
+
+    routes = []
+    for day in destination.get("itinerary", [])[:days]:
+        blocks = day.get("blocks", [])
+        stops = [f"{block['activity']}, {city}, {country}" for block in blocks]
+        routes.append(
+            {
+                **day,
+                "base_name": base_name,
+                "stop_names": [block["activity"] for block in blocks],
+                "route_url": maps_route_url(base, stops, base),
+            }
+        )
+    return routes
+
+
+def build_cost(destination, hotel, days):
+    """Estimate trip cost for the chosen length and hotel.
+
+    A trip of N days has N - 1 nights. Hotel prices in the data are in USD
+    while daily budgets are in the local currency, so the two are shown
+    separately instead of being added with a made-up exchange rate.
+    Flights are not included.
+    """
+    nights = max(days - 1, 0)
+    currency = destination["currency"]
+    symbol = currency["symbol"]
+    daily = currency["daily_budget"]
+    hotel_total = hotel["price"] * nights if hotel else 0
+    return {
+        "days": days,
+        "nights": nights,
+        "hotel_name": hotel["name"] if hotel else "",
+        "hotel_price": hotel["price"] if hotel else 0,
+        "hotel_total_display": f"${hotel_total:,}",
+        "spend_display": f"{symbol}{daily['min'] * days:,} – {symbol}{daily['max'] * days:,}",
+        "currency_code": currency["code"],
+    }
+
+
+def build_trip_plan(destination, hotels, recommended, raw_hotel_index, days):
+    """Everything the detail page needs for the hotel choice, costs and routes."""
+    selected = select_hotel(hotels, recommended, raw_hotel_index)
+    for hotel in hotels:
+        hotel["is_selected"] = hotel is selected
+
+    itinerary_days = len(destination.get("itinerary", []))
+    return {
+        "selected_hotel": selected,
+        "routes": build_routes(destination, selected, days),
+        "cost": build_cost(destination, selected, days),
+        "planned_days": min(days, itinerary_days),
+        "free_days": max(days - itinerary_days, 0),
+    }
