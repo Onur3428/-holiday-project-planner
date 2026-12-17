@@ -9,7 +9,6 @@ __pycache__/
 .venv/
 venv/
 env/
-COMP303/
 
 # Python artifacts
 __pycache__/
@@ -25,7 +24,6 @@ __pycache__/
 
 # Raw data files (remove these lines only if your CSVs are small and meant to be in Git)
 db_backend/data/
-data/
 
 # IDE / OS files
 .vscode/
