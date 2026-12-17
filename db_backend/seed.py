@@ -1,0 +1,315 @@
+import re
+from pathlib import Path
+import pandas as pd
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from db import engine, session_scope
+from models import Activity, Base, Destination, Hotel
+
+BASE_DIR = Path(__file__).resolve().parent
+DATA_DIR = BASE_DIR / "data"
+AIRBNB_DIR = DATA_DIR / "airbnb"
+
+TARGET_CITIES: dict[tuple[str, str], dict[str, int | str]] = {
+    ("amsterdam", "netherlands"): {
+        "climate": "Temperate",
+        "primary_vibe": "Cultural",
+        "avg_flight_cost": 450,
+    },
+    ("barcelona", "spain"): {
+        "climate": "Mediterranean",
+        "primary_vibe": "Cultural",
+        "avg_flight_cost": 500,
+    },
+    ("istanbul", "turkey"): {
+        "climate": "Temperate",
+        "primary_vibe": "Cultural",
+        "avg_flight_cost": 400,
+    },
+    ("rome", "italy"): {
+        "climate": "Mediterranean",
+        "primary_vibe": "Cultural",
+        "avg_flight_cost": 480,
+    },
+    ("tokyo", "japan"): {
+        "climate": "Temperate",
+        "primary_vibe": "Adventure",
+        "avg_flight_cost": 950,
+    },
+}
+
+AIRBNB_FILES: dict[str, tuple[str, str]] = {
+    "amsterdam.csv": ("amsterdam", "netherlands"),
+    "barcelona.csv": ("barcelona", "spain"),
+    "istanbul.csv": ("istanbul", "turkey"),
+    "rome.csv": ("rome", "italy"),
+    "tokyo.csv": ("tokyo", "japan"),
+}
+
+CITY_TO_DEST_KEY: dict[str, tuple[str, str]] = {
+    "amsterdam": ("amsterdam", "netherlands"),
+    "barcelona": ("barcelona", "spain"),
+    "istanbul": ("istanbul", "turkey"),
+    "rome": ("rome", "italy"),
+    "tokyo": ("tokyo", "japan"),
+}
+
+
+def _norm(value: object) -> str:
+    return str(value).strip().lower()
+
+
+def _norm_country(value: object) -> str:
+    cleaned = _norm(value)
+    if cleaned.startswith("the "):
+        cleaned = cleaned[4:].strip()
+    return cleaned
+
+
+def _dest_key(city: object, country: object) -> tuple[str, str]:
+    return (_norm(city), _norm_country(country))
+
+
+def _match_dest_key(article_value: object) -> tuple[str, str] | None:
+    raw = _norm(article_value)
+    if raw in CITY_TO_DEST_KEY:
+        return CITY_TO_DEST_KEY[raw]
+    root = raw.split("/", 1)[0].strip()
+    return CITY_TO_DEST_KEY.get(root)
+
+
+def _parse_int_amount(raw_value: object, default: int = 0) -> int:
+    if raw_value is None or pd.isna(raw_value):
+        return default
+    text = str(raw_value).strip()
+    if not text or "free" in text.lower():
+        return 0
+    match = re.search(r"(\d[\d,]*\.?\d*)", text)
+    if not match:
+        return default
+    cleaned = match.group(1).replace(",", "")
+    try:
+        return max(0, round(float(cleaned)))
+    except ValueError:
+        return default
+
+
+def _parse_hotel_price(raw_price: object) -> int | None:
+    if raw_price is None or pd.isna(raw_price):
+        return None
+    cleaned = re.sub(r"[^0-9.]", "", str(raw_price))
+    if not cleaned:
+        return None
+    try:
+        val = round(float(cleaned))
+    except ValueError:
+        return None
+    return val if val > 0 else None
+
+
+def _estimate_star_rating(room_type: str) -> int:
+    rt = room_type.strip().lower()
+    if "hotel" in rt:
+        return 4
+    if "entire" in rt or "private" in rt:
+        return 3
+    return 2
+
+
+def seed_destinations(db: Session, csv_path: Path) -> dict[tuple[str, str], Destination]:
+    destination_map: dict[tuple[str, str], Destination] = {}
+
+    for existing in db.scalars(select(Destination)).all():
+        key = _dest_key(existing.city, existing.country)
+        if key not in destination_map:
+            destination_map[key] = existing
+
+    if not csv_path.exists():
+        raise FileNotFoundError(f"Bulunamadı: {csv_path}")
+
+    df = pd.read_csv(csv_path, sep="^", low_memory=False)
+    city_col = "ascii_name" if "ascii_name" in df.columns else "name"
+    country_col = "country_name" if "country_name" in df.columns else "country_code"
+
+    if city_col not in df.columns or country_col not in df.columns:
+        raise ValueError(
+            f"Beklenen şehir/ülke sütunları bulunamadı. Mevcut sütunlar: {list(df.columns[:15])}"
+        )
+
+    df = df.dropna(subset=[city_col, country_col]).copy()
+    df["_city_key"] = df[city_col].map(_norm)
+    df["_country_key"] = df[country_col].map(_norm_country)
+
+    for (city_key, country_key), meta in TARGET_CITIES.items():
+        if (city_key, country_key) in destination_map:
+            continue
+
+        matched = df[(df["_city_key"] == city_key) & (df["_country_key"] == country_key)]
+        if matched.empty:
+            matched = df[df["_city_key"] == city_key]
+
+        if matched.empty:
+            city_label = city_key.title()
+            country_label = country_key.title()
+        else:
+            first_row = matched.iloc[0]
+            city_label = str(first_row[city_col]).strip()[:100]
+            country_label = str(first_row[country_col]).strip()[:100]
+
+        dest = Destination(
+            city=city_label,
+            country=country_label,
+            climate=str(meta["climate"])[:50],
+            primary_vibe=str(meta["primary_vibe"])[:50],
+            avg_flight_cost=int(meta["avg_flight_cost"]),
+        )
+        db.add(dest)
+        destination_map[(city_key, country_key)] = dest
+
+    db.flush()
+    return destination_map
+
+
+def seed_hotels(
+    db: Session,
+    airbnb_dir: Path,
+    destination_map: dict[tuple[str, str], Destination],
+    max_per_city: int | None = 200,
+) -> None:
+    all_hotels = db.scalars(select(Hotel)).all()
+    existing_hotels = {(h.destination_id, h.name.strip().lower()) for h in all_hotels}
+    existing_counts: dict[int, int] = {}
+    for h in all_hotels:
+        existing_counts[h.destination_id] = existing_counts.get(h.destination_id, 0) + 1
+
+    for filename, dest_key in AIRBNB_FILES.items():
+        csv_path = airbnb_dir / filename
+        if not csv_path.exists():
+            print(f"Atlandı: {csv_path} bulunamadı.")
+            continue
+
+        dest = destination_map.get(dest_key)
+        if dest is None or dest.id is None:
+            print(f"Atlandı: {dest_key} için Destination kaydı yok.")
+            continue
+
+        df = pd.read_csv(csv_path, low_memory=False)
+        required_cols = {"name", "price", "room_type"}
+        if not required_cols.issubset(df.columns):
+            raise ValueError(
+                f"{filename} içinde beklenen sütunlar yok. Gerekli: {sorted(required_cols)}"
+            )
+
+        df = df.dropna(subset=["name", "price", "room_type"]).copy()
+        current_total = existing_counts.get(dest.id, 0)
+        added_for_city = 0
+
+        for row in df.itertuples(index=False):
+            if max_per_city is not None and (current_total + added_for_city) >= max_per_city:
+                break
+
+            name = str(getattr(row, "name")).strip()
+            price_per_night = _parse_hotel_price(getattr(row, "price"))
+            property_type = str(getattr(row, "room_type")).strip()[:50]
+
+            if not name or price_per_night is None or not property_type:
+                continue
+
+            hotel_key = (dest.id, name.lower())
+            if hotel_key in existing_hotels:
+                continue
+
+            db.add(
+                Hotel(
+                    destination_id=dest.id,
+                    name=name[:150],
+                    price_per_night=price_per_night,
+                    star_rating=_estimate_star_rating(property_type),
+                    property_type=property_type,
+                )
+            )
+            existing_hotels.add(hotel_key)
+            added_for_city += 1
+
+        existing_counts[dest.id] = current_total + added_for_city
+        print(f"{filename}: {added_for_city} yeni konaklama kaydı eklendi.")
+
+
+def seed_activities(
+    db: Session,
+    csv_path: Path,
+    destination_map: dict[tuple[str, str], Destination],
+    max_per_city: int | None = 150,
+) -> None:
+    if not csv_path.exists():
+        print(f"Atlandı: {csv_path} bulunamadı.")
+        return
+
+    df = pd.read_csv(csv_path, low_memory=False)
+    required_cols = {"article", "type", "title"}
+    if not required_cols.issubset(df.columns):
+        raise ValueError(
+            f"{csv_path.name} içinde beklenen sütunlar yok. Gerekli: {sorted(required_cols)}"
+        )
+
+    df = df.dropna(subset=["article", "type", "title"]).copy()
+    df = df[df["type"].map(_norm).isin(["see", "do"])]
+
+    all_activities = db.scalars(select(Activity)).all()
+    existing_activities = {(a.destination_id, a.name.strip().lower()) for a in all_activities}
+    counts_by_dest: dict[int, int] = {}
+    for a in all_activities:
+        counts_by_dest[a.destination_id] = counts_by_dest.get(a.destination_id, 0) + 1
+
+    for row in df.itertuples(index=False):
+        dest_key = _match_dest_key(getattr(row, "article"))
+        if dest_key is None:
+            continue
+
+        dest = destination_map.get(dest_key)
+        if dest is None or dest.id is None:
+            continue
+
+        current_count = counts_by_dest.get(dest.id, 0)
+        if max_per_city is not None and current_count >= max_per_city:
+            continue
+
+        title = str(getattr(row, "title")).strip()
+        if not title:
+            continue
+
+        act_key = (dest.id, title.lower())
+        if act_key in existing_activities:
+            continue
+
+        listing_type = _norm(getattr(row, "type"))
+        raw_price = getattr(row, "price") if "price" in df.columns else None
+        cost = _parse_int_amount(raw_price, default=0)
+        duration_hours = 3 if listing_type == "do" else 2
+
+        db.add(
+            Activity(
+                destination_id=dest.id,
+                name=title[:150],
+                cost=cost,
+                duration_hours=duration_hours,
+            )
+        )
+        existing_activities.add(act_key)
+        counts_by_dest[dest.id] = current_count + 1
+
+    print(f"Aktivite ekleme tamamlandı. Şehir bazlı sayılar: {counts_by_dest}")
+
+
+def run_seed() -> None:
+    Base.metadata.create_all(engine)
+    with session_scope() as db:
+        dest_map = seed_destinations(db, DATA_DIR / "optd_por_public.csv")
+        seed_hotels(db, AIRBNB_DIR, dest_map, max_per_city=200)
+        seed_activities(db, DATA_DIR / "wikivoyage-listings-en.csv", dest_map, max_per_city=150)
+    print("Veritabanı doldurma işlemi tamamlandı.")
+
+
+if __name__ == "__main__":
+    run_seed()
