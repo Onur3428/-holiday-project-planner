@@ -8,6 +8,7 @@ from django.conf import settings
 from django.shortcuts import render
 from django.http import Http404
 
+from . import integration
 from . import trip_details as td
 
 VIBE_LABELS = {
@@ -82,10 +83,15 @@ def destination_image(destination):
 
 @lru_cache(maxsize=1)
 def load_destinations():
-    """Read the curated destination data once, entirely on the server."""
+    """Read the destination data once, entirely on the server.
+
+    The curated JSON cities are combined with the team database
+    (backend/travel_planner.db) by integration.combine_destinations.
+    """
     path = Path(settings.BASE_DIR) / "data" / "destinations.json"
     with path.open(encoding="utf-8") as handle:
-        return json.load(handle)["destinations"]
+        curated = json.load(handle)["destinations"]
+    return integration.combine_destinations(curated)
 
 
 @lru_cache(maxsize=1)
@@ -306,6 +312,10 @@ def destination_detail(request, dest_id):
     )
     for hotel in hotels:
         hotel["select_query"] = td.build_query(**query, hotel=hotel["index"])
+    selected = plan["selected_hotel"]
+    plan["trip_total"] = integration.trip_total(
+        destination, selected["price"] if selected else None, days
+    )
 
     return render(
         request,

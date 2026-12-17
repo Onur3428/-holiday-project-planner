@@ -119,8 +119,10 @@ def best_seasons_display(destination):
 
 def build_dates(destination, season, days):
     """Pick the travel window and make its note match the chosen trip length."""
-    windows = destination["date_windows"]
-    window = dict(windows.get(season) or windows["flexible"])
+    windows = destination.get("date_windows") or {}
+    window = dict(windows.get(season) or windows.get("flexible") or {})
+    if not window:
+        return {}
     note_parts = window.get("note", "").split(" · ", 1)
     label = f"{days} day" if days == 1 else f"{days} days"
     if len(note_parts) == 2 and note_parts[0].endswith("days"):

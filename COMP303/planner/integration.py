@@ -1,0 +1,378 @@
+"""Connects the team's backend work to the Django site.
+
+The files in ../backend (Kaan's planner.py and data.py, and the shared
+travel_planner.db built from the Airbnb data) are used as they are: this
+module imports and reads them but never changes them.
+
+What it does:
+  * reads the database cities, hotels and activities;
+  * converts their prices to USD (the database stores local currency);
+  * adds the database facts to the matching JSON cities (Istanbul, Rome,
+    Tokyo) and adds database-only cities (Amsterdam, Barcelona) as new
+    destinations;
+  * uses planner.calculate_cost from backend/planner.py for the full trip
+    total (flight + hotel nights + daily spending).
+
+If the backend folder or the database is missing, the site keeps working
+with the JSON data only.
+"""
+
+import importlib.util
+import logging
+import sqlite3
+import statistics
+from functools import lru_cache
+from pathlib import Path
+
+from django.conf import settings
+
+logger = logging.getLogger(__name__)
+
+BACKEND_DIR = Path(settings.BASE_DIR).parent / "backend"
+DB_PATH = BACKEND_DIR / "travel_planner.db"
+
+# Approximate exchange rates: units of each currency per 1 USD.
+# These are fixed estimates, not live rates. Update them here when needed.
+USD_RATES = {
+    "USD": 1.0,
+    "EUR": 0.87,
+    "TRY": 42.0,
+    "JPY": 150.0,
+    "THB": 32.0,
+}
+
+CURRENCY_INFO = {
+    "EUR": {"name": "Euro", "symbol": "€"},
+    "TRY": {"name": "Turkish Lira", "symbol": "₺"},
+    "JPY": {"name": "Japanese Yen", "symbol": "¥"},
+    "THB": {"name": "Thai Baht", "symbol": "฿"},
+}
+
+# The database has no currency column; its Airbnb prices are in the
+# country's own currency.
+COUNTRY_CURRENCY = {
+    "the netherlands": "EUR",
+    "netherlands": "EUR",
+    "spain": "EUR",
+    "italy": "EUR",
+    "portugal": "EUR",
+    "turkey": "TRY",
+    "japan": "JPY",
+    "thailand": "THB",
+}
+
+# Mapping from the database's words to the site's quiz values.
+VIBE_MAP = {"cultural": "cultural", "adventure": "nature"}
+CLIMATE_SEASONS = {
+    "temperate": ["spring", "summer", "autumn"],
+    "mediterranean": ["spring", "summer", "autumn"],
+}
+NEW_CITY_BASE_SCORE = 85  # below the hand-curated JSON cities
+
+ACTIVITY_SLOTS = [("MORNING", "09:30 AM"), ("AFTERNOON", "02:00 PM"), ("EVENING", "06:30 PM")]
+
+
+# ---------------------------------------------------------------------------
+# Loading the team's backend modules (without editing them)
+# ---------------------------------------------------------------------------
+
+def _load_module(file_name, module_name):
+    """Import a file from ../backend under a unique name.
+
+    A plain "import planner" would pick up this Django app (also called
+    planner), so the file is loaded by path instead.
+    """
+    path = BACKEND_DIR / file_name
+    spec = importlib.util.spec_from_file_location(module_name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+@lru_cache(maxsize=1)
+def backend_planner():
+    """Kaan's backend/planner.py, or None if it cannot be loaded."""
+    try:
+        return _load_module("planner.py", "team_backend_planner")
+    except (FileNotFoundError, ImportError, SyntaxError) as error:
+        logger.warning("backend/planner.py not loaded: %s", error)
+        return None
+
+
+@lru_cache(maxsize=1)
+def backend_data():
+    """Kaan's backend/data.py, or None if it cannot be loaded."""
+    try:
+        return _load_module("data.py", "team_backend_data")
+    except (FileNotFoundError, ImportError, SyntaxError) as error:
+        logger.warning("backend/data.py not loaded: %s", error)
+        return None
+
+
+# ---------------------------------------------------------------------------
+# Money helpers
+# ---------------------------------------------------------------------------
+
+def to_usd(amount, currency_code):
+    """Convert an amount in local currency to USD (rounded)."""
+    rate = USD_RATES.get(currency_code)
+    if not rate:
+        return None
+    return round(amount / rate)
+
+
+def from_usd(amount, currency_code):
+    rate = USD_RATES.get(currency_code, 1.0)
+    return round(amount * rate)
+
+
+def daily_spend_usd(destination):
+    """Middle of the destination's daily budget range, in USD."""
+    currency = destination.get("currency", {})
+    daily = currency.get("daily_budget")
+    if not daily:
+        return None
+    middle = (daily["min"] + daily["max"]) / 2
+    return to_usd(middle, currency.get("code"))
+
+
+# ---------------------------------------------------------------------------
+# Reading the database
+# ---------------------------------------------------------------------------
+
+def _connect():
+    """Open the database read-only, so the site can never change it."""
+    return sqlite3.connect(f"file:{DB_PATH}?mode=ro", uri=True)
+
+
+def _percentile_rows(rows, fractions=(0.25, 0.5, 0.75)):
+    """Pick rows at given positions of a price-sorted list (cheap, typical, upper)."""
+    if not rows:
+        return []
+    picked = []
+    for fraction in fractions:
+        row = rows[min(int(len(rows) * fraction), len(rows) - 1)]
+        if row not in picked:
+            picked.append(row)
+    return picked
+
+
+def _city_details(connection, destination_id, currency_code):
+    """Hotels and activities of one database city, prices in USD."""
+    hotel_rows = connection.execute(
+        "SELECT name, price_per_night, star_rating, property_type FROM hotels "
+        "WHERE destination_id = ? ORDER BY price_per_night",
+        (destination_id,),
+    ).fetchall()
+    listings = [
+        {
+            "name": name,
+            "neighborhood": property_type,
+            "price": to_usd(price, currency_code),
+            "rating": str(stars),
+            "source": "database",
+        }
+        for name, price, stars, property_type in _percentile_rows(hotel_rows)
+    ]
+
+    activity_rows = connection.execute(
+        "SELECT name, cost, duration_hours FROM activities WHERE destination_id = ? ORDER BY id",
+        (destination_id,),
+    ).fetchall()
+    activities = [
+        {"name": name, "is_free": cost == 0, "hours": hours}
+        for name, cost, hours in activity_rows
+    ]
+    return listings, activities, len(hotel_rows)
+
+
+@lru_cache(maxsize=1)
+def load_database_cities():
+    """All database cities, keyed by lower-case city name.
+
+    The city list and the median hotel price come from Kaan's
+    backend/data.py (load_destinations); hotels and activities are read
+    here because data.py does not return them.
+    """
+    data_module = backend_data()
+    if data_module is None or not DB_PATH.exists():
+        return {}
+
+    try:
+        base_rows = data_module.load_destinations(str(DB_PATH))
+        connection = _connect()
+    except (FileNotFoundError, sqlite3.Error) as error:
+        logger.warning("Database not loaded: %s", error)
+        return {}
+
+    cities = {}
+    try:
+        ids = {
+            city.lower(): destination_id
+            for destination_id, city in connection.execute("SELECT id, city FROM destinations")
+        }
+        for row in base_rows:
+            key = row["city"].lower()
+            code = COUNTRY_CURRENCY.get(row["country"].lower())
+            if key not in ids or code is None:
+                continue
+            listings, activities, listing_count = _city_details(connection, ids[key], code)
+            cities[key] = {
+                "city": row["city"],
+                "country": row["country"],
+                "climate": row["climate"],
+                "primary_vibe": row["primary_vibe"],
+                "currency_code": code,
+                "flight_cost_usd": row["avg_flight_cost"],
+                "median_hotel_usd": to_usd(row["hotel_per_night"], code),
+                "listing_count": listing_count,
+                "listings": listings,
+                "activities": activities,
+            }
+    finally:
+        connection.close()
+    return cities
+
+
+# ---------------------------------------------------------------------------
+# Combining the database with the JSON destinations
+# ---------------------------------------------------------------------------
+
+def _slug(text):
+    return "-".join("".join(ch if ch.isalnum() else " " for ch in text.lower()).split())
+
+
+def _activity_itinerary(activities):
+    """Build up to 3 days (morning / afternoon / evening) from database activities."""
+    days = []
+    for day_index in range(3):
+        chunk = activities[day_index * 3:(day_index + 1) * 3]
+        if not chunk:
+            break
+        blocks = [
+            {
+                "period": period,
+                "time": time,
+                "activity": activity["name"],
+                "detail": f"About {activity['hours']} h · "
+                + ("free entry" if activity["is_free"] else "ticket required"),
+            }
+            for (period, time), activity in zip(ACTIVITY_SLOTS, chunk)
+        ]
+        days.append(
+            {
+                "day": day_index + 1,
+                "title": " & ".join(activity["name"] for activity in chunk[:2]),
+                "blocks": blocks,
+            }
+        )
+    return days
+
+
+def _budget_fit(median_usd):
+    """Which budget tiers ($, $$, $$$) a typical stay suits."""
+    if median_usd is None:
+        return [2]
+    if median_usd < 90:
+        return [1, 2]
+    if median_usd < 180:
+        return [2]
+    return [2, 3]
+
+
+def _average_daily_budget(json_destinations, currency_code):
+    """Daily budget for a new city: the average of JSON cities with the same currency."""
+    same = [
+        d["currency"]["daily_budget"]
+        for d in json_destinations
+        if d["currency"]["code"] == currency_code
+    ]
+    if not same:
+        default_usd = getattr(backend_planner(), "DEFAULT_DAILY_SPEND", 60)
+        amount = from_usd(default_usd, currency_code)
+        return {"min": amount, "max": amount * 2, "note": "per person / day, estimate"}
+    return {
+        "min": round(statistics.mean(b["min"] for b in same)),
+        "max": round(statistics.mean(b["max"] for b in same)),
+        "note": f"per person / day, average of other {currency_code} cities",
+    }
+
+
+def _new_city(db_city, json_destinations):
+    """Turn a database-only city into a destination the templates can show."""
+    code = db_city["currency_code"]
+    vibe = VIBE_MAP.get(db_city["primary_vibe"].lower())
+    return {
+        "id": _slug(db_city["city"]),
+        "city": db_city["city"],
+        "country": db_city["country"],
+        "name": f"{db_city['city']}, {db_city['country']}",
+        "region": db_city["country"],
+        "descriptor": f"{db_city['primary_vibe']} · {db_city['climate']} climate",
+        "vibes": [vibe] if vibe else [],
+        "related_vibes": [],
+        "best_seasons": CLIMATE_SEASONS.get(db_city["climate"].lower(), []),
+        "budget_fit": _budget_fit(db_city["median_hotel_usd"]),
+        "base_score": NEW_CITY_BASE_SCORE,
+        "hotels": [dict(listing) for listing in db_city["listings"]],
+        "itinerary": _activity_itinerary(db_city["activities"]),
+        "currency": {
+            "code": code,
+            **CURRENCY_INFO.get(code, {"name": code, "symbol": ""}),
+            "daily_budget": _average_daily_budget(json_destinations, code),
+        },
+        "source": "database",
+    }
+
+
+def combine_destinations(json_destinations):
+    """JSON destinations plus database facts and database-only cities."""
+    db_cities = load_database_cities()
+    combined = []
+    used = set()
+
+    for destination in json_destinations:
+        key = destination.get("city", "").lower()
+        db_city = db_cities.get(key)
+        if db_city:
+            used.add(key)
+            destination = {**destination, "db_info": db_city}
+        combined.append(destination)
+
+    for key, db_city in db_cities.items():
+        if key not in used:
+            combined.append({**_new_city(db_city, json_destinations), "db_info": db_city})
+
+    return combined
+
+
+# ---------------------------------------------------------------------------
+# Trip total with the backend planner's formula
+# ---------------------------------------------------------------------------
+
+def trip_total(destination, hotel_price_usd, days):
+    """Full trip estimate in USD using planner.calculate_cost from backend/planner.py.
+
+    Returns None when the backend planner is not available.
+    """
+    planner_module = backend_planner()
+    if planner_module is None or hotel_price_usd is None:
+        return None
+
+    db_info = destination.get("db_info") or {}
+    flight = db_info.get("flight_cost_usd")
+    backend_destination = {
+        "avg_flight_cost": flight or 0,
+        "hotel_per_night": hotel_price_usd,
+    }
+    spend = daily_spend_usd(destination)
+    if spend is not None:
+        backend_destination["avg_daily_spend"] = spend
+
+    total = planner_module.calculate_cost({"days": days}, backend_destination)
+    return {
+        "total_usd": round(total),
+        "flight_usd": flight,
+        "includes_flight": bool(flight),
+        "daily_spend_usd": spend,
+    }

@@ -1,2 +1,25 @@
 #  holiday-project-planner
 🚀 Features Interactive Questionnaire: A step-by-step, engaging survey to understand the user's budget, travel style (adventure vs. relaxation), and climate preferences.  Smart Destination Matching: A custom algorithm that matches user inputs to the most suitable travel destinations.  AI-Generated Itineraries: Integration with AI (OpenAI/Gemini) to create personalized, day-by-day vacation plans.  Responsive UI: A clean, modern interface that beautifully displays destination cards, hotel options, and travel routes.
+
+## Running the project
+
+The website is the Django app in `COMP303/`. It uses the team's backend code
+directly, so there is only one server to start:
+
+```bash
+cd COMP303
+pip install -r requirements.txt
+python manage.py runserver
+```
+
+Then open http://127.0.0.1:8000.
+
+How the pieces fit together:
+
+- `COMP303/` — the website (Django). Pages, forms, styles.
+- `COMP303/data/destinations.json` — hand-written cities with itineraries and travel windows.
+- `backend/travel_planner.db` — database of cities, Airbnb listings and activities.
+- `backend/data.py`, `backend/planner.py` — database loader and trip cost / matching logic.
+- `COMP303/planner/integration.py` — connects the website to `backend/` without changing those files:
+  combines both city lists, converts database prices to USD and uses `planner.calculate_cost` for the trip total.
+- `frontend/` (React starter) and `db_backend/` (FastAPI, on the `furkan` branch) are not used by the website.
