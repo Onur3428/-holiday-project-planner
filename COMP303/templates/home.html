@@ -2,7 +2,9 @@
 {% load static %}
 
 {% block title %}Travel Advisor — Find your next international destination{% endblock %}
+{% block meta_description %}Answer four quick questions about your travel style, budget, season and currency and get a shortlist of international destinations with a 3-day plan.{% endblock %}
 {% block home_active %}is-current{% endblock %}
+{% block home_aria %}aria-current="page"{% endblock %}
 
 {% block content %}
 <section class="hero container" aria-labelledby="hero-title">
@@ -13,23 +15,23 @@
   <section class="form-card" id="quiz" aria-labelledby="form-title">
     <div class="form-heading">
       <h2 id="form-title">Build your trip profile</h2>
-      <span class="step-counter">5 QUICK CHOICES</span>
+      <span class="step-counter">4 QUICK CHOICES</span>
     </div>
 
-    <form class="preference-form" method="get" action="{% url 'home' %}">
+    <form class="preference-form" method="get" action="{% url 'home' %}#results">
       <fieldset class="quiz-step">
         <legend class="step-label"><span class="step-number">1</span> Travel vibe</legend>
         <div class="option-row">
-          <input class="option-input" type="radio" id="vibe-cultural" name="vibe" value="cultural" {% if vibe == "cultural" %}checked{% endif %} />
+          <input class="option-input" type="radio" required id="vibe-cultural" name="vibe" value="cultural" {% if vibe == "cultural" %}checked{% endif %} />
           <label class="option" for="vibe-cultural">Cultural City</label>
 
-          <input class="option-input" type="radio" id="vibe-relaxing" name="vibe" value="relaxing" {% if vibe == "relaxing" %}checked{% endif %} />
+          <input class="option-input" type="radio" required id="vibe-relaxing" name="vibe" value="relaxing" {% if vibe == "relaxing" %}checked{% endif %} />
           <label class="option" for="vibe-relaxing">Relaxing Beach</label>
 
-          <input class="option-input" type="radio" id="vibe-nature" name="vibe" value="nature" {% if vibe == "nature" %}checked{% endif %} />
+          <input class="option-input" type="radio" required id="vibe-nature" name="vibe" value="nature" {% if vibe == "nature" %}checked{% endif %} />
           <label class="option" for="vibe-nature">Nature &amp; Adventure</label>
 
-          <input class="option-input" type="radio" id="vibe-food" name="vibe" value="food" {% if vibe == "food" %}checked{% endif %} />
+          <input class="option-input" type="radio" required id="vibe-food" name="vibe" value="food" {% if vibe == "food" %}checked{% endif %} />
           <label class="option" for="vibe-food">Food &amp; Culinary</label>
         </div>
       </fieldset>
@@ -37,14 +39,14 @@
       <fieldset class="quiz-step">
         <legend class="step-label"><span class="step-number">2</span> Budget tier</legend>
         <div class="option-row">
-          <input class="option-input budget-input" type="radio" id="budget-1" name="budget" value="1" {% if budget == "1" %}checked{% endif %} />
-          <label class="option budget-option" for="budget-1">$</label>
+          <input class="option-input budget-input" type="radio" required id="budget-1" name="budget" value="1" {% if budget == "1" %}checked{% endif %} />
+          <label class="option budget-option" for="budget-1" aria-label="Budget tier 1: Low">$</label>
 
-          <input class="option-input budget-input" type="radio" id="budget-2" name="budget" value="2" {% if budget == "2" %}checked{% endif %} />
-          <label class="option budget-option" for="budget-2">$$</label>
+          <input class="option-input budget-input" type="radio" required id="budget-2" name="budget" value="2" {% if budget == "2" %}checked{% endif %} />
+          <label class="option budget-option" for="budget-2" aria-label="Budget tier 2: Mid-range">$$</label>
 
-          <input class="option-input budget-input" type="radio" id="budget-3" name="budget" value="3" {% if budget == "3" %}checked{% endif %} />
-          <label class="option budget-option" for="budget-3">$$$</label>
+          <input class="option-input budget-input" type="radio" required id="budget-3" name="budget" value="3" {% if budget == "3" %}checked{% endif %} />
+          <label class="option budget-option" for="budget-3" aria-label="Budget tier 3: High">$$$</label>
         </div>
       </fieldset>
 
@@ -52,16 +54,16 @@
         <legend class="step-label"><span class="step-number">3</span> Season &amp; travel window</legend>
         <div class="option-row season-row">
           <div class="season-options">
-            <input class="option-input season-input" type="radio" id="season-spring" name="season" value="spring" {% if season == "spring" %}checked{% endif %} />
+            <input class="option-input season-input" type="radio" required id="season-spring" name="season" value="spring" {% if season == "spring" %}checked{% endif %} />
             <label class="option season-option" for="season-spring">Spring</label>
 
-            <input class="option-input season-input" type="radio" id="season-summer" name="season" value="summer" {% if season == "summer" %}checked{% endif %} />
+            <input class="option-input season-input" type="radio" required id="season-summer" name="season" value="summer" {% if season == "summer" %}checked{% endif %} />
             <label class="option season-option" for="season-summer">Summer</label>
 
-            <input class="option-input season-input" type="radio" id="season-autumn" name="season" value="autumn" {% if season == "autumn" %}checked{% endif %} />
+            <input class="option-input season-input" type="radio" required id="season-autumn" name="season" value="autumn" {% if season == "autumn" %}checked{% endif %} />
             <label class="option season-option" for="season-autumn">Autumn</label>
 
-            <input class="option-input season-input" type="radio" id="season-winter" name="season" value="winter" {% if season == "winter" %}checked{% endif %} />
+            <input class="option-input season-input" type="radio" required id="season-winter" name="season" value="winter" {% if season == "winter" %}checked{% endif %} />
             <label class="option season-option" for="season-winter">Winter</label>
           </div>
         </div>
@@ -73,7 +75,7 @@
           <div class="select-field">
             <label for="currency">Local currency</label>
             <select id="currency" name="currency">
-              <option value="any" {% if currency == "any" %}selected{% endif %}>Any currency</option>
+              <option value="any" {% if not currency or currency == "any" %}selected{% endif %}>Any currency</option>
               {% for option in currency_options %}
               <option value="{{ option.code }}" {% if currency == option.code %}selected{% endif %}>{{ option.name }} ({{ option.code }})</option>
               {% endfor %}
@@ -82,30 +84,22 @@
           <div class="select-field">
             <label for="country">Country</label>
             <select id="country" name="country">
-              <option value="any" {% if country == "any" %}selected{% endif %}>All countries</option>
+              <option value="any" {% if not country or country == "any" %}selected{% endif %}>All countries</option>
               {% for option in country_options %}
               <option value="{{ option }}" {% if country == option %}selected{% endif %}>{{ option }}</option>
               {% endfor %}
             </select>
           </div>
-          <p class="form-hint">Matching across {{ destination_count }} curated destinations and {{ currency_options|length }} local currencies.</p>
-        </div>
-      </fieldset>
-
-      <fieldset class="quiz-step">
-        <legend class="step-label"><span class="step-number">5</span> Trip length</legend>
-        <div class="filter-row">
-          <div class="select-field days-field">
-            <label for="days">Number of days</label>
-            <input id="days" name="days" type="number" min="{{ min_days }}" max="{{ max_days }}" value="{{ days }}" />
-          </div>
-          <p class="form-hint">Used for your hotel and spending estimate ({{ min_days }}–{{ max_days }} days).</p>
+          <p class="form-hint">
+            Matching across {{ destination_count|default:"curated" }} destinations and {{ currency_options|length|default:"multiple" }} local currencies.
+          </p>
         </div>
       </fieldset>
 
       <div class="quiz-actions">
         <button class="btn btn-teal generate-btn" type="submit">Generate My Trip Plan <span aria-hidden="true">→</span></button>
-        <p class="quiz-helper">Server-rendered results. No account needed.</p>
+        <a class="quiz-reset" href="{% url 'home' %}#quiz">Reset</a>
+        <p class="quiz-helper">Free to use. No account needed.</p>
       </div>
     </form>
   </section>
@@ -115,72 +109,105 @@
   <p class="eyebrow">YOUR SHORTLIST</p>
   <h2 class="section-title" id="results-heading">Destinations matched to your profile</h2>
   <p class="section-subtitle">
-    {{ vibe_label }} · {{ budget_label }} budget · {{ season_label }} travel · {{ days }} day{{ days|pluralize }} ·
-    {% if currency == "any" %}any currency{% else %}{{ currency }}{% endif %} ·
-    {% if country == "any" %}all countries{% else %}{{ country }}{% endif %}
+    {{ vibe_label|default:"Any vibe" }} · {{ budget_label|default:"Flexible" }} budget · {{ season_label|default:"Any season" }} travel ·
+    {% if not currency or currency == "any" %}any currency{% else %}{{ currency }}{% endif %} ·
+    {% if not country or country == "any" %}all countries{% else %}{{ country }}{% endif %}
   </p>
-  <p class="result-count">Showing {{ destinations|length }} of {{ match_count }} matching destinations.</p>
+  <p class="result-count">
+    Showing {{ destinations|length }} of {{ match_count|default:destinations|length }} matching destinations.
+  </p>
 
   {% if destinations %}
   <div class="destination-grid">
     {% for destination in destinations %}
     <article class="destination-card{% if forloop.first %} is-featured{% endif %}">
       <div class="card-media{% if not destination.image_url %} card-media--fallback{% endif %}"{% if destination.image_url %} style="background-image: url('{{ destination.image_url }}');"{% endif %}>
-        <span class="card-media-label">{{ destination.country }}</span>
+        <span class="card-media-label">{{ destination.country|default:"International" }}</span>
         <span class="weather-pill">
-          {% if destination.live_weather %}
+          {% if destination.live_weather and destination.live_weather.temp %}
             ☀ {{ destination.live_weather.temp }}°C
-          {% else %}
+          {% elif destination.dates and destination.dates.weather %}
             ☀ {{ destination.dates.weather }}
+          {% else %}
+            ☀ Seasonal forecast
           {% endif %}
         </span>
       </div>
 
       <header class="destination-header">
         <div>
-          <p class="card-eyebrow">MATCH {{ forloop.counter }}</p>
-          <h3 class="destination-name">{{ destination.name }}</h3>
-          <p class="destination-location">{{ destination.region }}</p>
-          <p class="destination-descriptor">{{ destination.descriptor }}</p>
+          <p class="card-eyebrow">{% if forloop.first %}TOP PICK · {% endif %}MATCH {{ forloop.counter }}</p>
+          <h3 class="destination-name">{{ destination.name|default:destination.city|default:"Destination" }}</h3>
+          {% if destination.region %}
+            <p class="destination-location">{{ destination.region }}</p>
+          {% endif %}
+          {% if destination.descriptor %}
+            <p class="destination-descriptor">{{ destination.descriptor }}</p>
+          {% endif %}
         </div>
-        <span class="match-badge">{{ destination.match_score }}% Match</span>
+        {% if destination.match_score %}
+          <span class="match-badge">{{ destination.match_score }}% Match</span>
+        {% endif %}
       </header>
 
-      <p class="card-summary">{{ destination.summary }}</p>
+      <p class="card-summary">{{ destination.summary|default:"Tailored itinerary highlights and trip cost breakdown available on the detail view." }}</p>
 
       <div class="tag-row">
-        {% for label in destination.destination_vibe_labels %}
-        <span class="tag{% if label == destination.vibe_label %} tag-teal{% endif %}">{{ label }}</span>
-        {% endfor %}
-        <span class="tag">{{ destination.dates.range }}</span>
+        <span class="tag">{{ destination.vibe_label|default:destination.primary_vibe|default:"Curated" }}</span>
+        {% if destination.budget_label %}
+          <span class="tag tag-teal">{{ destination.budget_label|capfirst }}</span>
+        {% endif %}
+        {% if destination.dates and destination.dates.range %}
+          <span class="tag">{{ destination.dates.range }}</span>
+        {% endif %}
       </div>
 
       <div class="card-quick-stats">
         <div>
           <span class="info-label">DAILY BUDGET</span>
-          <strong>{{ destination.daily_budget_display }}</strong>
+          <strong>{{ destination.daily_budget_display|default:"See breakdown" }}</strong>
         </div>
         <div>
           <span class="info-label">STAYS FROM</span>
           <strong>
-            {% if destination.cheapest_hotel %}${{ destination.cheapest_hotel.price }}/night{% else %}—{% endif %}
+            {% with first_hotel=destination.hotels.0 %}
+              {% if first_hotel and first_hotel.converted_price %}
+                {{ first_hotel.converted_price }}
+              {% elif first_hotel and first_hotel.price %}
+                ${{ first_hotel.price }}/night
+              {% elif destination.hotel_per_night %}
+                ${{ destination.hotel_per_night }}/night
+              {% else %}
+                Varies
+              {% endif %}
+            {% endwith %}
           </strong>
         </div>
       </div>
 
+      {% if destination.id %}
       <div class="card-footer-actions">
-        <a class="btn btn-teal card-detail-btn" href="{% url 'destination_detail' destination.id %}?{{ destination.detail_query }}">
-          View Plan, Hotels &amp; Routes <span aria-hidden="true">→</span>
+        <a class="btn btn-teal card-detail-btn" href="{% url 'destination_detail' destination.id %}?vibe={{ vibe|default:'' }}&budget={{ budget|default:'' }}&season={{ season|default:'' }}&currency={{ currency|default:'any'|urlencode }}&country={{ country|default:'any'|urlencode }}">
+          View Full 3-Day Plan <span aria-hidden="true">→</span>
         </a>
       </div>
+      {% endif %}
     </article>
     {% endfor %}
   </div>
   {% else %}
   <div class="empty-state">
     <h3>No destinations match those filters</h3>
-    <p>Try another currency or country, or reset the form to see all {{ destination_count }} destinations.</p>
-    <a class="btn btn-teal" href="{% url 'home' %}">Reset filters</a>
+    <p>Your combination is quite specific. Try one of these:</p>
+    <ul class="empty-tips">
+      <li>Set currency to <strong>Any currency</strong></li>
+      <li>Set country to <strong>All countries</strong></li>
+      <li>Try a different season or budget tier</li>
+    </ul>
+    <div class="empty-actions">
+      <a class="btn btn-teal" href="{% url 'home' %}#quiz">Edit my filters</a>
+      <a class="btn btn-coral" href="{% url 'home' %}">Reset all{% if destination_count %} ({{ destination_count }} destinations){% endif %}</a>
+    </div>
   </div>
   {% endif %}
 </section>

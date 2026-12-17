@@ -2,7 +2,10 @@
 {% load static %}
 
 {% block title %}About Us — Travel Advisor{% endblock %}
+{% block meta_description %}Learn how Travel Advisor turns a few simple preferences into a destination shortlist, a smart travel window, currency guidance and a 3-day plan.{% endblock %}
+{% block og_title %}About Us — Travel Advisor{% endblock %}
 {% block about_active %}is-current{% endblock %}
+{% block about_aria %}aria-current="page"{% endblock %}
 
 {% block content %}
 <section class="about-page container" aria-labelledby="about-title">
@@ -14,7 +17,7 @@
     <article class="about-card">
       <span class="about-icon" aria-hidden="true">◉</span>
       <h3>Built for the world</h3>
-      <p>From Istanbul's bazaars to Kyoto's temples and Lisbon's tiled lanes, every plan is shaped around distinct regions and seasons across {{ country_count }} countries.</p>
+      <p>From Istanbul's bazaars to Kyoto's temples and Lisbon's tiled lanes, every plan is shaped around distinct regions and seasons across {{ country_count|default:"multiple" }} countries.</p>
     </article>
     <article class="about-card">
       <span class="about-icon" aria-hidden="true">¤</span>
@@ -29,22 +32,23 @@
   </div>
 
   <section class="how-section" id="how-it-works" aria-labelledby="how-title">
+    <p class="eyebrow">SIMPLE PROCESS</p>
     <h2 class="section-title" id="how-title">How it works</h2>
     <div class="how-steps">
       <article class="how-step">
-        <span>01</span>
+        <span class="step-badge">01</span>
         <h3>Tell us your vibe</h3>
-        <p>Pick a travel style, budget tier, season, currency, country, and trip length using the standard HTML form on the home page.</p>
+        <p>Pick a travel style, budget tier, season, currency and country in a quick four-step form on the home page.</p>
       </article>
       <article class="how-step">
-        <span>02</span>
+        <span class="step-badge">02</span>
         <h3>Get your shortlist</h3>
-        <p>Django filters and scores {{ destination_count }} curated destinations against your preferences, then renders the best matches.</p>
+        <p>We compare {{ destination_count|default:"curated" }} destinations against your preferences and show the best matches first, each with a match score.</p>
       </article>
       <article class="how-step">
-        <span>03</span>
+        <span class="step-badge">03</span>
         <h3>Explore each plan</h3>
-        <p>Compare stays, get a cost estimate, and open each day's walking route in Google Maps — all rendered on the server.</p>
+        <p>Open any destination to see local currency details, recommended stays, the best travel window and a complete three-day itinerary.</p>
       </article>
     </div>
     <a class="btn btn-coral" href="{% url 'home' %}#quiz">Build my trip profile →</a>
@@ -53,7 +57,7 @@
   <section class="about-cta">
     <div>
       <h2>Ready to find your place in the world?</h2>
-      <p>Five quick choices stand between you and a complete vacation plan.</p>
+      <p>Four quick choices stand between you and a complete vacation plan.</p>
     </div>
     <a class="btn btn-teal" href="{% url 'home' %}#quiz">Generate My Trip Plan</a>
   </section>
