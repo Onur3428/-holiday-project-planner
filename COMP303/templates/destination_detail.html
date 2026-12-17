@@ -86,7 +86,7 @@
         <p class="info-detail">Check forecast closer to departure</p>
       {% endif %}
       {% if destination.best_seasons %}
-        <p class="info-note">Best seasons: {{ destination.best_seasons_display }}</p>
+        <p class="info-note">Best seasons: {{ destination.best_seasons_display }}{% if destination.seasons_estimated %} (estimated from its {{ destination.db_info.climate|lower }} climate){% endif %}</p>
       {% endif %}
     </section>
   </div>
@@ -139,6 +139,10 @@
         <label for="days">Number of days</label>
         <input id="days" name="days" type="number" min="{{ min_days }}" max="{{ max_days }}" value="{{ days }}" required />
       </div>
+      <div class="select-field days-field">
+            <label for="max_budget">Total budget (USD, optional)</label>
+            <input id="max_budget" name="max_budget" type="number" min="{{ min_budget_usd }}" max="{{ max_budget_usd }}" step="1" value="{{ max_budget|default_if_none:'' }}" placeholder="e.g. 2000" />
+          </div>
       {% if destination.hotels %}
       <div class="select-field">
         <label for="hotel">Hotel</label>
@@ -172,6 +176,13 @@
           <p class="info-detail">
             {% if trip_total.includes_flight %}Flight ${{ trip_total.flight_usd }} + {% endif %}stay + about ${{ trip_total.daily_spend_usd }}/day spending
           </p>
+          {% if budget_check %}
+            {% if budget_check.fits %}
+              <p class="budget-status is-ok">Fits your ${{ budget_check.budget_usd }} budget (${{ budget_check.difference_usd }} to spare{% if not budget_check.includes_flight %}, before the flight{% endif %})</p>
+            {% else %}
+              <p class="budget-status is-over">${{ budget_check.difference_usd }} over your ${{ budget_check.budget_usd }} budget{% if not budget_check.includes_flight %} even before the flight{% endif %}. Try fewer days or a cheaper stay.</p>
+            {% endif %}
+          {% endif %}
           <p class="info-note">
             {% if trip_total.includes_flight %}Flight price from our database.{% else %}Flights not included: no flight data for this city yet.{% endif %}
             Local prices converted to USD at approximate rates.
@@ -237,7 +248,7 @@
       </section>
       <section class="info-panel">
         <p class="info-label">THINGS TO DO</p>
-        <p class="info-value">{{ db.activities|length }} places</p>
+        <p class="info-value">{{ db.activity_count }} places</p>
         <ul class="db-activity-list">
           {% for activity in db.activities|slice:":6" %}
           <li>{{ activity.name }}{% if activity.is_free %} · free{% endif %}</li>

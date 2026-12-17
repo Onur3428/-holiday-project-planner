@@ -33,8 +33,22 @@ def parse_days(request):
     return parse_int(request.GET.get("days"), DEFAULT_DAYS, MIN_DAYS, MAX_DAYS)
 
 
+MIN_BUDGET_USD = 100
+MAX_BUDGET_USD = 100000
+
+
+def parse_budget_usd(request):
+    """Optional total trip budget in USD; None when empty or not a number."""
+    raw = (request.GET.get("max_budget") or "").strip()
+    if not raw:
+        return None
+    value = parse_int(raw, None, MIN_BUDGET_USD, MAX_BUDGET_USD)
+    return value
+
+
 def build_query(**params):
-    """Build a query string that keeps every choice when moving between pages."""
+    """Build a query string; empty values (like no budget) are left out."""
+    params = {key: value for key, value in params.items() if value not in (None, "")}
     return urllib.parse.urlencode(params)
 
 

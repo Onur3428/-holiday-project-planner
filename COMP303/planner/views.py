@@ -223,16 +223,23 @@ def home(request):
     if country != ANY and country not in valid_countries:
         country = ANY
     days = td.parse_days(request)
+    max_budget = td.parse_budget_usd(request)
 
     ranked, match_count = pick_destinations(vibe, budget, season, currency, country)
     images = td.fetch_all(destination_image, ranked)
     detail_query = td.build_query(
-        vibe=vibe, budget=budget, season=season, currency=currency, country=country, days=days
+        vibe=vibe, budget=budget, season=season, currency=currency, country=country,
+        days=days, max_budget=max_budget,
     )
     destinations = []
     for destination, image_url in zip(ranked, images):
         decorated = decorate_destination(destination, vibe, budget, season, days, image_url)
         decorated["detail_query"] = detail_query
+        # Card estimate uses the hotel recommended for the chosen budget tier.
+        hotel = decorated["recommended_hotel"]
+        price = hotel["price"] if hotel else None
+        decorated["trip_total"] = integration.trip_total(destination, price, days)
+        decorated["budget_check"] = integration.budget_check(destination, price, days, max_budget)
         destinations.append(decorated)
 
     context = {
@@ -245,8 +252,11 @@ def home(request):
         "currency": currency,
         "country": country,
         "days": days,
+        "max_budget": max_budget,
         "min_days": td.MIN_DAYS,
         "max_days": td.MAX_DAYS,
+        "min_budget_usd": td.MIN_BUDGET_USD,
+        "max_budget_usd": td.MAX_BUDGET_USD,
         "destination_count": len(load_destinations()),
         "match_count": match_count,
         "budget_label": BUDGET_LABELS[budget],
@@ -301,8 +311,10 @@ def destination_detail(request, dest_id):
     if country not in country_options:
         country = ANY
     days = td.parse_days(request)
+    max_budget = td.parse_budget_usd(request)
     query = dict(
-        vibe=vibe, budget=budget, season=season, currency=currency, country=country, days=days
+        vibe=vibe, budget=budget, season=season, currency=currency, country=country,
+        days=days, max_budget=max_budget,
     )
 
     decorated = decorate_destination(destination, vibe, budget, season, days)
@@ -313,9 +325,9 @@ def destination_detail(request, dest_id):
     for hotel in hotels:
         hotel["select_query"] = td.build_query(**query, hotel=hotel["index"])
     selected = plan["selected_hotel"]
-    plan["trip_total"] = integration.trip_total(
-        destination, selected["price"] if selected else None, days
-    )
+    selected_price = selected["price"] if selected else None
+    plan["trip_total"] = integration.trip_total(destination, selected_price, days)
+    plan["budget_check"] = integration.budget_check(destination, selected_price, days, max_budget)
 
     return render(
         request,
@@ -328,8 +340,11 @@ def destination_detail(request, dest_id):
             "currency": currency,
             "country": country,
             "days": days,
+            "max_budget": max_budget,
             "min_days": td.MIN_DAYS,
             "max_days": td.MAX_DAYS,
+            "min_budget_usd": td.MIN_BUDGET_USD,
+            "max_budget_usd": td.MAX_BUDGET_USD,
             "back_query": td.build_query(**query),
             **plan,
         },

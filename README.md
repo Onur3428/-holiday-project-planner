@@ -21,5 +21,6 @@ How the pieces fit together:
 - `backend/travel_planner.db` — database of cities, Airbnb listings and activities.
 - `backend/data.py`, `backend/planner.py` — database loader and trip cost / matching logic.
 - `COMP303/planner/integration.py` — connects the website to `backend/` without changing those files:
-  combines both city lists, converts database prices to USD and uses `planner.calculate_cost` for the trip total.
+  combines both city lists, converts database prices to USD (approximate rates in `USD_RATES`), and uses
+  `planner.calculate_cost` and `planner.is_within_budget` for trip totals and the optional budget check.
 - `frontend/` (React starter) and `db_backend/` (FastAPI, on the `furkan` branch) are not used by the website.

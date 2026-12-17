@@ -69,6 +69,20 @@ CLIMATE_SEASONS = {
 }
 NEW_CITY_BASE_SCORE = 85  # below the hand-curated JSON cities
 
+# The activities table mixes sights with bus companies, boat rentals and
+# yearly festivals. Sights are put first; the rest is left out of the
+# day plans (they still count in the "things to do" total).
+SIGHT_WORDS = (
+    "museum", "museu", "park", "parc", "garden", "house", "casa", "palace", "palau",
+    "church", "kerk", "cathedral", "basilica", "synagogue", "mosque", "temple", "shrine",
+    "tower", "torre", "market", "mercat", "square", "plaça", "plein", "bridge", "brug",
+    "monument", "gallery", "castle", "hill", "beach", "harbour", "port", "rambla",
+)
+NOT_A_SIGHT_WORDS = (
+    "bus", "boat", "rent", "company", "b.v.", "cruise", "segway", "festival", "week",
+    "new year", "day", "fashion", "film", "event", "fira", "gym", "hall", "arena",
+)
+
 ACTIVITY_SLOTS = [("MORNING", "09:30 AM"), ("AFTERNOON", "02:00 PM"), ("EVENING", "06:30 PM")]
 
 
@@ -183,7 +197,20 @@ def _city_details(connection, destination_id, currency_code):
         {"name": name, "is_free": cost == 0, "hours": hours}
         for name, cost, hours in activity_rows
     ]
-    return listings, activities, len(hotel_rows)
+    return listings, rank_activities(activities), len(activity_rows), len(hotel_rows)
+
+
+def _has_word(name, words):
+    lowered = name.lower()
+    return any(word in lowered for word in words)
+
+
+def rank_activities(activities):
+    """Sights first, then other places; transport, rentals and events left out."""
+    places = [a for a in activities if not _has_word(a["name"], NOT_A_SIGHT_WORDS)]
+    sights = [a for a in places if _has_word(a["name"], SIGHT_WORDS)]
+    others = [a for a in places if not _has_word(a["name"], SIGHT_WORDS)]
+    return sights + others
 
 
 @lru_cache(maxsize=1)
@@ -216,7 +243,9 @@ def load_database_cities():
             code = COUNTRY_CURRENCY.get(row["country"].lower())
             if key not in ids or code is None:
                 continue
-            listings, activities, listing_count = _city_details(connection, ids[key], code)
+            listings, activities, activity_count, listing_count = _city_details(
+                connection, ids[key], code
+            )
             cities[key] = {
                 "city": row["city"],
                 "country": row["country"],
@@ -228,6 +257,7 @@ def load_database_cities():
                 "listing_count": listing_count,
                 "listings": listings,
                 "activities": activities,
+                "activity_count": activity_count,
             }
     finally:
         connection.close()
@@ -314,6 +344,7 @@ def _new_city(db_city, json_destinations):
         "best_seasons": CLIMATE_SEASONS.get(db_city["climate"].lower(), []),
         "budget_fit": _budget_fit(db_city["median_hotel_usd"]),
         "base_score": NEW_CITY_BASE_SCORE,
+        "seasons_estimated": True,
         "hotels": [dict(listing) for listing in db_city["listings"]],
         "itinerary": _activity_itinerary(db_city["activities"]),
         "currency": {
@@ -350,6 +381,38 @@ def combine_destinations(json_destinations):
 # Trip total with the backend planner's formula
 # ---------------------------------------------------------------------------
 
+def _backend_destination(destination, hotel_price_usd):
+    """The destination in the shape backend/planner.py expects."""
+    db_info = destination.get("db_info") or {}
+    backend_destination = {
+        "avg_flight_cost": db_info.get("flight_cost_usd") or 0,
+        "hotel_per_night": hotel_price_usd,
+    }
+    spend = daily_spend_usd(destination)
+    if spend is not None:
+        backend_destination["avg_daily_spend"] = spend
+    return backend_destination
+
+
+def budget_check(destination, hotel_price_usd, days, budget_usd):
+    """Is the trip within the user's total budget? Uses planner.is_within_budget.
+
+    Returns None when there is no budget or the backend planner is missing.
+    """
+    planner_module = backend_planner()
+    if planner_module is None or hotel_price_usd is None or not budget_usd:
+        return None
+    answers = {"budget": budget_usd, "days": days}
+    backend_destination = _backend_destination(destination, hotel_price_usd)
+    total = round(planner_module.calculate_cost(answers, backend_destination))
+    return {
+        "budget_usd": budget_usd,
+        "fits": planner_module.is_within_budget(answers, backend_destination),
+        "difference_usd": abs(budget_usd - total),
+        "includes_flight": bool(backend_destination["avg_flight_cost"]),
+    }
+
+
 def trip_total(destination, hotel_price_usd, days):
     """Full trip estimate in USD using planner.calculate_cost from backend/planner.py.
 
@@ -359,16 +422,9 @@ def trip_total(destination, hotel_price_usd, days):
     if planner_module is None or hotel_price_usd is None:
         return None
 
-    db_info = destination.get("db_info") or {}
-    flight = db_info.get("flight_cost_usd")
-    backend_destination = {
-        "avg_flight_cost": flight or 0,
-        "hotel_per_night": hotel_price_usd,
-    }
+    flight = (destination.get("db_info") or {}).get("flight_cost_usd")
     spend = daily_spend_usd(destination)
-    if spend is not None:
-        backend_destination["avg_daily_spend"] = spend
-
+    backend_destination = _backend_destination(destination, hotel_price_usd)
     total = planner_module.calculate_cost({"days": days}, backend_destination)
     return {
         "total_usd": round(total),

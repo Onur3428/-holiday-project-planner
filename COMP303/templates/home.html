@@ -97,13 +97,17 @@
       </fieldset>
 
       <fieldset class="quiz-step">
-        <legend class="step-label"><span class="step-number">5</span> Trip length</legend>
+        <legend class="step-label"><span class="step-number">5</span> Trip length &amp; budget</legend>
         <div class="filter-row">
           <div class="select-field days-field">
             <label for="days">Number of days</label>
             <input id="days" name="days" type="number" min="{{ min_days }}" max="{{ max_days }}" value="{{ days }}" required />
           </div>
-          <p class="form-hint">Used for your hotel nights and trip cost estimate ({{ min_days }}–{{ max_days }} days).</p>
+          <div class="select-field days-field">
+            <label for="max_budget">Total budget (USD, optional)</label>
+            <input id="max_budget" name="max_budget" type="number" min="{{ min_budget_usd }}" max="{{ max_budget_usd }}" step="1" value="{{ max_budget|default_if_none:'' }}" placeholder="e.g. 2000" />
+          </div>
+          <p class="form-hint">Days set your hotel nights. Add a total budget to see which trips fit it (flight, stay and daily spending).</p>
         </div>
       </fieldset>
 
@@ -120,7 +124,7 @@
   <p class="eyebrow">YOUR SHORTLIST</p>
   <h2 class="section-title" id="results-heading">Destinations matched to your profile</h2>
   <p class="section-subtitle">
-    {{ vibe_label|default:"Any vibe" }} · {{ budget_label|default:"Flexible" }} budget · {{ season_label|default:"Any season" }} travel · {{ days }} day{{ days|pluralize }} ·
+    {{ vibe_label|default:"Any vibe" }} · {{ budget_label|default:"Flexible" }} budget · {{ season_label|default:"Any season" }} travel · {{ days }} day{{ days|pluralize }} ·{% if max_budget %} up to ${{ max_budget }} ·{% endif %}
     {% if not currency or currency == "any" %}any currency{% else %}{{ currency }}{% endif %} ·
     {% if not country or country == "any" %}all countries{% else %}{{ country }}{% endif %}
   </p>
@@ -170,6 +174,13 @@
         {% if destination.source == "database" %}
           <span class="tag">From hotel database</span>
         {% endif %}
+        {% if destination.budget_check %}
+          {% if destination.budget_check.fits %}
+            <span class="tag tag-ok">Fits your ${{ destination.budget_check.budget_usd }} budget{% if not destination.budget_check.includes_flight %} (excl. flight){% endif %}</span>
+          {% else %}
+            <span class="tag tag-over">${{ destination.budget_check.difference_usd }} over budget{% if not destination.budget_check.includes_flight %} (excl. flight){% endif %}</span>
+          {% endif %}
+        {% endif %}
         {% if destination.dates and destination.dates.range %}
           <span class="tag">{{ destination.dates.range }}</span>
         {% endif %}
@@ -188,6 +199,12 @@
             {% else %}
               Varies
             {% endif %}
+          </strong>
+        </div>
+        <div>
+          <span class="info-label">TRIP TOTAL · {{ days }} DAY{{ days|pluralize:"S" }}</span>
+          <strong>
+            {% if destination.trip_total %}≈ ${{ destination.trip_total.total_usd }}{% if not destination.trip_total.includes_flight %}<span class="stat-note"> + flight</span>{% endif %}{% else %}—{% endif %}
           </strong>
         </div>
       </div>
