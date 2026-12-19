@@ -1293,3 +1293,15 @@ button:focus-visible {
   .nav-cta { padding: 0 8px; font-size: 12px; height: 34px; }
   .nav-inner { gap: 8px; }
 }
+
+/* === Share a trip === */
+.share-label { display: block; margin: 8px 0 6px; font-size: 12px; font-weight: 700; color: var(--muted); }
+.share-url { width: 100%; height: 42px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); color: var(--ink); font: inherit; font-size: 13px; }
+.share-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+.share-actions .btn { text-decoration: none; }
+.share-local { margin-top: 12px; }
+@media print { .share-box { display: none; } }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .share-url { background-color: #1e293b; border-color: rgba(148, 163, 184, 0.25); color: #f8fafc; }
+}
+:root[data-theme="dark"] .share-url { background-color: #1e293b; border-color: rgba(148, 163, 184, 0.25); color: #f8fafc; }

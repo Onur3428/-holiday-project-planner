@@ -521,9 +521,29 @@ def build_plan(request, destination, prefs):
         **({"stay": stay["stay_id"]} if stay else {}),
         hotel=plan["selected_hotel"]["index"] if plan["selected_hotel"] else None,
     )
+    plan["share"] = build_share(request, destination, plan["calendar_query"])
     plan["stay_id"] = stay["stay_id"] if stay else None
     plan["stays_count"] = count_stays(destination)
     return decorated, plan
+
+
+LOCAL_HOSTS = ("127.0.0.1", "localhost", "0.0.0.0", "[::1]")
+
+
+def build_share(request, destination, query):
+    """Link to this exact plan, plus ready-made WhatsApp and e-mail links."""
+    url = request.build_absolute_uri(f"/destination/{destination['id']}/?{query}")
+    message = _("My trip plan for %(city)s on Travel Advisor: %(url)s") % {
+        "city": destination.get("name", ""), "url": url,
+    }
+    subject = _("Trip plan: %(city)s") % {"city": destination.get("name", "")}
+    return {
+        "url": url,
+        "whatsapp": "https://wa.me/?" + urllib.parse.urlencode({"text": message}),
+        "email": "mailto:?" + urllib.parse.urlencode({"subject": subject, "body": message}, quote_via=urllib.parse.quote),
+        "is_local": request.get_host().split(":")[0] in LOCAL_HOSTS
+        or request.get_host().startswith("[::1]"),
+    }
 
 
 def destination_detail(request, dest_id):

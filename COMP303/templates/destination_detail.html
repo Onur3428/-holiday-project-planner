@@ -251,6 +251,20 @@
     {% endif %}
   </section>
 
+  <section class="detail-section share-box" id="share">
+    <h2 class="section-title">🔗 {% translate "Share this trip" %}</h2>
+    <p class="section-subtitle">{% translate "Anyone with this link sees the same plan: city, stay, days, dates and currency. No account needed." %}</p>
+    <label class="share-label" for="share-url">{% translate "Link to this plan (select it and copy)" %}</label>
+    <input id="share-url" class="share-url" type="text" readonly value="{{ share.url }}" />
+    <div class="share-actions">
+      <a class="btn btn-teal" href="{{ share.whatsapp }}" target="_blank" rel="noopener">{% translate "Share on WhatsApp" %}</a>
+      <a class="btn btn-coral" href="{{ share.email }}">{% translate "Send by e-mail" %}</a>
+    </div>
+    {% if share.is_local %}
+      <p class="info-note share-local">{% translate "Note: the site is running on this computer (127.0.0.1), so this link only opens here. Once the site is online, the same button gives a link anyone can open." %}</p>
+    {% endif %}
+  </section>
+
   <section class="detail-section" id="map">
     <h2 class="section-title">{% translate "Map" %}</h2>
     <nav class="map-tabs" aria-label="{% translate "Choose what the map shows" %}">
