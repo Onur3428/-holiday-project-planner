@@ -1138,3 +1138,11 @@ button:focus-visible {
   :root:not([data-theme="light"]) .live-weather { background-color: rgba(20, 184, 166, 0.16); color: #5eead4; }
 }
 :root[data-theme="dark"] .live-weather { background-color: rgba(20, 184, 166, 0.16); color: #5eead4; }
+
+/* === All stays page === */
+.see-all-stays { margin: 16px 0 0; }
+.see-all-stays .btn { text-decoration: none; }
+.stays-page .section-title { margin-top: 4px; }
+.pager { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 28px 0 8px; font-size: 13px; color: var(--muted); }
+.pager .btn { text-decoration: none; }
+.stays-note { margin-top: 20px; }

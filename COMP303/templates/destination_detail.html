@@ -102,6 +102,7 @@
           {% if hotel.neighborhood %}<p class="hotel-place">{{ hotel.neighborhood }}</p>{% endif %}
           <div class="hotel-badges">
             {% if hotel.is_recommended %}<span class="tag tag-teal">Fits your {{ destination.budget_label }} budget</span>{% endif %}
+            {% if hotel.from_stays_page %}<span class="tag">Picked from all stays</span>{% endif %}
             {% if hotel.is_selected %}<span class="tag tag-coral">Selected</span>{% endif %}
           </div>
           <p class="hotel-links">
@@ -122,6 +123,9 @@
       <p class="info-note">Stay recommendations will appear here once loaded.</p>
       {% endfor %}
     </div>
+    {% if stays_count > destination.hotels|length %}
+      <p class="see-all-stays"><a class="btn btn-teal" href="{% url 'destination_stays' destination.id %}?{{ back_query }}">See all {{ stays_count }} stays in {{ destination.city }} →</a></p>
+    {% endif %}
     {% if destination.source == "database" %}
       <p class="info-note">These stays come from our Airbnb listing database: a cheaper, a typical and a higher-priced option. {% include "partials/rates_note.html" %}</p>
     {% endif %}
@@ -135,6 +139,7 @@
       <input type="hidden" name="season" value="{{ season }}" />
       <input type="hidden" name="currency" value="{{ currency }}" />
       <input type="hidden" name="country" value="{{ country }}" />
+      {% if stay_id %}<input type="hidden" name="stay" value="{{ stay_id }}" />{% endif %}
       <div class="select-field days-field">
         <label for="days">Number of days</label>
         <input id="days" name="days" type="number" min="{{ min_days }}" max="{{ max_days }}" value="{{ days }}" required />

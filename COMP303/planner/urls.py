@@ -6,4 +6,5 @@ urlpatterns = [
     path("about/", views.about, name="about"),
     path("theme/", theme.set_theme, name="set_theme"),
     path("destination/<slug:dest_id>/", views.destination_detail, name="destination_detail"),
+    path("destination/<slug:dest_id>/stays/", views.destination_stays, name="destination_stays"),
 ]

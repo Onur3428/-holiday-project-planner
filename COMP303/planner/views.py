@@ -281,13 +281,15 @@ def about(request):
     )
 
 
-def destination_detail(request, dest_id):
-    """Render a dedicated detail page for a single destination."""
-    destinations = load_destinations()
-    destination = next((d for d in destinations if d["id"] == dest_id), None)
+def get_destination(dest_id):
+    destination = next((d for d in load_destinations() if d["id"] == dest_id), None)
     if destination is None:
         raise Http404("Destination not found")
+    return destination
 
+
+def read_preferences(request):
+    """The quiz choices carried between pages in the query string."""
     vibe = request.GET.get("vibe", "cultural")
     budget_raw = request.GET.get("budget", "2")
     season = request.GET.get("season", "spring")
@@ -311,42 +313,158 @@ def destination_detail(request, dest_id):
         currency = ANY
     if country not in country_options:
         country = ANY
-    days = td.parse_days(request)
-    max_budget = td.parse_budget_usd(request)
-    query = dict(
-        vibe=vibe, budget=budget, season=season, currency=currency, country=country,
-        days=days, max_budget=max_budget,
-    )
 
-    decorated = decorate_destination(destination, vibe, budget, season, days)
-    hotels = decorated["hotels"]
-    plan = td.build_trip_plan(
-        destination, hotels, decorated["recommended_hotel"], request.GET.get("hotel"), days
+    return {
+        "vibe": vibe,
+        "budget": budget,
+        "season": season,
+        "currency": currency,
+        "country": country,
+        "days": td.parse_days(request),
+        "max_budget": td.parse_budget_usd(request),
+    }
+
+
+def preference_context(prefs):
+    """Values every page with the trip form needs."""
+    return {
+        **prefs,
+        "budget": str(prefs["budget"]),
+        "min_days": td.MIN_DAYS,
+        "max_days": td.MAX_DAYS,
+        "min_budget_usd": td.MIN_BUDGET_USD,
+        "max_budget_usd": td.MAX_BUDGET_USD,
+        "back_query": td.build_query(**prefs),
+    }
+
+
+def build_plan(request, destination, prefs):
+    """Decorated destination plus the hotel choice, routes and costs.
+
+    The hotel is one of the recommended stays (?hotel=<index>) or any
+    database listing picked on the stays page (?stay=<id>).
+    """
+    days = prefs["days"]
+    decorated = decorate_destination(
+        destination, prefs["vibe"], prefs["budget"], prefs["season"], days
     )
+    hotels = decorated["hotels"]
+
+    stay = integration.find_listing(destination.get("city", ""), request.GET.get("stay"))
+    raw_index = request.GET.get("hotel")
+    if stay:
+        stay["index"] = len(hotels)
+        stay["is_recommended"] = False
+        stay["map_url"] = td.maps_search_url(
+            stay["name"], destination.get("city"), destination.get("country")
+        )
+        stay["from_stays_page"] = True
+        hotels.append(stay)
+        # The dropdown on the page can still pick one of the other hotels.
+        raw_index = request.GET.get("hotel") or stay["index"]
+
+    plan = td.build_trip_plan(destination, hotels, decorated["recommended_hotel"], raw_index, days)
+    extra = {"stay": stay["stay_id"]} if stay else {}
     for hotel in hotels:
-        hotel["select_query"] = td.build_query(**query, hotel=hotel["index"])
+        if hotel.get("from_stays_page"):
+            hotel["select_query"] = td.build_query(**prefs, **extra)
+        else:
+            hotel["select_query"] = td.build_query(**prefs, hotel=hotel["index"])
+
     selected = plan["selected_hotel"]
     selected_price = selected["price"] if selected else None
     plan["trip_total"] = integration.trip_total(destination, selected_price, days)
-    plan["budget_check"] = integration.budget_check(destination, selected_price, days, max_budget)
+    plan["budget_check"] = integration.budget_check(
+        destination, selected_price, days, prefs["max_budget"]
+    )
+    plan["stay_id"] = stay["stay_id"] if stay else None
+    plan["stays_count"] = len(integration.all_listings(destination.get("city", ""))) + len(
+        destination.get("hotels", [])
+    )
+    return decorated, plan
 
+
+def destination_detail(request, dest_id):
+    """Render a dedicated detail page for a single destination."""
+    destination = get_destination(dest_id)
+    prefs = read_preferences(request)
+    decorated, plan = build_plan(request, destination, prefs)
     return render(
         request,
         "destination_detail.html",
+        {"destination": decorated, **preference_context(prefs), **plan},
+    )
+
+
+STAYS_PER_PAGE = 24
+STAY_SORTS = {
+    "price": ("Cheapest first", lambda s: (s["price"] or 0, s["name"])),
+    "price_desc": ("Most expensive first", lambda s: (-(s["price"] or 0), s["name"])),
+    "rating": ("Best rated first", lambda s: (-float(s.get("rating") or 0), s["price"] or 0)),
+}
+
+
+def destination_stays(request, dest_id):
+    """Every stay for a city with sorting, a price limit, a room type filter and pages."""
+    destination = get_destination(dest_id)
+    prefs = read_preferences(request)
+    city = destination.get("city", "")
+
+    curated = [
+        {**hotel, "index": index, "room_type": "Hotel", "source": "curated"}
+        for index, hotel in enumerate(sorted(destination.get("hotels", []), key=lambda h: h["price"]))
+        if destination.get("source") != "database"
+    ]
+    stays = curated + [dict(s) for s in integration.all_listings(city)]
+
+    room_types = sorted({s["room_type"] for s in stays})
+    room = request.GET.get("room", "")
+    if room not in room_types:
+        room = ""
+    sort = request.GET.get("sort", "price")
+    if sort not in STAY_SORTS:
+        sort = "price"
+    prices = [s["price"] for s in stays if s["price"]]
+    max_price = td.parse_int(request.GET.get("max_price"), None, 1, 100000) if request.GET.get("max_price") else None
+
+    shown = [
+        s for s in stays
+        if (not room or s["room_type"] == room)
+        and (max_price is None or (s["price"] or 0) <= max_price)
+    ]
+    shown.sort(key=STAY_SORTS[sort][1])
+
+    page_count = max(1, -(-len(shown) // STAYS_PER_PAGE))
+    page = td.parse_int(request.GET.get("page"), 1, 1, page_count)
+    page_items = shown[(page - 1) * STAYS_PER_PAGE: page * STAYS_PER_PAGE]
+
+    for stay in page_items:
+        if stay["source"] == "curated":
+            stay["use_query"] = td.build_query(**prefs, hotel=stay["index"])
+        else:
+            stay["use_query"] = td.build_query(**prefs, stay=stay["stay_id"])
+        stay["map_url"] = td.maps_search_url(stay["name"], city, destination.get("country"))
+
+    filter_values = dict(sort=sort, room=room, max_price=max_price)
+    return render(
+        request,
+        "destination_stays.html",
         {
-            "destination": decorated,
-            "vibe": vibe,
-            "budget": str(budget),
-            "season": season,
-            "currency": currency,
-            "country": country,
-            "days": days,
-            "max_budget": max_budget,
-            "min_days": td.MIN_DAYS,
-            "max_days": td.MAX_DAYS,
-            "min_budget_usd": td.MIN_BUDGET_USD,
-            "max_budget_usd": td.MAX_BUDGET_USD,
-            "back_query": td.build_query(**query),
-            **plan,
+            "destination": destination,
+            **preference_context(prefs),
+            "stays": page_items,
+            "total_count": len(stays),
+            "shown_count": len(shown),
+            "room_types": room_types,
+            "room": room,
+            "sort": sort,
+            "sort_options": [(key, label) for key, (label, _) in STAY_SORTS.items()],
+            "max_price": max_price,
+            "price_min": min(prices) if prices else 0,
+            "price_max": max(prices) if prices else 0,
+            "page": page,
+            "page_count": page_count,
+            "prev_query": td.build_query(**prefs, **filter_values, page=page - 1) if page > 1 else "",
+            "next_query": td.build_query(**prefs, **filter_values, page=page + 1) if page < page_count else "",
         },
     )

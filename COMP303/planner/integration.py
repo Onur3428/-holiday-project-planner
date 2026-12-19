@@ -276,6 +276,46 @@ def load_database_cities():
     return cities
 
 
+@lru_cache(maxsize=32)
+def all_listings(city):
+    """Every database listing for a city (by name), prices in USD, cheapest first."""
+    db_city = load_database_cities().get(city.lower())
+    if not db_city or not DB_PATH.exists():
+        return ()
+    code = db_city["currency_code"]
+    connection = _connect()
+    try:
+        rows = connection.execute(
+            "SELECT h.id, h.name, h.price_per_night, h.star_rating, h.property_type "
+            "FROM hotels h JOIN destinations d ON d.id = h.destination_id "
+            "WHERE lower(d.city) = ? ORDER BY h.price_per_night",
+            (city.lower(),),
+        ).fetchall()
+    finally:
+        connection.close()
+    return tuple(
+        {
+            "stay_id": stay_id,
+            "name": name,
+            "neighborhood": property_type,
+            "room_type": property_type,
+            "price": to_usd(price, code),
+            "rating": str(stars),
+            "source": "database",
+        }
+        for stay_id, name, price, stars, property_type in rows
+    )
+
+
+def find_listing(city, stay_id):
+    """One database listing by its id, or None."""
+    try:
+        stay_id = int(stay_id)
+    except (TypeError, ValueError):
+        return None
+    return next((dict(s) for s in all_listings(city) if s["stay_id"] == stay_id), None)
+
+
 # ---------------------------------------------------------------------------
 # Combining the database with the JSON destinations
 # ---------------------------------------------------------------------------
