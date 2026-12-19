@@ -28,4 +28,7 @@ How the pieces fit together:
 - `COMP303/planner/integration.py` — connects the website to `backend/` without changing those files:
   combines both city lists, converts database prices to USD (approximate rates in `USD_RATES`), and uses
   `planner.calculate_cost` and `planner.is_within_budget` for trip totals and the optional budget check.
+- `COMP303/locale/tr/` — Turkish translation of the interface (EN/TR button in the header).
+  After changing interface text: `python manage.py makemessages -l tr`, translate the new
+  lines in `django.po`, then `python manage.py compilemessages` (needs GNU gettext).
 - `frontend/` (React starter) and `db_backend/` (FastAPI, on the `furkan` branch) are not used by the website.

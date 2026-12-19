@@ -1,19 +1,20 @@
 {% extends "base.html" %}
-{% block title %}Log in — Travel Advisor{% endblock %}
+{% load i18n %}
+{% block title %}{% translate "Log in" %} — Travel Advisor{% endblock %}
 {% block content %}
 <section class="container auth-page">
   <div class="auth-card">
-    <p class="eyebrow">YOUR ACCOUNT</p>
-    <h1 class="section-title">Log in</h1>
-    <p class="section-subtitle">Log in to save trip plans and find them again later.</p>
+    <p class="eyebrow">{% translate "YOUR ACCOUNT" %}</p>
+    <h1 class="section-title">{% translate "Log in" %}</h1>
+    <p class="section-subtitle">{% translate "Log in to save trip plans and find them again later." %}</p>
     <form method="post" class="auth-form" novalidate>
       {% csrf_token %}
       {% if form.non_field_errors %}<div class="form-errors">{% for e in form.non_field_errors %}<p>{{ e }}</p>{% endfor %}</div>{% endif %}
       {{ form.as_p }}
       <input type="hidden" name="next" value="{{ next }}" />
-      <button class="btn btn-teal" type="submit">Log in</button>
+      <button class="btn btn-teal" type="submit">{% translate "Log in" %}</button>
     </form>
-    <p class="auth-switch">No account yet? <a href="{% url 'signup' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Create one</a></p>
+    <p class="auth-switch">{% translate "No account yet?" %} <a href="{% url 'signup' %}{% if next %}?next={{ next|urlencode }}{% endif %}">{% translate "Create one" %}</a></p>
   </div>
 </section>
 {% endblock %}

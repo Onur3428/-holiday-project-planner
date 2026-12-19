@@ -1244,3 +1244,52 @@ button:focus-visible {
 :root[data-theme="dark"] .code-box { background-color: #1e293b; color: #5eead4; }
 :root[data-theme="dark"] .logout-btn { border-color: rgba(148, 163, 184, 0.25); color: #cbd5e1; }
 :root[data-theme="dark"] .auth-switch a { color: #2dd4bf; }
+
+/* === Language switch === */
+.lang-toggle { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; height: 40px; padding: 0 8px; border: 1px solid rgba(15, 23, 42, 0.14); border-radius: 999px; color: var(--teal); font-size: 12px; font-weight: 800; letter-spacing: 0.5px; text-decoration: none; }
+.lang-toggle:hover { background: rgba(15, 23, 42, 0.06); }
+@media print { .lang-toggle { display: none; } }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .lang-toggle { border-color: rgba(148, 163, 184, 0.25); color: #5eead4; }
+}
+:root[data-theme="dark"] .lang-toggle { border-color: rgba(148, 163, 184, 0.25); color: #5eead4; }
+
+/* === Header fit on tablets and phones (more buttons since EN/TR, theme, log out) === */
+.nav-links a, .nav-cta, .logout-btn, .brand-name { white-space: nowrap; }
+.theme-toggle, .lang-toggle { flex-shrink: 0; }
+@media (max-width: 1100px) {
+  .nav-links { gap: 22px; }
+  .nav-inner { gap: 16px; }
+}
+@media (max-width: 1000px) {
+  /* "How It Works" stays in the footer. */
+  .nav-links a:nth-child(2) { display: none; }
+  .brand-name { font-size: 18px; }
+}
+@media (max-width: 860px) {
+  .brand-name { display: none; }
+}
+@media (max-width: 700px) {
+  .nav-links { gap: 12px; }
+  .nav-actions { gap: 6px; }
+  .lang-toggle, .theme-toggle { min-width: 36px; width: auto; height: 36px; }
+  .logout-btn { height: 36px; }
+  /* Logged in, the bar is full; the trip form is on the home page itself. */
+  .logout-form ~ .nav-cta { display: none; }
+}
+@media (max-width: 400px) {
+  .nav-cta { padding: 0 10px; font-size: 13px; }
+}
+@media (max-width: 700px) {
+  /* The TA logo already links home. */
+  .nav-links a:nth-child(1) { display: none; }
+}
+@media (max-width: 360px) {
+  .nav-links { font-size: 12px; }
+  .lang-toggle, .theme-toggle { min-width: 32px; height: 32px; padding: 0 6px; }
+  .logout-btn { padding: 0 6px; font-size: 12px; }
+}
+@media (max-width: 360px) {
+  .nav-cta { padding: 0 8px; font-size: 12px; height: 34px; }
+  .nav-inner { gap: 8px; }
+}

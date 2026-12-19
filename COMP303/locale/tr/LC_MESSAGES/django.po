@@ -1,0 +1,1689 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-19 21:21+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: Travel Advisor team\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: planner/live_data.py:59
+msgid "Clear sky"
+msgstr "Açık"
+
+#: planner/live_data.py:60
+msgid "Mainly clear"
+msgstr "Çoğunlukla açık"
+
+#: planner/live_data.py:61
+msgid "Partly cloudy"
+msgstr "Parçalı bulutlu"
+
+#: planner/live_data.py:62
+msgid "Overcast"
+msgstr "Kapalı"
+
+#: planner/live_data.py:63 planner/live_data.py:64
+msgid "Fog"
+msgstr "Sis"
+
+#: planner/live_data.py:65
+msgid "Light drizzle"
+msgstr "Hafif çisenti"
+
+#: planner/live_data.py:66
+msgid "Drizzle"
+msgstr "Çisenti"
+
+#: planner/live_data.py:67
+msgid "Heavy drizzle"
+msgstr "Yoğun çisenti"
+
+#: planner/live_data.py:68 planner/live_data.py:69
+msgid "Freezing drizzle"
+msgstr "Donan çisenti"
+
+#: planner/live_data.py:70
+msgid "Light rain"
+msgstr "Hafif yağmur"
+
+#: planner/live_data.py:71
+msgid "Rain"
+msgstr "Yağmur"
+
+#: planner/live_data.py:72
+msgid "Heavy rain"
+msgstr "Şiddetli yağmur"
+
+#: planner/live_data.py:73 planner/live_data.py:74
+msgid "Freezing rain"
+msgstr "Donan yağmur"
+
+#: planner/live_data.py:75
+msgid "Light snow"
+msgstr "Hafif kar"
+
+#: planner/live_data.py:76
+msgid "Snow"
+msgstr "Kar"
+
+#: planner/live_data.py:77
+msgid "Heavy snow"
+msgstr "Yoğun kar"
+
+#: planner/live_data.py:78
+msgid "Snow grains"
+msgstr "Kar taneleri"
+
+#: planner/live_data.py:79 planner/live_data.py:80
+msgid "Rain showers"
+msgstr "Sağanak yağmur"
+
+#: planner/live_data.py:81
+msgid "Violent rain showers"
+msgstr "Şiddetli sağanak"
+
+#: planner/live_data.py:82
+msgid "Snow showers"
+msgstr "Kar sağanağı"
+
+#: planner/live_data.py:83
+msgid "Heavy snow showers"
+msgstr "Yoğun kar sağanağı"
+
+#: planner/live_data.py:84
+msgid "Thunderstorm"
+msgstr "Gök gürültülü fırtına"
+
+#: planner/live_data.py:85 planner/live_data.py:86
+msgid "Thunderstorm with hail"
+msgstr "Dolulu fırtına"
+
+#: planner/live_data.py:119
+msgid "Current weather"
+msgstr "Şu anki hava"
+
+#: planner/theme.py:17
+msgid "Auto (follows your computer)"
+msgstr "Otomatik (bilgisayarınıza göre)"
+
+#: planner/theme.py:18
+msgid "Dark"
+msgstr "Koyu"
+
+#: planner/theme.py:19
+msgid "Light"
+msgstr "Açık"
+
+#: planner/trip_details.py:16 templates/home.html:51
+msgid "Spring"
+msgstr "İlkbahar"
+
+#: planner/trip_details.py:17 templates/home.html:54
+msgid "Summer"
+msgstr "Yaz"
+
+#: planner/trip_details.py:18 templates/home.html:57
+msgid "Autumn"
+msgstr "Sonbahar"
+
+#: planner/trip_details.py:19 templates/home.html:60
+msgid "Winter"
+msgstr "Kış"
+
+#: planner/trip_details.py:106
+#, python-format
+msgid "%(first)s and %(last)s"
+msgstr "%(first)s ve %(last)s"
+
+#: planner/trip_details.py:116 planner/trip_details.py:120
+#, python-format
+msgid "%(style)s travel"
+msgstr "%(style)s tatili"
+
+#: planner/trip_details.py:118
+#, python-format
+msgid "some %(style)s options"
+msgstr "bazı %(style)s seçenekleri"
+
+#: planner/trip_details.py:122
+#, python-format
+msgid "%(tier)s spending"
+msgstr "%(tier)s harcama"
+
+#: planner/trip_details.py:127
+#, python-format
+msgid "an %(season)s trip"
+msgstr "%(season)s gezisi"
+
+#: planner/trip_details.py:129
+#, python-format
+msgid "a %(season)s trip"
+msgstr "%(season)s gezisi"
+
+#: planner/trip_details.py:134
+#, python-format
+msgid "Good for %(things)s."
+msgstr "Şunlar için uygun: %(things)s."
+
+#: planner/trip_details.py:136
+#, python-format
+msgid "Less ideal for %(things)s."
+msgstr "Şunlar için daha az uygun: %(things)s."
+
+#: planner/trip_details.py:153
+#, python-format
+#| msgid "%(counter)s day"
+#| msgid_plural "%(counter)s days"
+msgid "%(count)s day"
+msgid_plural "%(count)s days"
+msgstr[0] "%(count)s gün"
+msgstr[1] "%(count)s gün"
+
+#: planner/trip_details.py:215
+#, python-format
+msgid "Day %(number)s route"
+msgstr "%(number)s. gün rotası"
+
+#: planner/views.py:18
+msgid "Cultural City"
+msgstr "Kültürel Şehir"
+
+#: planner/views.py:19
+msgid "Relaxing Beach"
+msgstr "Dinlendirici Sahil"
+
+#: planner/views.py:20
+msgid "Nature & Adventure"
+msgstr "Doğa ve Macera"
+
+#: planner/views.py:21
+msgid "Food & Culinary"
+msgstr "Yemek ve Gastronomi"
+
+#: planner/views.py:26
+msgid "Nightlife & Fun"
+msgstr "Gece Hayatı ve Eğlence"
+
+#: planner/views.py:27
+msgid "Romantic Getaway"
+msgstr "Romantik Kaçamak"
+
+#: planner/views.py:28
+msgid "Family Friendly"
+msgstr "Aile Dostu"
+
+#: planner/views.py:47
+msgid "value-conscious"
+msgstr "ekonomik"
+
+#: planner/views.py:48
+msgid "mid-range"
+msgstr "orta seviye"
+
+#: planner/views.py:49
+msgid "premium"
+msgstr "lüks"
+
+#: planner/views.py:52
+msgid "spring"
+msgstr "ilkbahar"
+
+#: planner/views.py:53
+msgid "summer"
+msgstr "yaz"
+
+#: planner/views.py:54
+msgid "autumn"
+msgstr "sonbahar"
+
+#: planner/views.py:55
+msgid "winter"
+msgstr "kış"
+
+#: planner/views.py:204
+msgid "Best match"
+msgstr "En iyi eşleşme"
+
+#: planner/views.py:204
+msgid "Cheapest trip"
+msgstr "En ucuz gezi"
+
+#: planner/views.py:626
+msgid "Cheapest first"
+msgstr "Önce en ucuz"
+
+#: planner/views.py:627
+msgid "Most expensive first"
+msgstr "Önce en pahalı"
+
+#: planner/views.py:628
+msgid "Best rated first"
+msgstr "Önce en yüksek puanlı"
+
+#: templates/404.html:4 templates/404.html:6
+msgid "Page not found"
+msgstr "Sayfa bulunamadı"
+
+#: templates/404.html:5
+msgid ""
+"The page you requested could not be found on Travel Advisor. Return home or "
+"build a new trip profile."
+msgstr ""
+"İstediğiniz sayfa Travel Advisor'da bulunamadı. Ana sayfaya dönün ya da yeni"
+" bir gezi profili oluşturun."
+
+#: templates/404.html:10
+msgid "ROUTE NOT FOUND"
+msgstr "ROTA BULUNAMADI"
+
+#: templates/404.html:12
+msgid "This destination doesn't exist (yet)."
+msgstr "Bu yer (henüz) yok."
+
+#: templates/404.html:13
+msgid ""
+"The page you were looking for has moved or never existed. Let's get you back"
+" on the map."
+msgstr ""
+"Aradığınız sayfa taşınmış ya da hiç var olmamış. Sizi haritaya geri "
+"götürelim."
+
+#: templates/404.html:15 templates/registration/setup_needed.html:12
+msgid "Back to home"
+msgstr "Ana sayfaya dön"
+
+#: templates/404.html:16 templates/base.html:58 templates/base.html:74
+msgid "Plan My Trip"
+msgstr "Gezimi Planla"
+
+#: templates/about.html:4 templates/about.html:6 templates/base.html:34
+#: templates/base.html:73
+msgid "About Us"
+msgstr "Hakkımızda"
+
+#: templates/about.html:5
+msgid ""
+"Learn how Travel Advisor turns a few simple preferences into a destination "
+"shortlist, a smart travel window, currency guidance and a 3-day plan."
+msgstr ""
+"Travel Advisor'ın birkaç basit tercihi nasıl bir kısa listeye, akıllı bir "
+"seyahat zamanına, para birimi bilgisine ve 3 günlük bir plana dönüştürdüğünü"
+" öğrenin."
+
+#: templates/about.html:12
+msgid "ABOUT TRAVEL ADVISOR"
+msgstr "TRAVEL ADVISOR HAKKINDA"
+
+#: templates/about.html:13
+msgid "The world, matched to you."
+msgstr "Dünya, size göre eşleşti."
+
+#: templates/about.html:14
+msgid ""
+"Planning an international trip should feel exciting, not overwhelming. "
+"Travel Advisor turns a few simple preferences into a destination shortlist, "
+"a smart travel window, local currency guidance, and a day-by-day plan you "
+"can actually use."
+msgstr ""
+"Yurt dışı gezisi planlamak bunaltıcı değil, heyecan verici olmalı. Travel "
+"Advisor birkaç basit tercihi bir kısa listeye, akıllı bir seyahat zamanına, "
+"yerel para birimi bilgisine ve gerçekten kullanabileceğiniz gün gün bir "
+"plana dönüştürür."
+
+#: templates/about.html:19
+msgid "Built for the world"
+msgstr "Dünya için tasarlandı"
+
+#: templates/about.html:20
+#, python-format
+msgid ""
+"From Istanbul's bazaars to Kyoto's temples and Lisbon's tiled lanes, every "
+"plan is shaped around distinct regions and seasons across %(country_count)s "
+"countries."
+msgstr ""
+"İstanbul'un çarşılarından Kyoto'nun tapınaklarına ve Lizbon'un çinili "
+"sokaklarına kadar her plan, %(country_count)s ülkedeki farklı bölgelere ve "
+"mevsimlere göre hazırlanır."
+
+#: templates/about.html:24
+msgid "Currency-aware budgets"
+msgstr "Para birimine göre bütçe"
+
+#: templates/about.html:25
+msgid ""
+"Each destination includes its local currency name, code, symbol, and a "
+"typical daily budget range so you know what to expect before you go."
+msgstr ""
+"Her yerin yerel para biriminin adı, kodu, simgesi ve tipik günlük bütçe "
+"aralığı verilir; böylece gitmeden önce ne bekleyeceğinizi bilirsiniz."
+
+#: templates/about.html:29
+msgid "Timing is everything"
+msgstr "Zamanlama her şeydir"
+
+#: templates/about.html:30
+msgid ""
+"Every match includes sweet-spot dates, with weather and crowd context so you"
+" know exactly why we picked them."
+msgstr ""
+"Her eşleşmede en uygun tarihler, hava durumu ve kalabalık bilgisiyle "
+"birlikte verilir; neden seçtiğimizi tam olarak bilirsiniz."
+
+#: templates/about.html:35
+msgid "SIMPLE PROCESS"
+msgstr "BASİT SÜREÇ"
+
+#: templates/about.html:36
+msgid "How it works"
+msgstr "Nasıl çalışır"
+
+#: templates/about.html:40
+msgid "Tell us your vibe"
+msgstr "Tarzınızı söyleyin"
+
+#: templates/about.html:41
+msgid ""
+"Pick a travel style, budget tier, season, currency, country and trip length "
+"in a quick five-step form on the home page."
+msgstr ""
+"Ana sayfadaki beş adımlık kısa formda seyahat tarzını, bütçe seviyesini, "
+"mevsimi, para birimini, ülkeyi ve gezi süresini seçin."
+
+#: templates/about.html:45
+msgid "Get your shortlist"
+msgstr "Kısa listenizi alın"
+
+#: templates/about.html:46
+#, python-format
+msgid ""
+"We compare %(destination_count)s destinations against your preferences and "
+"show the best matches first, each with a match score."
+msgstr ""
+"%(destination_count)s yeri tercihlerinizle karşılaştırır, en iyi eşleşmeleri"
+" eşleşme puanıyla birlikte önce gösteririz."
+
+#: templates/about.html:50
+msgid "Explore each plan"
+msgstr "Her planı inceleyin"
+
+#: templates/about.html:51
+msgid ""
+"Open any destination to compare stays, get a full trip cost estimate and "
+"open each day's walking route in Google Maps."
+msgstr ""
+"Herhangi bir yeri açarak konaklamaları karşılaştırın, tüm gezinin maliyet "
+"tahminini görün ve her günün yürüyüş rotasını Google Haritalar'da açın."
+
+#: templates/about.html:54
+msgid "Build my trip profile"
+msgstr "Gezi profilimi oluştur"
+
+#: templates/about.html:59
+msgid "Ready to find your place in the world?"
+msgstr "Dünyadaki yerinizi bulmaya hazır mısınız?"
+
+#: templates/about.html:60
+msgid "Five quick choices stand between you and a complete vacation plan."
+msgstr "Eksiksiz bir tatil planı için yalnızca beş hızlı seçim yeter."
+
+#: templates/about.html:62 templates/home.html:109
+msgid "Generate My Trip Plan"
+msgstr "Gezi Planımı Oluştur"
+
+#: templates/base.html:7
+msgid ""
+"Travel Advisor matches your travel style, budget, season, and currency with "
+"international destinations and a complete three-day plan."
+msgstr ""
+"Travel Advisor seyahat tarzınızı, bütçenizi, mevsiminizi ve para biriminizi "
+"yurt dışı yerlerle ve eksiksiz üç günlük bir planla eşleştirir."
+
+#: templates/base.html:13 templates/base.html:19
+msgid "Travel Advisor — International trips, matched to you"
+msgstr "Travel Advisor — Size göre eşleşen yurt dışı gezileri"
+
+#: templates/base.html:14
+msgid ""
+"Pick your vibe, budget, season and currency — get a destination shortlist "
+"and a complete 3-day plan."
+msgstr ""
+"Tarzınızı, bütçenizi, mevsiminizi ve para biriminizi seçin; bir kısa liste "
+"ve eksiksiz 3 günlük bir plan alın."
+
+#: templates/base.html:23
+msgid "Skip to main content"
+msgstr "Ana içeriğe geç"
+
+#: templates/base.html:27
+msgid "Travel Advisor home"
+msgstr "Travel Advisor ana sayfa"
+
+#: templates/base.html:31
+msgid "Main navigation"
+msgstr "Ana menü"
+
+#: templates/base.html:32 templates/base.html:71
+msgid "Home"
+msgstr "Ana Sayfa"
+
+#: templates/base.html:33 templates/base.html:72
+msgid "How It Works"
+msgstr "Nasıl Çalışır"
+
+#: templates/base.html:36 templates/my_trips.html:3
+msgid "My trips"
+msgstr "Gezilerim"
+
+#: templates/base.html:38 templates/registration/login.html:3
+#: templates/registration/login.html:8 templates/registration/login.html:15
+#: templates/registration/signup.html:16
+msgid "Log in"
+msgstr "Giriş yap"
+
+#: templates/base.html:48
+#, python-format
+msgid "Theme: %(theme_label)s. Click for %(next_theme_label)s."
+msgstr "Tema: %(theme_label)s. %(next_theme_label)s için tıklayın."
+
+#: templates/base.html:49
+#, python-format
+msgid "Theme: %(theme_label)s. Switch to %(next_theme_label)s."
+msgstr "Tema: %(theme_label)s. %(next_theme_label)s temaya geç."
+
+#: templates/base.html:55
+msgid "Log out"
+msgstr "Çıkış yap"
+
+#: templates/base.html:69
+msgid "international destinations, local currency, the right time."
+msgstr "yurt dışı yerler, yerel para birimi, doğru zaman."
+
+#: templates/base.html:78
+msgid ""
+"© COMP303 group project · Yeditepe University. Prices and weather are "
+"estimates; check before you book."
+msgstr ""
+"© COMP303 grup projesi · Yeditepe Üniversitesi. Fiyatlar ve hava durumu "
+"tahminidir; rezervasyondan önce kontrol edin."
+
+#: templates/compare.html:4
+#, python-format
+msgid "Compare %(a)s and %(b)s"
+msgstr "%(a)s ile %(b)s karşılaştırması"
+
+#: templates/compare.html:5
+#, python-format
+msgid ""
+"Side-by-side comparison of %(a)s and %(b)s: costs, weather, stays and best "
+"time to go."
+msgstr ""
+"%(a)s ve %(b)s yan yana: maliyetler, hava durumu, konaklama ve en iyi gitme "
+"zamanı."
+
+#: templates/compare.html:9 templates/destination_detail.html:11
+msgid "Back to matched destinations"
+msgstr "Eşleşen yerlere dön"
+
+#: templates/compare.html:10
+msgid "COMPARE"
+msgstr "KARŞILAŞTIR"
+
+#: templates/compare.html:11
+#, python-format
+msgid "%(a)s vs %(b)s"
+msgstr "%(a)s - %(b)s"
+
+#: templates/compare.html:12
+#, python-format
+msgid ""
+"For %(counter)s day and a $%(max_budget)s budget, using the stay that fits "
+"your budget tier in each city."
+msgid_plural ""
+"For %(counter)s days and a $%(max_budget)s budget, using the stay that fits "
+"your budget tier in each city."
+msgstr[0] ""
+"%(counter)s gün ve $%(max_budget)s bütçe için, her şehirde bütçe seviyenize "
+"uyan konaklamayla."
+msgstr[1] ""
+"%(counter)s gün ve $%(max_budget)s bütçe için, her şehirde bütçe seviyenize "
+"uyan konaklamayla."
+
+#: templates/compare.html:12
+#, python-format
+msgid ""
+"For %(counter)s day, using the stay that fits your budget tier in each city."
+msgid_plural ""
+"For %(counter)s days, using the stay that fits your budget tier in each "
+"city."
+msgstr[0] ""
+"%(counter)s gün için, her şehirde bütçe seviyenize uyan konaklamayla."
+msgstr[1] ""
+"%(counter)s gün için, her şehirde bütçe seviyenize uyan konaklamayla."
+
+#: templates/compare.html:23 templates/home.html:249
+msgid "First city"
+msgstr "Birinci şehir"
+
+#: templates/compare.html:27 templates/home.html:255
+msgid "Second city"
+msgstr "İkinci şehir"
+
+#: templates/compare.html:31 templates/destination_detail.html:137
+#: templates/home.html:96
+msgid "Number of days"
+msgstr "Gün sayısı"
+
+#: templates/compare.html:34 templates/home.html:260
+msgid "Compare"
+msgstr "Karşılaştır"
+
+#: templates/compare.html:37
+msgid "Comparison"
+msgstr "Karşılaştırma"
+
+#: templates/compare.html:48
+msgid "Better match"
+msgstr "Daha iyi eşleşme"
+
+#: templates/compare.html:49
+msgid "Cheaper trip"
+msgstr "Daha ucuz gezi"
+
+#: templates/compare.html:55
+msgid "Match"
+msgstr "Eşleşme"
+
+#: templates/compare.html:56
+msgid "Travel styles"
+msgstr "Seyahat tarzları"
+
+#: templates/compare.html:57
+msgid "Best travel window"
+msgstr "En iyi seyahat zamanı"
+
+#: templates/compare.html:57
+msgid "Flexible"
+msgstr "Esnek"
+
+#: templates/compare.html:58
+msgid "Typical weather"
+msgstr "Tipik hava"
+
+#: templates/compare.html:58 templates/destination_detail.html:74
+msgid "Seasonal average"
+msgstr "Mevsim ortalaması"
+
+#: templates/compare.html:58
+msgid "Now:"
+msgstr "Şu an:"
+
+#: templates/compare.html:59
+msgid "Best seasons"
+msgstr "En iyi mevsimler"
+
+#: templates/compare.html:60
+msgid "Daily spending"
+msgstr "Günlük harcama"
+
+#: templates/compare.html:61
+msgid "Stay for your tier"
+msgstr "Seviyenize uygun konaklama"
+
+#: templates/compare.html:61
+#, python-format
+msgid "$%(price)s / night · cheapest $%(cheapest)s"
+msgstr "Gecelik $%(price)s · en ucuz $%(cheapest)s"
+
+#: templates/compare.html:62
+#, python-format
+msgid "Trip total · %(counter)s day"
+msgid_plural "Trip total · %(counter)s days"
+msgstr[0] "Gezi toplamı · %(counter)s gün"
+msgstr[1] "Gezi toplamı · %(counter)s gün"
+
+#: templates/compare.html:62 templates/home.html:222
+msgid "+ flight"
+msgstr "+ uçuş"
+
+#: templates/compare.html:62
+#, python-format
+msgid "incl. $%(flight)s flight"
+msgstr "$%(flight)s uçuş dahil"
+
+#: templates/compare.html:64
+msgid "Your budget"
+msgstr "Bütçeniz"
+
+#: templates/compare.html:64
+#, python-format
+msgid "Fits ($%(spare)s to spare)"
+msgstr "Uygun ($%(spare)s artıyor)"
+
+#: templates/compare.html:64
+#, python-format
+msgid "$%(over)s over"
+msgstr "$%(over)s fazla"
+
+#: templates/compare.html:66
+msgid "Stays to choose from"
+msgstr "Seçilebilecek konaklama"
+
+#: templates/compare.html:67
+msgid "Places in our database"
+msgstr "Veritabanımızdaki yerler"
+
+#: templates/compare.html:68
+#, python-format
+msgid "Open %(city)s plan"
+msgstr "%(city)s planını aç"
+
+#: templates/destination_detail.html:6
+#, python-format
+msgid "%(name)s — trip plan"
+msgstr "%(name)s — gezi planı"
+
+#: templates/destination_detail.html:19 templates/home.html:179
+#, python-format
+msgid "%(score)s%% Match"
+msgstr "%%%(score)s Eşleşme"
+
+#: templates/destination_detail.html:23 templates/home.html:158
+#, python-format
+msgid "%(temp)s°C now"
+msgstr "şu an %(temp)s°C"
+
+#: templates/destination_detail.html:27 templates/home.html:162
+msgid "Seasonal forecast"
+msgstr "Mevsimlik tahmin"
+
+#: templates/destination_detail.html:46
+msgid "View on map"
+msgstr "Haritada gör"
+
+#: templates/destination_detail.html:52
+msgid "OPTIMAL TRAVEL WINDOW"
+msgstr "EN UYGUN SEYAHAT ZAMANI"
+
+#: templates/destination_detail.html:53
+msgid "Flexible year-round"
+msgstr "Yıl boyu esnek"
+
+#: templates/destination_detail.html:60
+msgid "BUDGET &amp; LOCAL CURRENCY"
+msgstr "BÜTÇE VE YEREL PARA BİRİMİ"
+
+#: templates/destination_detail.html:62
+msgid "Daily estimate:"
+msgstr "Günlük tahmin:"
+
+#: templates/destination_detail.html:69
+msgid "WEATHER SNAPSHOT"
+msgstr "HAVA DURUMU"
+
+#: templates/destination_detail.html:72
+#, python-format
+msgid "Typical %(season)s conditions"
+msgstr "Tipik %(season)s koşulları"
+
+#: templates/destination_detail.html:75
+msgid "Check forecast closer to departure"
+msgstr "Yola çıkmaya yakın tahmini kontrol edin"
+
+#: templates/destination_detail.html:78
+#, python-format
+msgid "Right now: <strong>%(temp)s°C</strong>, %(condition)s"
+msgstr "Şu an: <strong>%(temp)s°C</strong>, %(condition)s"
+
+#: templates/destination_detail.html:81 templates/destination_print.html:47
+msgid "Best seasons:"
+msgstr "En iyi mevsimler:"
+
+#: templates/destination_detail.html:81
+#, python-format
+msgid "(estimated from its %(climate)s climate)"
+msgstr "(%(climate)s iklimine göre tahmin)"
+
+#: templates/destination_detail.html:87
+msgid "Recommended Stays"
+msgstr "Önerilen Konaklamalar"
+
+#: templates/destination_detail.html:88
+msgid "Sorted by price. Pick a hotel to plan your routes and costs from it."
+msgstr ""
+"Fiyata göre sıralı. Rotalarınızı ve maliyetlerinizi ona göre planlamak için "
+"bir otel seçin."
+
+#: templates/destination_detail.html:96
+#, python-format
+msgid "Fits your %(tier)s budget"
+msgstr "%(tier)s bütçenize uygun"
+
+#: templates/destination_detail.html:97
+msgid "Picked from all stays"
+msgstr "Tüm konaklamalardan seçildi"
+
+#: templates/destination_detail.html:98
+msgid "Selected"
+msgstr "Seçili"
+
+#: templates/destination_detail.html:101 templates/destination_detail.html:255
+#: templates/destination_stays.html:63
+msgid "Map"
+msgstr "Harita"
+
+#: templates/destination_detail.html:102
+msgid "Use this hotel"
+msgstr "Bu oteli kullan"
+
+#: templates/destination_detail.html:107 templates/destination_detail.html:279
+#: templates/destination_print.html:28 templates/destination_stays.html:68
+msgid "/ night"
+msgstr "/ gece"
+
+#: templates/destination_detail.html:107
+msgid "Rate varies"
+msgstr "Fiyat değişir"
+
+#: templates/destination_detail.html:110 templates/destination_stays.html:69
+#, python-format
+msgid "Rated %(rating)s out of 5"
+msgstr "5 üzerinden %(rating)s puan"
+
+#: templates/destination_detail.html:115
+msgid "Stay recommendations will appear here once loaded."
+msgstr "Konaklama önerileri yüklenince burada görünecek."
+
+#: templates/destination_detail.html:119
+#, python-format
+msgid "See all %(count)s stays in %(city)s"
+msgstr "%(city)s şehrindeki %(count)s konaklamanın hepsini gör"
+
+#: templates/destination_detail.html:122
+msgid ""
+"These stays come from our Airbnb listing database: a cheaper, a typical and "
+"a higher-priced option."
+msgstr ""
+"Bu konaklamalar Airbnb ilan veritabanımızdan geliyor: daha ucuz, tipik ve "
+"daha pahalı birer seçenek."
+
+#: templates/destination_detail.html:127
+msgid "Trip Cost Estimate"
+msgstr "Gezi Maliyet Tahmini"
+
+#: templates/destination_detail.html:141 templates/home.html:100
+msgid "Total budget (USD, optional)"
+msgstr "Toplam bütçe (USD, isteğe bağlı)"
+
+#: templates/destination_detail.html:142 templates/home.html:101
+msgid "e.g. 2000"
+msgstr "ör. 2000"
+
+#: templates/destination_detail.html:145
+msgid "Start date"
+msgstr "Başlangıç tarihi"
+
+#: templates/destination_detail.html:150
+msgid "Hotel"
+msgstr "Otel"
+
+#: templates/destination_detail.html:153 templates/home.html:213
+#, python-format
+msgid "$%(price)s/night"
+msgstr "$%(price)s/gece"
+
+#: templates/destination_detail.html:158
+msgid "Update plan"
+msgstr "Planı güncelle"
+
+#: templates/destination_detail.html:163
+#, python-format
+msgid "STAY · %(counter)s NIGHT"
+msgid_plural "STAY · %(counter)s NIGHTS"
+msgstr[0] "KONAKLAMA · %(counter)s GECE"
+msgstr[1] "KONAKLAMA · %(counter)s GECE"
+
+#: templates/destination_detail.html:165 templates/destination_print.html:29
+#, python-format
+msgid "%(counter)s night"
+msgid_plural "%(counter)s nights"
+msgstr[0] "%(counter)s gece"
+msgstr[1] "%(counter)s gece"
+
+#: templates/destination_detail.html:166
+msgid "Hotel prices are shown in USD."
+msgstr "Otel fiyatları USD olarak gösterilir."
+
+#: templates/destination_detail.html:169
+#, python-format
+msgid "DAILY SPENDING · %(counter)s DAY"
+msgid_plural "DAILY SPENDING · %(counter)s DAYS"
+msgstr[0] "GÜNLÜK HARCAMA · %(counter)s GÜN"
+msgstr[1] "GÜNLÜK HARCAMA · %(counter)s GÜN"
+
+#: templates/destination_detail.html:171
+msgid "Food, local transport and tickets, per person"
+msgstr "Kişi başı yemek, şehir içi ulaşım ve biletler"
+
+#: templates/destination_detail.html:172
+#, python-format
+msgid "Shown in %(code)s, the local currency."
+msgstr "Yerel para birimi %(code)s ile gösterilir."
+
+#: templates/destination_detail.html:175
+msgid "ESTIMATED TRIP TOTAL"
+msgstr "TAHMİNİ GEZİ TOPLAMI"
+
+#: templates/destination_detail.html:179 templates/destination_print.html:38
+#, python-format
+msgid "Flight $%(flight)s + stay + about $%(spend)s/day spending"
+msgstr "Uçuş $%(flight)s + konaklama + günde yaklaşık $%(spend)s harcama"
+
+#: templates/destination_detail.html:179 templates/destination_print.html:38
+#, python-format
+msgid "Stay + about $%(spend)s/day spending"
+msgstr "Konaklama + günde yaklaşık $%(spend)s harcama"
+
+#: templates/destination_detail.html:183
+#, python-format
+msgid "Fits your $%(budget)s budget ($%(spare)s to spare)"
+msgstr "$%(budget)s bütçenize uygun ($%(spare)s artıyor)"
+
+#: templates/destination_detail.html:183
+#, python-format
+msgid "Fits your $%(budget)s budget ($%(spare)s to spare, before the flight)"
+msgstr "$%(budget)s bütçenize uygun (uçuştan önce $%(spare)s artıyor)"
+
+#: templates/destination_detail.html:185
+#, python-format
+msgid ""
+"$%(over)s over your $%(budget)s budget. Try fewer days or a cheaper stay."
+msgstr ""
+"$%(budget)s bütçenizi $%(over)s aşıyor. Daha az gün ya da daha ucuz bir "
+"konaklama deneyin."
+
+#: templates/destination_detail.html:185
+#, python-format
+msgid ""
+"$%(over)s over your $%(budget)s budget even before the flight. Try fewer "
+"days or a cheaper stay."
+msgstr ""
+"Uçuş olmadan bile $%(budget)s bütçenizi $%(over)s aşıyor. Daha az gün ya da "
+"daha ucuz bir konaklama deneyin."
+
+#: templates/destination_detail.html:189
+msgid "Flight price from our database."
+msgstr "Uçuş fiyatı veritabanımızdan."
+
+#: templates/destination_detail.html:189
+msgid "Flights not included: no flight data for this city yet."
+msgstr "Uçuş dahil değil: bu şehir için henüz uçuş verisi yok."
+
+#: templates/destination_detail.html:193
+msgid "Not available"
+msgstr "Mevcut değil"
+
+#: templates/destination_detail.html:194
+msgid "The trip planner module could not be loaded."
+msgstr "Gezi planlama modülü yüklenemedi."
+
+#: templates/destination_detail.html:201
+#, python-format
+msgid "%(counter)s-Day Itinerary &amp; Routes"
+msgid_plural "%(counter)s-Day Itinerary &amp; Routes"
+msgstr[0] "%(counter)s Günlük Plan ve Rotalar"
+msgstr[1] "%(counter)s Günlük Plan ve Rotalar"
+
+#: templates/destination_detail.html:203
+#, python-format
+msgid "Every day starts and ends at %(hotel)s."
+msgstr "Her gün %(hotel)s konumunda başlar ve biter."
+
+#: templates/destination_detail.html:203
+msgid "Every day starts and ends at the city centre."
+msgstr "Her gün şehir merkezinde başlar ve biter."
+
+#: templates/destination_detail.html:204
+#, python-format
+msgid "The other %(counter)s day of your trip is free for your own exploring."
+msgid_plural ""
+"The other %(counter)s days of your trip are free for your own exploring."
+msgstr[0] "Gezinizin diğer %(counter)s günü kendi keşfiniz için serbest."
+msgstr[1] "Gezinizin diğer %(counter)s günü kendi keşfiniz için serbest."
+
+#: templates/destination_detail.html:207
+msgid "Add to my calendar (.ics)"
+msgstr "Takvimime ekle (.ics)"
+
+#: templates/destination_detail.html:208
+msgid "Printable plan / PDF"
+msgstr "Yazdırılabilir plan / PDF"
+
+#: templates/destination_detail.html:218
+msgid "Save this trip"
+msgstr "Bu geziyi kaydet"
+
+#: templates/destination_detail.html:221
+msgid "Log in to save this trip"
+msgstr "Bu geziyi kaydetmek için giriş yap"
+
+#: templates/destination_detail.html:223
+msgid "Works with Google Calendar, Outlook and Apple Calendar."
+msgstr "Google Takvim, Outlook ve Apple Takvim ile çalışır."
+
+#: templates/destination_detail.html:229
+#, python-format
+msgid "DAY %(number)s"
+msgstr "%(number)s. GÜN"
+
+#: templates/destination_detail.html:239
+msgid "Activities for this day are being finalized."
+msgstr "Bu günün etkinlikleri hazırlanıyor."
+
+#: templates/destination_detail.html:244
+#, python-format
+msgid "Open day %(number)s route in Maps"
+msgstr "%(number)s. gün rotasını Haritalar'da aç"
+
+#: templates/destination_detail.html:250
+msgid "Day-by-day itinerary coming soon."
+msgstr "Gün gün plan yakında."
+
+#: templates/destination_detail.html:256
+msgid "Choose what the map shows"
+msgstr "Haritada ne gösterileceğini seçin"
+
+#: templates/destination_detail.html:262
+#, python-format
+msgid "Map: %(label)s"
+msgstr "Harita: %(label)s"
+
+#: templates/destination_detail.html:264
+msgid ""
+"Map by Google Maps. Day routes are walking routes that start and end at your"
+" stay."
+msgstr ""
+"Harita: Google Haritalar. Günlük rotalar, konaklama yerinizde başlayıp biten"
+" yürüyüş rotalarıdır."
+
+#: templates/destination_detail.html:270
+msgid "From Our Travel Database"
+msgstr "Seyahat Veritabanımızdan"
+
+#: templates/destination_detail.html:273
+msgid "AVERAGE FLIGHT"
+msgstr "ORTALAMA UÇUŞ"
+
+#: templates/destination_detail.html:275
+#, python-format
+msgid "Typical flight price to %(city)s"
+msgstr "%(city)s için tipik uçuş fiyatı"
+
+#: templates/destination_detail.html:278
+msgid "TYPICAL STAY"
+msgstr "TİPİK KONAKLAMA"
+
+#: templates/destination_detail.html:280
+#, python-format
+msgid "Median of %(count)s Airbnb listings"
+msgstr "%(count)s Airbnb ilanının ortancası"
+
+#: templates/destination_detail.html:281
+#, python-format
+msgid "Original prices in %(code)s."
+msgstr "Orijinal fiyatlar %(code)s cinsinden."
+
+#: templates/destination_detail.html:284
+msgid "THINGS TO DO"
+msgstr "YAPILACAKLAR"
+
+#: templates/destination_detail.html:285
+#, python-format
+msgid "%(count)s places"
+msgstr "%(count)s yer"
+
+#: templates/destination_detail.html:288
+msgid "free"
+msgstr "ücretsiz"
+
+#: templates/destination_print.html:7
+#, python-format
+msgid "Trip plan: %(name)s"
+msgstr "Gezi planı: %(name)s"
+
+#: templates/destination_print.html:12
+msgid "Back to the plan"
+msgstr "Plana dön"
+
+#: templates/destination_print.html:13
+msgid ""
+"To save as PDF: press <kbd>Ctrl</kbd>+<kbd>P</kbd> "
+"(<kbd>Cmd</kbd>+<kbd>P</kbd> on Mac) and choose <strong>Save as "
+"PDF</strong>."
+msgstr ""
+"PDF olarak kaydetmek için: <kbd>Ctrl</kbd>+<kbd>P</kbd> tuşlarına basın "
+"(Mac'te <kbd>Cmd</kbd>+<kbd>P</kbd>) ve <strong>PDF olarak kaydet</strong>'i"
+" seçin."
+
+#: templates/destination_print.html:18
+msgid "Trip plan"
+msgstr "Gezi planı"
+
+#: templates/destination_print.html:20 templates/home.html:121
+#, python-format
+msgid "%(counter)s day"
+msgid_plural "%(counter)s days"
+msgstr[0] "%(counter)s gün"
+msgstr[1] "%(counter)s gün"
+
+#: templates/destination_print.html:25
+msgid "Stay"
+msgstr "Konaklama"
+
+#: templates/destination_print.html:31
+msgid "No stay selected."
+msgstr "Konaklama seçilmedi."
+
+#: templates/destination_print.html:35
+msgid "Budget"
+msgstr "Bütçe"
+
+#: templates/destination_print.html:38
+msgid "(flight not included)"
+msgstr "(uçuş dahil değil)"
+
+#: templates/destination_print.html:40
+msgid "Daily spending:"
+msgstr "Günlük harcama:"
+
+#: templates/destination_print.html:41
+#, python-format
+msgid "Within your $%(budget)s budget"
+msgstr "$%(budget)s bütçeniz içinde"
+
+#: templates/destination_print.html:41
+#, python-format
+msgid "$%(over)s over your $%(budget)s budget"
+msgstr "$%(budget)s bütçenizi $%(over)s aşıyor"
+
+#: templates/destination_print.html:44
+msgid "Good to know"
+msgstr "Bilmekte fayda var"
+
+#: templates/destination_print.html:45
+msgid "Currency:"
+msgstr "Para birimi:"
+
+#: templates/destination_print.html:46
+msgid "Typical weather:"
+msgstr "Tipik hava:"
+
+#: templates/destination_print.html:52
+msgid "Day by day"
+msgstr "Gün gün"
+
+#: templates/destination_print.html:54
+msgid "Day"
+msgstr "Gün"
+
+#: templates/destination_print.html:54
+msgid "Time"
+msgstr "Saat"
+
+#: templates/destination_print.html:54
+msgid "Plan"
+msgstr "Plan"
+
+#: templates/destination_print.html:59 templates/destination_print.html:76
+#, python-format
+msgid "Day %(number)s"
+msgstr "%(number)s. gün"
+
+#: templates/destination_print.html:66
+msgid "Free day"
+msgstr "Serbest gün"
+
+#: templates/destination_print.html:66
+msgid "Time for your own exploring."
+msgstr "Kendi keşfiniz için zaman."
+
+#: templates/destination_print.html:73
+msgid "Routes"
+msgstr "Rotalar"
+
+#: templates/destination_print.html:76
+#, python-format
+msgid "Open day %(number)s route in Google Maps"
+msgstr "%(number)s. gün rotasını Google Haritalar'da aç"
+
+#: templates/destination_print.html:82
+msgid "Estimates only; check prices and opening times before you book."
+msgstr ""
+"Yalnızca tahmindir; rezervasyondan önce fiyatları ve açılış saatlerini "
+"kontrol edin."
+
+#: templates/destination_stays.html:4
+#, python-format
+msgid "All stays in %(city)s"
+msgstr "%(city)s şehrindeki tüm konaklamalar"
+
+#: templates/destination_stays.html:5
+#, python-format
+msgid ""
+"Compare every stay we know in %(city)s: sort by price or rating and filter "
+"by budget and room type."
+msgstr ""
+"%(city)s şehrinde bildiğimiz her konaklamayı karşılaştırın: fiyata ya da "
+"puana göre sıralayın, bütçeye ve oda tipine göre filtreleyin."
+
+#: templates/destination_stays.html:9
+#, python-format
+msgid "Back to the %(city)s plan"
+msgstr "%(city)s planına dön"
+
+#: templates/destination_stays.html:11
+msgid "ALL STAYS"
+msgstr "TÜM KONAKLAMALAR"
+
+#: templates/destination_stays.html:12
+#, python-format
+msgid "Where to stay in %(name)s"
+msgstr "%(name)s için nerede kalınır"
+
+#: templates/destination_stays.html:14
+#, python-format
+msgid "%(counter)s stay"
+msgid_plural "%(counter)s stays"
+msgstr[0] "%(counter)s konaklama"
+msgstr[1] "%(counter)s konaklama"
+
+#: templates/destination_stays.html:14
+#, python-format
+msgid "from $%(price_min)s to $%(price_max)s per night"
+msgstr "gecelik $%(price_min)s ile $%(price_max)s arası"
+
+#: templates/destination_stays.html:15
+msgid "Pick one to use it for your routes and trip cost."
+msgstr "Rotalarınız ve gezi maliyetiniz için birini seçin."
+
+#: templates/destination_stays.html:28
+msgid "Sort"
+msgstr "Sırala"
+
+#: templates/destination_stays.html:36
+msgid "Max price per night (USD)"
+msgstr "En yüksek gecelik fiyat (USD)"
+
+#: templates/destination_stays.html:37
+msgid "Any"
+msgstr "Hepsi"
+
+#: templates/destination_stays.html:41
+msgid "Room type"
+msgstr "Oda tipi"
+
+#: templates/destination_stays.html:43
+msgid "All room types"
+msgstr "Tüm oda tipleri"
+
+#: templates/destination_stays.html:50
+msgid "Show stays"
+msgstr "Konaklamaları göster"
+
+#: templates/destination_stays.html:53
+#, python-format
+msgid "Showing %(shown)s of %(counter)s matching stay"
+msgid_plural "Showing %(shown)s of %(counter)s matching stays"
+msgstr[0] "%(counter)s eşleşen konaklamadan %(shown)s tanesi gösteriliyor"
+msgstr[1] "%(counter)s eşleşen konaklamadan %(shown)s tanesi gösteriliyor"
+
+#: templates/destination_stays.html:53
+#, python-format
+msgid "page %(page)s of %(page_count)s"
+msgstr "sayfa %(page)s / %(page_count)s"
+
+#: templates/destination_stays.html:61
+msgid "Recommended"
+msgstr "Önerilen"
+
+#: templates/destination_stays.html:64
+msgid "Use this stay"
+msgstr "Bu konaklamayı kullan"
+
+#: templates/destination_stays.html:76
+msgid "No stays match these filters"
+msgstr "Bu filtrelere uyan konaklama yok"
+
+#: templates/destination_stays.html:77
+msgid "Try a higher price limit or another room type."
+msgstr "Daha yüksek bir fiyat sınırı ya da başka bir oda tipi deneyin."
+
+#: templates/destination_stays.html:82
+msgid "Pages"
+msgstr "Sayfalar"
+
+#: templates/destination_stays.html:83
+msgid "Previous"
+msgstr "Önceki"
+
+#: templates/destination_stays.html:84
+#, python-format
+msgid "Page %(page)s of %(page_count)s"
+msgstr "Sayfa %(page)s / %(page_count)s"
+
+#: templates/destination_stays.html:85
+msgid "Next"
+msgstr "Sonraki"
+
+#: templates/destination_stays.html:89
+msgid ""
+"Listings come from our Airbnb database; star values are the database's "
+"rating."
+msgstr ""
+"İlanlar Airbnb veritabanımızdan gelir; yıldızlar veritabanındaki puandır."
+
+#: templates/home.html:4
+msgid "Travel Advisor — Find your next international destination"
+msgstr "Travel Advisor — Bir sonraki yurt dışı rotanızı bulun"
+
+#: templates/home.html:5
+msgid ""
+"Answer five quick questions about your travel style, budget, season, "
+"currency and trip length and get a shortlist of international destinations "
+"with a 3-day plan."
+msgstr ""
+"Seyahat tarzınız, bütçeniz, mevsiminiz, para biriminiz ve gezi süreniz "
+"hakkında beş kısa soruyu yanıtlayın; 3 günlük planlı bir yurt dışı kısa "
+"listesi alın."
+
+#: templates/home.html:11
+msgid "PERSONALIZED INTERNATIONAL TRAVEL PLANNER"
+msgstr "KİŞİSEL YURT DIŞI GEZİ PLANLAYICI"
+
+#: templates/home.html:12
+msgid "Find your next destination —"
+msgstr "Bir sonraki rotanızı bulun —"
+
+#: templates/home.html:12
+msgid "and the best time to go."
+msgstr "ve en iyi gitme zamanını."
+
+#: templates/home.html:13
+msgid ""
+"Travel Advisor matches your style, budget, season, and preferred currency "
+"with international cities — then builds a complete plan."
+msgstr ""
+"Travel Advisor tarzınızı, bütçenizi, mevsiminizi ve tercih ettiğiniz para "
+"birimini yurt dışı şehirlerle eşleştirir, sonra eksiksiz bir plan hazırlar."
+
+#: templates/home.html:17
+msgid "Build your trip profile"
+msgstr "Gezi profilinizi oluşturun"
+
+#: templates/home.html:18
+msgid "5 QUICK CHOICES"
+msgstr "5 HIZLI SEÇİM"
+
+#: templates/home.html:23
+msgid "Travel vibe"
+msgstr "Seyahat tarzı"
+
+#: templates/home.html:33
+msgid "Budget tier"
+msgstr "Bütçe seviyesi"
+
+#: templates/home.html:36
+msgid "Budget tier 1: Low"
+msgstr "Bütçe seviyesi 1: Düşük"
+
+#: templates/home.html:39
+msgid "Budget tier 2: Mid-range"
+msgstr "Bütçe seviyesi 2: Orta"
+
+#: templates/home.html:42
+msgid "Budget tier 3: High"
+msgstr "Bütçe seviyesi 3: Yüksek"
+
+#: templates/home.html:47
+msgid "Season &amp; travel window"
+msgstr "Mevsim ve seyahat zamanı"
+
+#: templates/home.html:66
+msgid "Currency &amp; country"
+msgstr "Para birimi ve ülke"
+
+#: templates/home.html:69
+msgid "Local currency"
+msgstr "Yerel para birimi"
+
+#: templates/home.html:71
+msgid "Any currency"
+msgstr "Tüm para birimleri"
+
+#: templates/home.html:78
+msgid "Country"
+msgstr "Ülke"
+
+#: templates/home.html:80
+msgid "All countries"
+msgstr "Tüm ülkeler"
+
+#: templates/home.html:87
+#, python-format
+msgid ""
+"Matching across %(destination_count)s destinations and %(currency_count)s "
+"local currencies."
+msgstr ""
+"%(destination_count)s yer ve %(currency_count)s yerel para birimi arasında "
+"eşleştiriliyor."
+
+#: templates/home.html:93
+msgid "Trip length &amp; budget"
+msgstr "Gezi süresi ve bütçe"
+
+#: templates/home.html:103
+msgid ""
+"Days set your hotel nights. Add a total budget to see which trips fit it "
+"(flight, stay and daily spending)."
+msgstr ""
+"Gün sayısı otel gecelerini belirler. Hangi gezilerin uyduğunu görmek için "
+"toplam bir bütçe ekleyin (uçuş, konaklama ve günlük harcama)."
+
+#: templates/home.html:110
+msgid "Reset"
+msgstr "Sıfırla"
+
+#: templates/home.html:111
+msgid "Free to use. No account needed."
+msgstr "Ücretsiz. Hesap gerekmez."
+
+#: templates/home.html:118
+msgid "YOUR SHORTLIST"
+msgstr "KISA LİSTENİZ"
+
+#: templates/home.html:119
+msgid "Destinations matched to your profile"
+msgstr "Profilinize uyan yerler"
+
+#: templates/home.html:121
+#, python-format
+msgid "%(budget_label)s budget"
+msgstr "%(budget_label)s bütçe"
+
+#: templates/home.html:121
+#, python-format
+msgid "%(season_label)s travel"
+msgstr "%(season_label)s seyahati"
+
+#: templates/home.html:121
+#, python-format
+msgid "up to $%(max_budget)s"
+msgstr "en fazla $%(max_budget)s"
+
+#: templates/home.html:122
+msgid "any currency"
+msgstr "tüm para birimleri"
+
+#: templates/home.html:123
+msgid "all countries"
+msgstr "tüm ülkeler"
+
+#: templates/home.html:126
+#, python-format
+msgid "Showing %(shown)s of %(match_count)s matching destinations"
+msgstr "%(match_count)s eşleşen yerden %(shown)s tanesi gösteriliyor"
+
+#: templates/home.html:126
+#, python-format
+msgid "within your $%(max_budget)s budget"
+msgstr "$%(max_budget)s bütçeniz içinde"
+
+#: templates/home.html:126
+msgid "cheapest trip first"
+msgstr "önce en ucuz gezi"
+
+#: templates/home.html:137
+msgid "Sort by"
+msgstr "Sırala"
+
+#: templates/home.html:142
+#, python-format
+msgid "Only trips within my $%(max_budget)s budget"
+msgstr "Yalnızca $%(max_budget)s bütçeme uyan geziler"
+
+#: templates/home.html:144
+msgid "Add a total budget above to filter by budget."
+msgstr "Bütçeye göre filtrelemek için yukarıya toplam bir bütçe ekleyin."
+
+#: templates/home.html:146
+msgid "Apply"
+msgstr "Uygula"
+
+#: templates/home.html:147
+msgid "Trips marked “+ flight” are compared without the flight."
+msgstr "“+ uçuş” yazan geziler uçuş olmadan karşılaştırılır."
+
+#: templates/home.html:169
+msgid "TOP PICK"
+msgstr "EN İYİ SEÇİM"
+
+#: templates/home.html:169
+#, python-format
+msgid "MATCH %(number)s"
+msgstr "EŞLEŞME %(number)s"
+
+#: templates/home.html:190
+msgid "From hotel database"
+msgstr "Otel veritabanından"
+
+#: templates/home.html:194
+#, python-format
+msgid "Fits your $%(amount)s budget"
+msgstr "$%(amount)s bütçenize uygun"
+
+#: templates/home.html:194 templates/home.html:196
+msgid "(excl. flight)"
+msgstr "(uçuş hariç)"
+
+#: templates/home.html:196
+#, python-format
+msgid "$%(amount)s over budget"
+msgstr "Bütçeyi $%(amount)s aşıyor"
+
+#: templates/home.html:206
+msgid "DAILY BUDGET"
+msgstr "GÜNLÜK BÜTÇE"
+
+#: templates/home.html:210
+msgid "STAYS FROM"
+msgstr "KONAKLAMA"
+
+#: templates/home.html:215
+msgid "Varies"
+msgstr "Değişir"
+
+#: templates/home.html:220
+#, python-format
+msgid "TRIP TOTAL · %(counter)s DAY"
+msgid_plural "TRIP TOTAL · %(counter)s DAYS"
+msgstr[0] "GEZİ TOPLAMI · %(counter)s GÜN"
+msgstr[1] "GEZİ TOPLAMI · %(counter)s GÜN"
+
+#: templates/home.html:230
+msgid "View Plan, Hotels &amp; Routes"
+msgstr "Planı, Otelleri ve Rotaları Gör"
+
+#: templates/home.html:247
+msgid "Compare two cities side by side"
+msgstr "İki şehri yan yana karşılaştırın"
+
+#: templates/home.html:265
+msgid "No destinations match those filters"
+msgstr "Bu filtrelere uyan yer yok"
+
+#: templates/home.html:266
+#, python-format
+msgid ""
+"No trip fits your $%(max_budget)s budget for %(days)s days. Try fewer days, "
+"a higher budget, or untick “Only trips within my budget”."
+msgstr ""
+"%(days)s gün için $%(max_budget)s bütçenize uyan gezi yok. Daha az gün, daha"
+" yüksek bir bütçe deneyin ya da “Yalnızca bütçeme uyan geziler” seçeneğini "
+"kaldırın."
+
+#: templates/home.html:266
+msgid "Your combination is quite specific. Try one of these:"
+msgstr "Seçimleriniz oldukça özel. Şunlardan birini deneyin:"
+
+#: templates/home.html:268
+msgid "Set currency to <strong>Any currency</strong>"
+msgstr "Para birimini <strong>Tüm para birimleri</strong> yapın"
+
+#: templates/home.html:269
+msgid "Set country to <strong>All countries</strong>"
+msgstr "Ülkeyi <strong>Tüm ülkeler</strong> yapın"
+
+#: templates/home.html:270
+msgid "Try a different season or budget tier"
+msgstr "Başka bir mevsim ya da bütçe seviyesi deneyin"
+
+#: templates/home.html:273
+msgid "Edit my filters"
+msgstr "Filtrelerimi düzenle"
+
+#: templates/home.html:274
+#, python-format
+msgid "Reset all (%(destination_count)s destinations)"
+msgstr "Hepsini sıfırla (%(destination_count)s yer)"
+
+#: templates/my_trips.html:6
+msgid "MY TRIPS"
+msgstr "GEZİLERİM"
+
+#: templates/my_trips.html:7
+msgid "Saved trip plans"
+msgstr "Kayıtlı gezi planları"
+
+#: templates/my_trips.html:8
+#, python-format
+msgid ""
+"Logged in as <strong>%(name)s</strong>. Open a plan to see it with the same "
+"hotel, days and dates."
+msgstr ""
+"<strong>%(name)s</strong> olarak giriş yapıldı. Bir planı aynı otel, gün ve "
+"tarihlerle görmek için açın."
+
+#: templates/my_trips.html:13
+msgid "SAVED"
+msgstr "KAYDEDİLDİ"
+
+#: templates/my_trips.html:16
+msgid "DAYS"
+msgstr "GÜN"
+
+#: templates/my_trips.html:17
+msgid "STARTS"
+msgstr "BAŞLANGIÇ"
+
+#: templates/my_trips.html:18
+msgid "TRIP TOTAL"
+msgstr "GEZİ TOPLAMI"
+
+#: templates/my_trips.html:20
+msgid "Stay:"
+msgstr "Konaklama:"
+
+#: templates/my_trips.html:22
+msgid "Open plan"
+msgstr "Planı aç"
+
+#: templates/my_trips.html:25
+msgid "Delete"
+msgstr "Sil"
+
+#: templates/my_trips.html:33
+msgid "No saved trips yet"
+msgstr "Henüz kayıtlı gezi yok"
+
+#: templates/my_trips.html:34
+msgid "Open any destination and press “Save this trip”."
+msgstr "Herhangi bir yeri açın ve “Bu geziyi kaydet”e basın."
+
+#: templates/my_trips.html:35
+msgid "Plan a trip"
+msgstr "Gezi planla"
+
+#: templates/partials/rates_note.html:1
+#, python-format
+msgid "Converted to USD at %(source)s rates of %(date)s."
+msgstr "%(date)s tarihli %(source)s kurlarıyla USD'ye çevrildi."
+
+#: templates/partials/rates_note.html:1
+msgid "Converted to USD at approximate rates (live rates unavailable)."
+msgstr "Yaklaşık kurlarla USD'ye çevrildi (güncel kurlar alınamadı)."
+
+#: templates/registration/login.html:7 templates/registration/signup.html:7
+msgid "YOUR ACCOUNT"
+msgstr "HESABINIZ"
+
+#: templates/registration/login.html:9
+msgid "Log in to save trip plans and find them again later."
+msgstr "Gezi planlarını kaydetmek ve sonra tekrar bulmak için giriş yapın."
+
+#: templates/registration/login.html:17
+msgid "No account yet?"
+msgstr "Henüz hesabınız yok mu?"
+
+#: templates/registration/login.html:17
+msgid "Create one"
+msgstr "Hesap oluşturun"
+
+#: templates/registration/setup_needed.html:3
+#: templates/registration/setup_needed.html:8
+msgid "One setup step needed"
+msgstr "Bir kurulum adımı gerekiyor"
+
+#: templates/registration/setup_needed.html:7
+msgid "ACCOUNTS"
+msgstr "HESAPLAR"
+
+#: templates/registration/setup_needed.html:9
+msgid ""
+"Accounts and saved trips need their database tables. Stop the server, run "
+"this once in the <code>COMP303</code> folder, then start the server again:"
+msgstr ""
+"Hesaplar ve kayıtlı geziler için veritabanı tabloları gerekiyor. Sunucuyu "
+"durdurun, <code>COMP303</code> klasöründe bunu bir kez çalıştırın, sonra "
+"sunucuyu yeniden başlatın:"
+
+#: templates/registration/setup_needed.html:11
+msgid "Everything else on the site works without this step."
+msgstr "Sitenin geri kalanı bu adım olmadan da çalışır."
+
+#: templates/registration/signup.html:3 templates/registration/signup.html:8
+msgid "Create an account"
+msgstr "Hesap oluştur"
+
+#: templates/registration/signup.html:9
+msgid "Free. Only a username and a password, so you can save trip plans."
+msgstr ""
+"Ücretsiz. Gezi planlarını kaydedebilmeniz için yalnızca bir kullanıcı adı ve"
+" şifre."
+
+#: templates/registration/signup.html:14
+msgid "Create account"
+msgstr "Hesap oluştur"
+
+#: templates/registration/signup.html:16
+msgid "Already have an account?"
+msgstr "Zaten hesabınız var mı?"

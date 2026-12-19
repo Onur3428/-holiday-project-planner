@@ -1,65 +1,65 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static i18n %}
 
-{% block title %}About Us — Travel Advisor{% endblock %}
-{% block meta_description %}Learn how Travel Advisor turns a few simple preferences into a destination shortlist, a smart travel window, currency guidance and a 3-day plan.{% endblock %}
-{% block og_title %}About Us — Travel Advisor{% endblock %}
+{% block title %}{% translate "About Us" %} — Travel Advisor{% endblock %}
+{% block meta_description %}{% translate "Learn how Travel Advisor turns a few simple preferences into a destination shortlist, a smart travel window, currency guidance and a 3-day plan." %}{% endblock %}
+{% block og_title %}{% translate "About Us" %} — Travel Advisor{% endblock %}
 {% block about_active %}is-current{% endblock %}
 {% block about_aria %}aria-current="page"{% endblock %}
 
 {% block content %}
 <section class="about-page container" aria-labelledby="about-title">
-  <p class="eyebrow">ABOUT TRAVEL ADVISOR</p>
-  <h1 class="about-title" id="about-title">The world, matched to you.</h1>
-  <p class="about-intro">Planning an international trip should feel exciting, not overwhelming. Travel Advisor turns a few simple preferences into a destination shortlist, a smart travel window, local currency guidance, and a day-by-day plan you can actually use.</p>
+  <p class="eyebrow">{% translate "ABOUT TRAVEL ADVISOR" %}</p>
+  <h1 class="about-title" id="about-title">{% translate "The world, matched to you." %}</h1>
+  <p class="about-intro">{% translate "Planning an international trip should feel exciting, not overwhelming. Travel Advisor turns a few simple preferences into a destination shortlist, a smart travel window, local currency guidance, and a day-by-day plan you can actually use." %}</p>
 
   <div class="about-grid">
     <article class="about-card">
       <span class="about-icon" aria-hidden="true">◉</span>
-      <h3>Built for the world</h3>
-      <p>From Istanbul's bazaars to Kyoto's temples and Lisbon's tiled lanes, every plan is shaped around distinct regions and seasons across {{ country_count|default:"multiple" }} countries.</p>
+      <h3>{% translate "Built for the world" %}</h3>
+      <p>{% blocktranslate %}From Istanbul's bazaars to Kyoto's temples and Lisbon's tiled lanes, every plan is shaped around distinct regions and seasons across {{ country_count }} countries.{% endblocktranslate %}</p>
     </article>
     <article class="about-card">
       <span class="about-icon" aria-hidden="true">¤</span>
-      <h3>Currency-aware budgets</h3>
-      <p>Each destination includes its local currency name, code, symbol, and a typical daily budget range so you know what to expect before you go.</p>
+      <h3>{% translate "Currency-aware budgets" %}</h3>
+      <p>{% translate "Each destination includes its local currency name, code, symbol, and a typical daily budget range so you know what to expect before you go." %}</p>
     </article>
     <article class="about-card">
       <span class="about-icon" aria-hidden="true">✦</span>
-      <h3>Timing is everything</h3>
-      <p>Every match includes sweet-spot dates, with weather and crowd context so you know exactly why we picked them.</p>
+      <h3>{% translate "Timing is everything" %}</h3>
+      <p>{% translate "Every match includes sweet-spot dates, with weather and crowd context so you know exactly why we picked them." %}</p>
     </article>
   </div>
 
   <section class="how-section" id="how-it-works" aria-labelledby="how-title">
-    <p class="eyebrow">SIMPLE PROCESS</p>
-    <h2 class="section-title" id="how-title">How it works</h2>
+    <p class="eyebrow">{% translate "SIMPLE PROCESS" %}</p>
+    <h2 class="section-title" id="how-title">{% translate "How it works" %}</h2>
     <div class="how-steps">
       <article class="how-step">
         <span class="step-badge">01</span>
-        <h3>Tell us your vibe</h3>
-        <p>Pick a travel style, budget tier, season, currency, country and trip length in a quick five-step form on the home page.</p>
+        <h3>{% translate "Tell us your vibe" %}</h3>
+        <p>{% translate "Pick a travel style, budget tier, season, currency, country and trip length in a quick five-step form on the home page." %}</p>
       </article>
       <article class="how-step">
         <span class="step-badge">02</span>
-        <h3>Get your shortlist</h3>
-        <p>We compare {{ destination_count|default:"curated" }} destinations against your preferences and show the best matches first, each with a match score.</p>
+        <h3>{% translate "Get your shortlist" %}</h3>
+        <p>{% blocktranslate %}We compare {{ destination_count }} destinations against your preferences and show the best matches first, each with a match score.{% endblocktranslate %}</p>
       </article>
       <article class="how-step">
         <span class="step-badge">03</span>
-        <h3>Explore each plan</h3>
-        <p>Open any destination to compare stays, get a full trip cost estimate and open each day's walking route in Google Maps.</p>
+        <h3>{% translate "Explore each plan" %}</h3>
+        <p>{% translate "Open any destination to compare stays, get a full trip cost estimate and open each day's walking route in Google Maps." %}</p>
       </article>
     </div>
-    <a class="btn btn-coral" href="{% url 'home' %}#quiz">Build my trip profile →</a>
+    <a class="btn btn-coral" href="{% url 'home' %}#quiz">{% translate "Build my trip profile" %} →</a>
   </section>
 
   <section class="about-cta">
     <div>
-      <h2>Ready to find your place in the world?</h2>
-      <p>Five quick choices stand between you and a complete vacation plan.</p>
+      <h2>{% translate "Ready to find your place in the world?" %}</h2>
+      <p>{% translate "Five quick choices stand between you and a complete vacation plan." %}</p>
     </div>
-    <a class="btn btn-teal" href="{% url 'home' %}#quiz">Generate My Trip Plan</a>
+    <a class="btn btn-teal" href="{% url 'home' %}#quiz">{% translate "Generate My Trip Plan" %}</a>
   </section>
 </section>
 {% endblock %}

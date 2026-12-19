@@ -1,14 +1,14 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static i18n %}
 
-{% block title %}{{ destination.name|default:destination.city|default:"Destination" }} — Travel Advisor{% endblock %}
-{% block meta_description %}{{ destination.summary|default:"Explore destination highlights, seasonal weather, recommended stays, and a 3-day travel plan." }}{% endblock %}
-{% block og_title %}{{ destination.name|default:destination.city|default:"Destination" }} — 3-day plan | Travel Advisor{% endblock %}
+{% block title %}{{ destination.name }} — Travel Advisor{% endblock %}
+{% block meta_description %}{{ destination.summary }}{% endblock %}
+{% block og_title %}{% blocktranslate with name=destination.name %}{{ name }} — trip plan{% endblocktranslate %} | Travel Advisor{% endblock %}
 
 {% block content %}
 <section class="container detail-page">
   <a class="back-link" href="{% url 'home' %}?{{ back_query }}#results">
-    ← Back to matched destinations
+    ← {% translate "Back to matched destinations" %}
   </a>
 
   <div class="detail-hero{% if not destination.image_url %} detail-hero--fallback{% endif %}"
@@ -16,19 +16,19 @@
     <div class="detail-hero-content">
       <div class="detail-badges">
         {% if destination.match_score %}
-          <span class="match-badge">{{ destination.match_score }}% Match</span>
+          <span class="match-badge">{% blocktranslate with score=destination.match_score %}{{ score }}% Match{% endblocktranslate %}</span>
         {% endif %}
         <span class="weather-pill">
           {% if destination.live_weather %}
-            {{ destination.live_weather.icon }} {{ destination.live_weather.temp }}°C now · {{ destination.live_weather.condition }}
+            {{ destination.live_weather.icon }} {% blocktranslate with temp=destination.live_weather.temp %}{{ temp }}°C now{% endblocktranslate %} · {{ destination.live_weather.condition }}
           {% elif destination.dates and destination.dates.weather %}
             ☀ {{ destination.dates.weather }}
           {% else %}
-            ☀ Seasonal forecast
+            ☀ {% translate "Seasonal forecast" %}
           {% endif %}
         </span>
       </div>
-      <h1 class="detail-title">{{ destination.name|default:destination.city|default:"Destination Plan" }}</h1>
+      <h1 class="detail-title">{{ destination.name }}</h1>
       {% if destination.region or destination.descriptor or destination.country %}
         <p class="detail-subtitle">
           {{ destination.region|default:destination.country }}{% if destination.region and destination.descriptor %} · {% endif %}{{ destination.descriptor|default:"" }}
@@ -38,101 +38,93 @@
   </div>
 
   <div class="detail-summary-bar">
-    <p>{{ destination.summary|default:"Curated overview, local cost notes, stay options, and a structured multi-day plan." }}</p>
+    <p>{{ destination.summary }}</p>
     <div class="tag-row">
       {% for label in destination.destination_vibe_labels %}
         <span class="tag{% if label == destination.vibe_label %} tag-teal{% endif %}">{{ label }}</span>
       {% endfor %}
-      <a class="tag tag-link" href="{{ destination.map_url }}" target="_blank" rel="noopener">📍 View on map</a>
+      <a class="tag tag-link" href="{{ destination.map_url }}" target="_blank" rel="noopener">📍 {% translate "View on map" %}</a>
     </div>
   </div>
 
   <div class="detail-info-grid">
     <section class="info-panel">
-      <p class="info-label">OPTIMAL TRAVEL WINDOW</p>
-      <p class="info-value">{{ destination.dates.range|default:"Flexible year-round" }}</p>
+      <p class="info-label">{% translate "OPTIMAL TRAVEL WINDOW" %}</p>
+      <p class="info-value">{{ destination.dates.range|default:_("Flexible year-round") }}</p>
       {% if destination.dates.note %}<p class="info-detail">{{ destination.dates.note }}</p>{% endif %}
       {% if destination.dates.context %}<p class="info-note">{{ destination.dates.context }}</p>{% endif %}
       {% if destination.dates.reason %}<p class="info-note">{{ destination.dates.reason }}</p>{% endif %}
     </section>
 
     <section class="info-panel">
-      <p class="info-label">BUDGET &amp; LOCAL CURRENCY</p>
-      <p class="info-value">
-        {% if destination.currency and destination.currency.name %}
-          {{ destination.currency.name }}{% if destination.currency.code %} ({{ destination.currency.code }}){% endif %}
-        {% else %}
-          {{ currency|default:"Local currency" }}
-        {% endif %}
-      </p>
-      <p class="info-detail">
-        Daily estimate: <strong>{{ destination.daily_budget_display|default:"See breakdown" }}</strong>
-      </p>
-      {% if destination.currency and destination.currency.daily_budget and destination.currency.daily_budget.note %}
+      <p class="info-label">{% translate "BUDGET &amp; LOCAL CURRENCY" %}</p>
+      <p class="info-value">{{ destination.currency.name }} ({{ destination.currency.code }})</p>
+      <p class="info-detail">{% translate "Daily estimate:" %} <strong>{{ destination.daily_budget_display }}</strong></p>
+      {% if destination.currency.daily_budget.note %}
         <p class="info-note">{{ destination.currency.daily_budget.note }}</p>
       {% endif %}
     </section>
 
     <section class="info-panel">
-      <p class="info-label">WEATHER SNAPSHOT</p>
+      <p class="info-label">{% translate "WEATHER SNAPSHOT" %}</p>
       {% if destination.dates and destination.dates.weather %}
         <p class="info-value">{{ destination.dates.weather }}</p>
-        <p class="info-detail">Typical {{ destination.season_label|default:"seasonal" }} conditions</p>
+        <p class="info-detail">{% blocktranslate with season=destination.season_label %}Typical {{ season }} conditions{% endblocktranslate %}</p>
       {% else %}
-        <p class="info-value">Seasonal average</p>
-        <p class="info-detail">Check forecast closer to departure</p>
+        <p class="info-value">{% translate "Seasonal average" %}</p>
+        <p class="info-detail">{% translate "Check forecast closer to departure" %}</p>
       {% endif %}
       {% if destination.live_weather %}
-        <p class="live-weather">{{ destination.live_weather.icon }} Right now: <strong>{{ destination.live_weather.temp }}°C</strong>, {{ destination.live_weather.condition|lower }}</p>
+        <p class="live-weather">{{ destination.live_weather.icon }} {% blocktranslate with temp=destination.live_weather.temp condition=destination.live_weather.condition|lower %}Right now: <strong>{{ temp }}°C</strong>, {{ condition }}{% endblocktranslate %}</p>
       {% endif %}
       {% if destination.best_seasons %}
-        <p class="info-note">Best seasons: {{ destination.best_seasons_display }}{% if destination.seasons_estimated %} (estimated from its {{ destination.db_info.climate|lower }} climate){% endif %}</p>
+        <p class="info-note">{% translate "Best seasons:" %} {{ destination.best_seasons_display }}{% if destination.seasons_estimated %} {% blocktranslate with climate=destination.db_info.climate|lower %}(estimated from its {{ climate }} climate){% endblocktranslate %}{% endif %}</p>
       {% endif %}
     </section>
   </div>
 
   <section class="detail-section">
-    <h2 class="section-title">Recommended Stays</h2>
-    <p class="section-subtitle">Sorted by price. Pick a hotel to plan your routes and costs from it.</p>
+    <h2 class="section-title">{% translate "Recommended Stays" %}</h2>
+    <p class="section-subtitle">{% translate "Sorted by price. Pick a hotel to plan your routes and costs from it." %}</p>
     <div class="detail-hotel-grid">
       {% for hotel in destination.hotels %}
       <article class="detail-hotel-card{% if hotel.is_selected %} is-selected{% endif %}">
         <div>
-          <p class="hotel-name">{{ hotel.name|default:"Recommended Stay" }}</p>
+          <p class="hotel-name">{{ hotel.name }}</p>
           {% if hotel.neighborhood %}<p class="hotel-place">{{ hotel.neighborhood }}</p>{% endif %}
           <div class="hotel-badges">
-            {% if hotel.is_recommended %}<span class="tag tag-teal">Fits your {{ destination.budget_label }} budget</span>{% endif %}
-            {% if hotel.from_stays_page %}<span class="tag">Picked from all stays</span>{% endif %}
-            {% if hotel.is_selected %}<span class="tag tag-coral">Selected</span>{% endif %}
+            {% if hotel.is_recommended %}<span class="tag tag-teal">{% blocktranslate with tier=destination.budget_label %}Fits your {{ tier }} budget{% endblocktranslate %}</span>{% endif %}
+            {% if hotel.from_stays_page %}<span class="tag">{% translate "Picked from all stays" %}</span>{% endif %}
+            {% if hotel.is_selected %}<span class="tag tag-coral">{% translate "Selected" %}</span>{% endif %}
           </div>
           <p class="hotel-links">
-            <a href="{{ hotel.map_url }}" target="_blank" rel="noopener">📍 Map</a>
-            {% if not hotel.is_selected %}· <a href="?{{ hotel.select_query }}#plan">Use this hotel</a>{% endif %}
+            <a href="{{ hotel.map_url }}" target="_blank" rel="noopener">📍 {% translate "Map" %}</a>
+            {% if not hotel.is_selected %}· <a href="?{{ hotel.select_query }}#plan">{% translate "Use this hotel" %}</a>{% endif %}
           </p>
         </div>
         <div class="detail-hotel-meta">
           <p class="hotel-price">
-            {% if hotel.price %}${{ hotel.price }} <span>/ night</span>{% else %}Rate varies{% endif %}
+            {% if hotel.price %}${{ hotel.price }} <span>{% translate "/ night" %}</span>{% else %}{% translate "Rate varies" %}{% endif %}
           </p>
           {% if hotel.rating %}
-            <span class="rating" aria-label="Rated {{ hotel.rating }} out of 5">★ {{ hotel.rating }}</span>
+            <span class="rating" aria-label="{% blocktranslate with rating=hotel.rating %}Rated {{ rating }} out of 5{% endblocktranslate %}">★ {{ hotel.rating }}</span>
           {% endif %}
         </div>
       </article>
       {% empty %}
-      <p class="info-note">Stay recommendations will appear here once loaded.</p>
+      <p class="info-note">{% translate "Stay recommendations will appear here once loaded." %}</p>
       {% endfor %}
     </div>
     {% if stays_count > destination.hotels|length %}
-      <p class="see-all-stays"><a class="btn btn-teal" href="{% url 'destination_stays' destination.id %}?{{ back_query }}">See all {{ stays_count }} stays in {{ destination.city }} →</a></p>
+      <p class="see-all-stays"><a class="btn btn-teal" href="{% url 'destination_stays' destination.id %}?{{ back_query }}">{% blocktranslate with count=stays_count city=destination.city %}See all {{ count }} stays in {{ city }}{% endblocktranslate %} →</a></p>
     {% endif %}
     {% if destination.source == "database" %}
-      <p class="info-note">These stays come from our Airbnb listing database: a cheaper, a typical and a higher-priced option. {% include "partials/rates_note.html" %}</p>
+      <p class="info-note">{% translate "These stays come from our Airbnb listing database: a cheaper, a typical and a higher-priced option." %} {% include "partials/rates_note.html" %}</p>
     {% endif %}
   </section>
 
   <section class="detail-section" id="plan">
-    <h2 class="section-title">Trip Cost Estimate</h2>
+    <h2 class="section-title">{% translate "Trip Cost Estimate" %}</h2>
     <form class="trip-form" method="get" action="#plan">
       <input type="hidden" name="vibe" value="{{ vibe }}" />
       <input type="hidden" name="budget" value="{{ budget }}" />
@@ -142,78 +134,78 @@
       {% if stay_id %}<input type="hidden" name="stay" value="{{ stay_id }}" />{% endif %}
       {% include "partials/result_option_inputs.html" %}
       <div class="select-field days-field">
-        <label for="days">Number of days</label>
+        <label for="days">{% translate "Number of days" %}</label>
         <input id="days" name="days" type="number" min="{{ min_days }}" max="{{ max_days }}" value="{{ days }}" required />
       </div>
       <div class="select-field days-field">
-            <label for="max_budget">Total budget (USD, optional)</label>
-            <input id="max_budget" name="max_budget" type="number" min="{{ min_budget_usd }}" max="{{ max_budget_usd }}" step="1" value="{{ max_budget|default_if_none:'' }}" placeholder="e.g. 2000" />
-          </div>
+        <label for="max_budget">{% translate "Total budget (USD, optional)" %}</label>
+        <input id="max_budget" name="max_budget" type="number" min="{{ min_budget_usd }}" max="{{ max_budget_usd }}" step="1" value="{{ max_budget|default_if_none:'' }}" placeholder="{% translate "e.g. 2000" %}" />
+      </div>
       <div class="select-field days-field">
-        <label for="start">Start date</label>
+        <label for="start">{% translate "Start date" %}</label>
         <input id="start" name="start" type="date" value="{{ start_date|date:'Y-m-d' }}" />
       </div>
       {% if destination.hotels %}
       <div class="select-field">
-        <label for="hotel">Hotel</label>
+        <label for="hotel">{% translate "Hotel" %}</label>
         <select id="hotel" name="hotel">
           {% for hotel in destination.hotels %}
-          <option value="{{ hotel.index }}" {% if hotel.is_selected %}selected{% endif %}>{{ hotel.name }} — ${{ hotel.price }}/night</option>
+          <option value="{{ hotel.index }}" {% if hotel.is_selected %}selected{% endif %}>{{ hotel.name }} — {% blocktranslate with price=hotel.price %}${{ price }}/night{% endblocktranslate %}</option>
           {% endfor %}
         </select>
       </div>
       {% endif %}
-      <button class="btn btn-teal trip-form-btn" type="submit">Update plan</button>
+      <button class="btn btn-teal trip-form-btn" type="submit">{% translate "Update plan" %}</button>
     </form>
 
     <div class="detail-info-grid cost-grid">
       <section class="info-panel">
-        <p class="info-label">STAY · {{ cost.nights }} NIGHT{{ cost.nights|pluralize:"S" }}</p>
+        <p class="info-label">{% blocktranslate count counter=cost.nights %}STAY · {{ counter }} NIGHT{% plural %}STAY · {{ counter }} NIGHTS{% endblocktranslate %}</p>
         <p class="info-value">{{ cost.hotel_total_display }}</p>
-        <p class="info-detail">{{ cost.hotel_name }} · ${{ cost.hotel_price }} × {{ cost.nights }} night{{ cost.nights|pluralize }}</p>
-        <p class="info-note">Hotel prices are shown in USD.</p>
+        <p class="info-detail">{{ cost.hotel_name }} · ${{ cost.hotel_price }} × {% blocktranslate count counter=cost.nights %}{{ counter }} night{% plural %}{{ counter }} nights{% endblocktranslate %}</p>
+        <p class="info-note">{% translate "Hotel prices are shown in USD." %}</p>
       </section>
       <section class="info-panel">
-        <p class="info-label">DAILY SPENDING · {{ cost.days }} DAY{{ cost.days|pluralize:"S" }}</p>
+        <p class="info-label">{% blocktranslate count counter=cost.days %}DAILY SPENDING · {{ counter }} DAY{% plural %}DAILY SPENDING · {{ counter }} DAYS{% endblocktranslate %}</p>
         <p class="info-value">{{ cost.spend_display }}</p>
-        <p class="info-detail">Food, local transport and tickets, per person</p>
-        <p class="info-note">Shown in {{ cost.currency_code }}, the local currency.</p>
+        <p class="info-detail">{% translate "Food, local transport and tickets, per person" %}</p>
+        <p class="info-note">{% blocktranslate with code=cost.currency_code %}Shown in {{ code }}, the local currency.{% endblocktranslate %}</p>
       </section>
       <section class="info-panel total-panel">
-        <p class="info-label">ESTIMATED TRIP TOTAL</p>
+        <p class="info-label">{% translate "ESTIMATED TRIP TOTAL" %}</p>
         {% if trip_total %}
           <p class="info-value">≈ ${{ trip_total.total_usd }}</p>
           <p class="info-detail">
-            {% if trip_total.includes_flight %}Flight ${{ trip_total.flight_usd }} + {% endif %}stay + about ${{ trip_total.daily_spend_usd }}/day spending
+            {% if trip_total.includes_flight %}{% blocktranslate with flight=trip_total.flight_usd spend=trip_total.daily_spend_usd %}Flight ${{ flight }} + stay + about ${{ spend }}/day spending{% endblocktranslate %}{% else %}{% blocktranslate with spend=trip_total.daily_spend_usd %}Stay + about ${{ spend }}/day spending{% endblocktranslate %}{% endif %}
           </p>
           {% if budget_check %}
             {% if budget_check.fits %}
-              <p class="budget-status is-ok">Fits your ${{ budget_check.budget_usd }} budget (${{ budget_check.difference_usd }} to spare{% if not budget_check.includes_flight %}, before the flight{% endif %})</p>
+              <p class="budget-status is-ok">{% if budget_check.includes_flight %}{% blocktranslate with budget=budget_check.budget_usd spare=budget_check.difference_usd %}Fits your ${{ budget }} budget (${{ spare }} to spare){% endblocktranslate %}{% else %}{% blocktranslate with budget=budget_check.budget_usd spare=budget_check.difference_usd %}Fits your ${{ budget }} budget (${{ spare }} to spare, before the flight){% endblocktranslate %}{% endif %}</p>
             {% else %}
-              <p class="budget-status is-over">${{ budget_check.difference_usd }} over your ${{ budget_check.budget_usd }} budget{% if not budget_check.includes_flight %} even before the flight{% endif %}. Try fewer days or a cheaper stay.</p>
+              <p class="budget-status is-over">{% if budget_check.includes_flight %}{% blocktranslate with budget=budget_check.budget_usd over=budget_check.difference_usd %}${{ over }} over your ${{ budget }} budget. Try fewer days or a cheaper stay.{% endblocktranslate %}{% else %}{% blocktranslate with budget=budget_check.budget_usd over=budget_check.difference_usd %}${{ over }} over your ${{ budget }} budget even before the flight. Try fewer days or a cheaper stay.{% endblocktranslate %}{% endif %}</p>
             {% endif %}
           {% endif %}
           <p class="info-note">
-            {% if trip_total.includes_flight %}Flight price from our database.{% else %}Flights not included: no flight data for this city yet.{% endif %}
+            {% if trip_total.includes_flight %}{% translate "Flight price from our database." %}{% else %}{% translate "Flights not included: no flight data for this city yet." %}{% endif %}
             {% include "partials/rates_note.html" %}
           </p>
         {% else %}
-          <p class="info-value">Not available</p>
-          <p class="info-note">The trip planner module could not be loaded.</p>
+          <p class="info-value">{% translate "Not available" %}</p>
+          <p class="info-note">{% translate "The trip planner module could not be loaded." %}</p>
         {% endif %}
       </section>
     </div>
   </section>
 
   <section class="detail-section">
-    <h2 class="section-title">{{ planned_days }}-Day Itinerary &amp; Routes</h2>
+    <h2 class="section-title">{% blocktranslate count counter=planned_days %}{{ counter }}-Day Itinerary &amp; Routes{% plural %}{{ counter }}-Day Itinerary &amp; Routes{% endblocktranslate %}</h2>
     <p class="section-subtitle">
-      Every day starts and ends at {% if selected_hotel %}{{ selected_hotel.name }}{% else %}the city centre{% endif %}.
-      {% if free_days %}The other {{ free_days }} day{{ free_days|pluralize }} of your trip {{ free_days|pluralize:"is,are" }} free for your own exploring.{% endif %}
+      {% if selected_hotel %}{% blocktranslate with hotel=selected_hotel.name %}Every day starts and ends at {{ hotel }}.{% endblocktranslate %}{% else %}{% translate "Every day starts and ends at the city centre." %}{% endif %}
+      {% if free_days %}{% blocktranslate count counter=free_days %}The other {{ counter }} day of your trip is free for your own exploring.{% plural %}The other {{ counter }} days of your trip are free for your own exploring.{% endblocktranslate %}{% endif %}
     </p>
     <div class="plan-actions">
-      <a class="btn btn-teal" href="{% url 'destination_calendar' destination.id %}?{{ calendar_query }}">📅 Add to my calendar (.ics)</a>
-      <a class="btn btn-coral" href="{% url 'destination_print' destination.id %}?{{ calendar_query }}">🖨️ Printable plan / PDF</a>
+      <a class="btn btn-teal" href="{% url 'destination_calendar' destination.id %}?{{ calendar_query }}">📅 {% translate "Add to my calendar (.ics)" %}</a>
+      <a class="btn btn-coral" href="{% url 'destination_print' destination.id %}?{{ calendar_query }}">🖨️ {% translate "Printable plan / PDF" %}</a>
       {% if logged_in %}
       <form method="post" action="{% url 'save_trip' %}" class="save-trip-form">
         {% csrf_token %}
@@ -223,77 +215,77 @@
         <input type="hidden" name="start" value="{{ start_date|date:'Y-m-d' }}" />
         <input type="hidden" name="hotel_name" value="{{ selected_hotel.name|default:'' }}" />
         <input type="hidden" name="total_usd" value="{{ trip_total.total_usd|default:'' }}" />
-        <button class="btn btn-teal" type="submit">💾 Save this trip</button>
+        <button class="btn btn-teal" type="submit">💾 {% translate "Save this trip" %}</button>
       </form>
       {% else %}
-      <a class="btn btn-teal" href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}">💾 Log in to save this trip</a>
+      <a class="btn btn-teal" href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}">💾 {% translate "Log in to save this trip" %}</a>
       {% endif %}
-      <span class="info-note">{{ start_date|date:"D j M Y" }} – {{ end_date|date:"D j M Y" }}. Works with Google Calendar, Outlook and Apple Calendar.</span>
+      <span class="info-note">{{ start_date|date:"D j M Y" }} – {{ end_date|date:"D j M Y" }}. {% translate "Works with Google Calendar, Outlook and Apple Calendar." %}</span>
     </div>
     {% if routes %}
       <div class="detail-itinerary-grid">
         {% for day in routes %}
         <article class="detail-day-card">
-          <p class="day-badge">DAY {{ day.day|default:forloop.counter }}</p>
-          <h3 class="detail-day-title">{{ day.title|default:"Daily Highlights" }}</h3>
+          <p class="day-badge">{% blocktranslate with number=day.day %}DAY {{ number }}{% endblocktranslate %}</p>
+          <h3 class="detail-day-title">{{ day.title }}</h3>
           <div class="detail-blocks">
             {% for block in day.blocks %}
             <div class="mini-block">
-              <p class="mini-period">{{ block.period|default:"Schedule" }}{% if block.time %} · {{ block.time }}{% endif %}</p>
-              <p class="mini-activity">{{ block.activity|default:"Planned activity" }}</p>
+              <p class="mini-period">{{ block.period }}{% if block.time %} · {{ block.time }}{% endif %}</p>
+              <p class="mini-activity">{{ block.activity }}</p>
               {% if block.detail %}<p class="mini-detail">{{ block.detail }}</p>{% endif %}
             </div>
             {% empty %}
-            <p class="info-note">Activities for this day are being finalized.</p>
+            <p class="info-note">{% translate "Activities for this day are being finalized." %}</p>
             {% endfor %}
           </div>
           <div class="route-box">
             <p class="route-stops">{{ day.base_name }} → {% for stop in day.stop_names %}{{ stop }} → {% endfor %}{{ day.base_name }}</p>
-            <a class="btn btn-coral route-btn" href="{{ day.route_url }}" target="_blank" rel="noopener">Open day {{ day.day }} route in Maps ↗</a>
+            <a class="btn btn-coral route-btn" href="{{ day.route_url }}" target="_blank" rel="noopener">{% blocktranslate with number=day.day %}Open day {{ number }} route in Maps{% endblocktranslate %} ↗</a>
           </div>
         </article>
         {% endfor %}
       </div>
     {% else %}
-      <p class="info-note">Day-by-day itinerary coming soon.</p>
+      <p class="info-note">{% translate "Day-by-day itinerary coming soon." %}</p>
     {% endif %}
   </section>
 
   <section class="detail-section" id="map">
-    <h2 class="section-title">Map</h2>
-    <nav class="map-tabs" aria-label="Choose what the map shows">
+    <h2 class="section-title">{% translate "Map" %}</h2>
+    <nav class="map-tabs" aria-label="{% translate "Choose what the map shows" %}">
       {% for view in map_views %}
       <a class="tag{% if view.is_active %} tag-coral{% endif %}" href="?{{ view.query }}#map"{% if view.is_active %} aria-current="true"{% endif %}>{{ view.label }}</a>
       {% endfor %}
     </nav>
     <div class="map-frame">
-      <iframe title="Map: {{ active_map.label }}" src="{{ active_map.url }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <iframe title="{% blocktranslate with label=active_map.label %}Map: {{ label }}{% endblocktranslate %}" src="{{ active_map.url }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
     </div>
-    <p class="info-note">Map by Google Maps. Day routes are walking routes that start and end at your stay.</p>
+    <p class="info-note">{% translate "Map by Google Maps. Day routes are walking routes that start and end at your stay." %}</p>
   </section>
 
   {% with db=destination.db_info %}
   {% if db %}
   <section class="detail-section">
-    <h2 class="section-title">From Our Travel Database</h2>
+    <h2 class="section-title">{% translate "From Our Travel Database" %}</h2>
     <div class="detail-info-grid">
       <section class="info-panel">
-        <p class="info-label">AVERAGE FLIGHT</p>
+        <p class="info-label">{% translate "AVERAGE FLIGHT" %}</p>
         <p class="info-value">${{ db.flight_cost_usd }}</p>
-        <p class="info-detail">Typical flight price to {{ db.city }}</p>
+        <p class="info-detail">{% blocktranslate with city=db.city %}Typical flight price to {{ city }}{% endblocktranslate %}</p>
       </section>
       <section class="info-panel">
-        <p class="info-label">TYPICAL STAY</p>
-        <p class="info-value">${{ db.median_hotel_usd }} / night</p>
-        <p class="info-detail">Median of {{ db.listing_count }} Airbnb listings</p>
-        <p class="info-note">Original prices in {{ db.currency_code }}. {% include "partials/rates_note.html" %}</p>
+        <p class="info-label">{% translate "TYPICAL STAY" %}</p>
+        <p class="info-value">${{ db.median_hotel_usd }} {% translate "/ night" %}</p>
+        <p class="info-detail">{% blocktranslate with count=db.listing_count %}Median of {{ count }} Airbnb listings{% endblocktranslate %}</p>
+        <p class="info-note">{% blocktranslate with code=db.currency_code %}Original prices in {{ code }}.{% endblocktranslate %} {% include "partials/rates_note.html" %}</p>
       </section>
       <section class="info-panel">
-        <p class="info-label">THINGS TO DO</p>
-        <p class="info-value">{{ db.activity_count }} places</p>
+        <p class="info-label">{% translate "THINGS TO DO" %}</p>
+        <p class="info-value">{% blocktranslate with count=db.activity_count %}{{ count }} places{% endblocktranslate %}</p>
         <ul class="db-activity-list">
           {% for activity in db.activities|slice:":6" %}
-          <li>{{ activity.name }}{% if activity.is_free %} · free{% endif %}</li>
+          <li>{{ activity.name }}{% if activity.is_free %} · {% translate "free" %}{% endif %}</li>
           {% endfor %}
         </ul>
       </section>

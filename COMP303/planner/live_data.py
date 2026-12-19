@@ -20,6 +20,8 @@ import time
 import urllib.parse
 import urllib.request
 
+from django.utils.translation import gettext_noop
+
 logger = logging.getLogger(__name__)
 
 TIMEOUT_SECONDS = 3
@@ -54,34 +56,34 @@ CITY_COORDINATES = {
 
 # WMO weather codes used by Open-Meteo -> (icon, description)
 WEATHER_CODES = {
-    0: ("☀️", "Clear sky"),
-    1: ("🌤️", "Mainly clear"),
-    2: ("⛅", "Partly cloudy"),
-    3: ("☁️", "Overcast"),
-    45: ("🌫️", "Fog"),
-    48: ("🌫️", "Fog"),
-    51: ("🌦️", "Light drizzle"),
-    53: ("🌦️", "Drizzle"),
-    55: ("🌧️", "Heavy drizzle"),
-    56: ("🌧️", "Freezing drizzle"),
-    57: ("🌧️", "Freezing drizzle"),
-    61: ("🌦️", "Light rain"),
-    63: ("🌧️", "Rain"),
-    65: ("🌧️", "Heavy rain"),
-    66: ("🌧️", "Freezing rain"),
-    67: ("🌧️", "Freezing rain"),
-    71: ("🌨️", "Light snow"),
-    73: ("🌨️", "Snow"),
-    75: ("❄️", "Heavy snow"),
-    77: ("🌨️", "Snow grains"),
-    80: ("🌦️", "Rain showers"),
-    81: ("🌧️", "Rain showers"),
-    82: ("⛈️", "Violent rain showers"),
-    85: ("🌨️", "Snow showers"),
-    86: ("❄️", "Heavy snow showers"),
-    95: ("⛈️", "Thunderstorm"),
-    96: ("⛈️", "Thunderstorm with hail"),
-    99: ("⛈️", "Thunderstorm with hail"),
+    0: ("☀️", gettext_noop("Clear sky")),
+    1: ("🌤️", gettext_noop("Mainly clear")),
+    2: ("⛅", gettext_noop("Partly cloudy")),
+    3: ("☁️", gettext_noop("Overcast")),
+    45: ("🌫️", gettext_noop("Fog")),
+    48: ("🌫️", gettext_noop("Fog")),
+    51: ("🌦️", gettext_noop("Light drizzle")),
+    53: ("🌦️", gettext_noop("Drizzle")),
+    55: ("🌧️", gettext_noop("Heavy drizzle")),
+    56: ("🌧️", gettext_noop("Freezing drizzle")),
+    57: ("🌧️", gettext_noop("Freezing drizzle")),
+    61: ("🌦️", gettext_noop("Light rain")),
+    63: ("🌧️", gettext_noop("Rain")),
+    65: ("🌧️", gettext_noop("Heavy rain")),
+    66: ("🌧️", gettext_noop("Freezing rain")),
+    67: ("🌧️", gettext_noop("Freezing rain")),
+    71: ("🌨️", gettext_noop("Light snow")),
+    73: ("🌨️", gettext_noop("Snow")),
+    75: ("❄️", gettext_noop("Heavy snow")),
+    77: ("🌨️", gettext_noop("Snow grains")),
+    80: ("🌦️", gettext_noop("Rain showers")),
+    81: ("🌧️", gettext_noop("Rain showers")),
+    82: ("⛈️", gettext_noop("Violent rain showers")),
+    85: ("🌨️", gettext_noop("Snow showers")),
+    86: ("❄️", gettext_noop("Heavy snow showers")),
+    95: ("⛈️", gettext_noop("Thunderstorm")),
+    96: ("⛈️", gettext_noop("Thunderstorm with hail")),
+    99: ("⛈️", gettext_noop("Thunderstorm with hail")),
 }
 
 
@@ -114,7 +116,7 @@ def _parse_weather(answer, ids):
         temp = current.get("temperature_2m")
         if temp is None:
             continue
-        icon, condition = WEATHER_CODES.get(current.get("weather_code"), ("🌡️", "Current weather"))
+        icon, condition = WEATHER_CODES.get(current.get("weather_code"), ("🌡️", gettext_noop("Current weather")))
         weather[dest_id] = {"temp": round(temp), "condition": condition, "icon": icon}
     return weather
 

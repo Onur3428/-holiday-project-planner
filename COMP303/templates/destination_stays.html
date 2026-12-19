@@ -1,17 +1,18 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}All stays in {{ destination.city }} — Travel Advisor{% endblock %}
-{% block meta_description %}Compare every stay we know in {{ destination.city }}: sort by price or rating and filter by budget and room type.{% endblock %}
+{% block title %}{% blocktranslate with city=destination.city %}All stays in {{ city }}{% endblocktranslate %} — Travel Advisor{% endblock %}
+{% block meta_description %}{% blocktranslate with city=destination.city %}Compare every stay we know in {{ city }}: sort by price or rating and filter by budget and room type.{% endblocktranslate %}{% endblock %}
 
 {% block content %}
 <section class="container detail-page stays-page">
-  <a class="back-link" href="{% url 'destination_detail' destination.id %}?{{ back_query }}#plan">← Back to the {{ destination.city }} plan</a>
+  <a class="back-link" href="{% url 'destination_detail' destination.id %}?{{ back_query }}#plan">← {% blocktranslate with city=destination.city %}Back to the {{ city }} plan{% endblocktranslate %}</a>
 
-  <p class="eyebrow">ALL STAYS</p>
-  <h1 class="section-title">Where to stay in {{ destination.name }}</h1>
+  <p class="eyebrow">{% translate "ALL STAYS" %}</p>
+  <h1 class="section-title">{% blocktranslate with name=destination.name %}Where to stay in {{ name }}{% endblocktranslate %}</h1>
   <p class="section-subtitle">
-    {{ total_count }} stay{{ total_count|pluralize }}{% if price_max %}, from ${{ price_min }} to ${{ price_max }} per night{% endif %}.
-    Pick one to use it for your routes and trip cost.
+    {% blocktranslate count counter=total_count %}{{ counter }} stay{% plural %}{{ counter }} stays{% endblocktranslate %}{% if price_max %}, {% blocktranslate %}from ${{ price_min }} to ${{ price_max }} per night{% endblocktranslate %}{% endif %}.
+    {% translate "Pick one to use it for your routes and trip cost." %}
   </p>
 
   <form class="trip-form stays-filters" method="get" action="">
@@ -24,7 +25,7 @@
     {% if max_budget %}<input type="hidden" name="max_budget" value="{{ max_budget }}" />{% endif %}
     {% include "partials/result_option_inputs.html" %}
     <div class="select-field">
-      <label for="sort">Sort</label>
+      <label for="sort">{% translate "Sort" %}</label>
       <select id="sort" name="sort">
         {% for key, label in sort_options %}
         <option value="{{ key }}" {% if key == sort %}selected{% endif %}>{{ label }}</option>
@@ -32,24 +33,24 @@
       </select>
     </div>
     <div class="select-field days-field">
-      <label for="max_price">Max price per night (USD)</label>
-      <input id="max_price" name="max_price" type="number" min="1" step="1" value="{{ max_price|default_if_none:'' }}" placeholder="Any" />
+      <label for="max_price">{% translate "Max price per night (USD)" %}</label>
+      <input id="max_price" name="max_price" type="number" min="1" step="1" value="{{ max_price|default_if_none:'' }}" placeholder="{% translate "Any" %}" />
     </div>
     {% if room_types|length > 1 %}
     <div class="select-field">
-      <label for="room">Room type</label>
+      <label for="room">{% translate "Room type" %}</label>
       <select id="room" name="room">
-        <option value="" {% if not room %}selected{% endif %}>All room types</option>
+        <option value="" {% if not room %}selected{% endif %}>{% translate "All room types" %}</option>
         {% for type in room_types %}
         <option value="{{ type }}" {% if type == room %}selected{% endif %}>{{ type }}</option>
         {% endfor %}
       </select>
     </div>
     {% endif %}
-    <button class="btn btn-teal trip-form-btn" type="submit">Show stays</button>
+    <button class="btn btn-teal trip-form-btn" type="submit">{% translate "Show stays" %}</button>
   </form>
 
-  <p class="result-count">Showing {{ stays|length }} of {{ shown_count }} matching stay{{ shown_count|pluralize }}{% if page_count > 1 %} · page {{ page }} of {{ page_count }}{% endif %}.</p>
+  <p class="result-count">{% with shown=stays|length %}{% blocktranslate count counter=shown_count %}Showing {{ shown }} of {{ counter }} matching stay{% plural %}Showing {{ shown }} of {{ counter }} matching stays{% endblocktranslate %}{% endwith %}{% if page_count > 1 %} · {% blocktranslate %}page {{ page }} of {{ page_count }}{% endblocktranslate %}{% endif %}.</p>
 
   {% if stays %}
   <div class="detail-hotel-grid">
@@ -57,34 +58,34 @@
     <article class="detail-hotel-card">
       <div>
         <p class="hotel-name">{{ stay.name }}</p>
-        <p class="hotel-place">{{ stay.room_type }}{% if stay.source == "curated" %} · Recommended{% endif %}</p>
+        <p class="hotel-place">{{ stay.room_type }}{% if stay.source == "curated" %} · {% translate "Recommended" %}{% endif %}</p>
         <p class="hotel-links">
-          <a href="{{ stay.map_url }}" target="_blank" rel="noopener">📍 Map</a>
-          · <a href="{% url 'destination_detail' destination.id %}?{{ stay.use_query }}#plan">Use this stay</a>
+          <a href="{{ stay.map_url }}" target="_blank" rel="noopener">📍 {% translate "Map" %}</a>
+          · <a href="{% url 'destination_detail' destination.id %}?{{ stay.use_query }}#plan">{% translate "Use this stay" %}</a>
         </p>
       </div>
       <div class="detail-hotel-meta">
-        <p class="hotel-price">${{ stay.price }} <span>/ night</span></p>
-        {% if stay.rating %}<span class="rating" aria-label="Rated {{ stay.rating }} out of 5">★ {{ stay.rating }}</span>{% endif %}
+        <p class="hotel-price">${{ stay.price }} <span>{% translate "/ night" %}</span></p>
+        {% if stay.rating %}<span class="rating" aria-label="{% blocktranslate with rating=stay.rating %}Rated {{ rating }} out of 5{% endblocktranslate %}">★ {{ stay.rating }}</span>{% endif %}
       </div>
     </article>
     {% endfor %}
   </div>
   {% else %}
   <div class="empty-state">
-    <h3>No stays match these filters</h3>
-    <p>Try a higher price limit or another room type.</p>
+    <h3>{% translate "No stays match these filters" %}</h3>
+    <p>{% translate "Try a higher price limit or another room type." %}</p>
   </div>
   {% endif %}
 
   {% if page_count > 1 %}
-  <nav class="pager" aria-label="Pages">
-    {% if prev_query %}<a class="btn btn-teal" href="?{{ prev_query }}">← Previous</a>{% endif %}
-    <span>Page {{ page }} of {{ page_count }}</span>
-    {% if next_query %}<a class="btn btn-teal" href="?{{ next_query }}">Next →</a>{% endif %}
+  <nav class="pager" aria-label="{% translate "Pages" %}">
+    {% if prev_query %}<a class="btn btn-teal" href="?{{ prev_query }}">← {% translate "Previous" %}</a>{% endif %}
+    <span>{% blocktranslate %}Page {{ page }} of {{ page_count }}{% endblocktranslate %}</span>
+    {% if next_query %}<a class="btn btn-teal" href="?{{ next_query }}">{% translate "Next" %} →</a>{% endif %}
   </nav>
   {% endif %}
 
-  <p class="info-note stays-note">Listings come from our Airbnb database; star values are the database's rating. {% include "partials/rates_note.html" %}</p>
+  <p class="info-note stays-note">{% translate "Listings come from our Airbnb database; star values are the database's rating." %} {% include "partials/rates_note.html" %}</p>
 </section>
 {% endblock %}

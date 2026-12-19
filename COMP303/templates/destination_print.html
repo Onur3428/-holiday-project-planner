@@ -1,85 +1,85 @@
-{% load static %}<!DOCTYPE html>
-<html lang="en">
+{% load static i18n %}{% get_current_language as LANGUAGE_CODE %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex" />
-  <title>Trip plan: {{ destination.name }} — Travel Advisor</title>
+  <title>{% blocktranslate with name=destination.name %}Trip plan: {{ name }}{% endblocktranslate %} — Travel Advisor</title>
   <link rel="stylesheet" href="{% static 'css/print-plan.css' %}" />
 </head>
 <body>
   <div class="screen-bar">
-    <a href="{% url 'destination_detail' destination.id %}?{{ calendar_query }}#plan">← Back to the plan</a>
-    <span>To save as PDF: press <kbd>Ctrl</kbd>+<kbd>P</kbd> (<kbd>Cmd</kbd>+<kbd>P</kbd> on Mac) and choose <strong>Save as PDF</strong>.</span>
+    <a href="{% url 'destination_detail' destination.id %}?{{ calendar_query }}#plan">← {% translate "Back to the plan" %}</a>
+    <span>{% blocktranslate %}To save as PDF: press <kbd>Ctrl</kbd>+<kbd>P</kbd> (<kbd>Cmd</kbd>+<kbd>P</kbd> on Mac) and choose <strong>Save as PDF</strong>.{% endblocktranslate %}</span>
   </div>
 
   <main class="sheet">
     <header class="sheet-header">
-      <p class="brand">Travel Advisor · Trip plan</p>
+      <p class="brand">Travel Advisor · {% translate "Trip plan" %}</p>
       <h1>{{ destination.name }}</h1>
-      <p class="dates">{{ start_date|date:"l j F Y" }} – {{ end_date|date:"l j F Y" }} · {{ days }} day{{ days|pluralize }}</p>
+      <p class="dates">{{ start_date|date:"l j F Y" }} – {{ end_date|date:"l j F Y" }} · {% blocktranslate count counter=days %}{{ counter }} day{% plural %}{{ counter }} days{% endblocktranslate %}</p>
     </header>
 
     <section class="grid">
       <div class="box">
-        <h2>Stay</h2>
+        <h2>{% translate "Stay" %}</h2>
         {% if selected_hotel %}
           <p class="big">{{ selected_hotel.name }}</p>
-          <p>{% if selected_hotel.neighborhood %}{{ selected_hotel.neighborhood }} · {% endif %}${{ selected_hotel.price }} / night{% if selected_hotel.rating %} · ★ {{ selected_hotel.rating }}{% endif %}</p>
-          <p>{{ cost.nights }} night{{ cost.nights|pluralize }}: <strong>{{ cost.hotel_total_display }}</strong></p>
+          <p>{% if selected_hotel.neighborhood %}{{ selected_hotel.neighborhood }} · {% endif %}${{ selected_hotel.price }} {% translate "/ night" %}{% if selected_hotel.rating %} · ★ {{ selected_hotel.rating }}{% endif %}</p>
+          <p>{% blocktranslate count counter=cost.nights %}{{ counter }} night{% plural %}{{ counter }} nights{% endblocktranslate %}: <strong>{{ cost.hotel_total_display }}</strong></p>
         {% else %}
-          <p>No stay selected.</p>
+          <p>{% translate "No stay selected." %}</p>
         {% endif %}
       </div>
       <div class="box">
-        <h2>Budget</h2>
+        <h2>{% translate "Budget" %}</h2>
         {% if trip_total %}
           <p class="big">≈ ${{ trip_total.total_usd }}</p>
-          <p>{% if trip_total.includes_flight %}Flight ${{ trip_total.flight_usd }} + {% endif %}stay + about ${{ trip_total.daily_spend_usd }}/day spending{% if not trip_total.includes_flight %} (flight not included){% endif %}</p>
+          <p>{% if trip_total.includes_flight %}{% blocktranslate with flight=trip_total.flight_usd spend=trip_total.daily_spend_usd %}Flight ${{ flight }} + stay + about ${{ spend }}/day spending{% endblocktranslate %}{% else %}{% blocktranslate with spend=trip_total.daily_spend_usd %}Stay + about ${{ spend }}/day spending{% endblocktranslate %} {% translate "(flight not included)" %}{% endif %}</p>
         {% endif %}
-        <p>Daily spending: {{ cost.spend_display }} ({{ cost.currency_code }})</p>
-        {% if budget_check %}<p><strong>{% if budget_check.fits %}Within your ${{ budget_check.budget_usd }} budget{% else %}${{ budget_check.difference_usd }} over your ${{ budget_check.budget_usd }} budget{% endif %}</strong></p>{% endif %}
+        <p>{% translate "Daily spending:" %} {{ cost.spend_display }} ({{ cost.currency_code }})</p>
+        {% if budget_check %}<p><strong>{% if budget_check.fits %}{% blocktranslate with budget=budget_check.budget_usd %}Within your ${{ budget }} budget{% endblocktranslate %}{% else %}{% blocktranslate with budget=budget_check.budget_usd over=budget_check.difference_usd %}${{ over }} over your ${{ budget }} budget{% endblocktranslate %}{% endif %}</strong></p>{% endif %}
       </div>
       <div class="box">
-        <h2>Good to know</h2>
-        <p>Currency: {{ destination.currency.name }} ({{ destination.currency.code }})</p>
-        {% if destination.dates.weather %}<p>Typical weather: {{ destination.dates.weather }}</p>{% endif %}
-        {% if destination.best_seasons_display %}<p>Best seasons: {{ destination.best_seasons_display }}</p>{% endif %}
+        <h2>{% translate "Good to know" %}</h2>
+        <p>{% translate "Currency:" %} {{ destination.currency.name }} ({{ destination.currency.code }})</p>
+        {% if destination.dates.weather %}<p>{% translate "Typical weather:" %} {{ destination.dates.weather }}</p>{% endif %}
+        {% if destination.best_seasons_display %}<p>{% translate "Best seasons:" %} {{ destination.best_seasons_display }}</p>{% endif %}
       </div>
     </section>
 
     <section>
-      <h2>Day by day</h2>
+      <h2>{% translate "Day by day" %}</h2>
       <table>
-        <thead><tr><th>Day</th><th>Time</th><th>Plan</th></tr></thead>
+        <thead><tr><th>{% translate "Day" %}</th><th>{% translate "Time" %}</th><th>{% translate "Plan" %}</th></tr></thead>
         <tbody>
         {% for day in routes %}
           {% for block in day.blocks %}
           <tr{% if forloop.first %} class="day-start"{% endif %}>
-            {% if forloop.first %}<td rowspan="{{ day.blocks|length }}"><strong>Day {{ day.day }}</strong><br />{{ day.date|date:"D j M" }}<br /><span class="muted">{{ day.title }}</span></td>{% endif %}
+            {% if forloop.first %}<td rowspan="{{ day.blocks|length }}"><strong>{% blocktranslate with number=day.day %}Day {{ number }}{% endblocktranslate %}</strong><br />{{ day.date|date:"D j M" }}<br /><span class="muted">{{ day.title }}</span></td>{% endif %}
             <td class="nowrap">{{ block.time }}</td>
             <td><strong>{{ block.activity }}</strong>{% if block.detail %}<br /><span class="muted">{{ block.detail }}</span>{% endif %}</td>
           </tr>
           {% endfor %}
         {% endfor %}
         {% for date in free_dates %}
-          <tr class="day-start"><td><strong>Free day</strong><br />{{ date|date:"D j M" }}</td><td></td><td class="muted">Time for your own exploring.</td></tr>
+          <tr class="day-start"><td><strong>{% translate "Free day" %}</strong><br />{{ date|date:"D j M" }}</td><td></td><td class="muted">{% translate "Time for your own exploring." %}</td></tr>
         {% endfor %}
         </tbody>
       </table>
     </section>
 
     <section>
-      <h2>Routes</h2>
+      <h2>{% translate "Routes" %}</h2>
       <ol class="routes">
         {% for day in routes %}
-        <li><strong>Day {{ day.day }}:</strong> {{ day.base_name }} → {% for stop in day.stop_names %}{{ stop }} → {% endfor %}{{ day.base_name }}<br /><a class="link" href="{{ day.route_url }}">Open day {{ day.day }} route in Google Maps</a></li>
+        <li><strong>{% blocktranslate with number=day.day %}Day {{ number }}{% endblocktranslate %}:</strong> {{ day.base_name }} → {% for stop in day.stop_names %}{{ stop }} → {% endfor %}{{ day.base_name }}<br /><a class="link" href="{{ day.route_url }}">{% blocktranslate with number=day.day %}Open day {{ number }} route in Google Maps{% endblocktranslate %}</a></li>
         {% endfor %}
       </ol>
     </section>
 
     <footer class="sheet-footer">
-      Estimates only; check prices and opening times before you book. {% include "partials/rates_note.html" %}
+      {% translate "Estimates only; check prices and opening times before you book." %} {% include "partials/rates_note.html" %}
     </footer>
   </main>
 </body>

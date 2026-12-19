@@ -5,16 +5,18 @@ cookie and the browser is sent back to the page it came from. With no
 cookie ("auto") the site follows the computer's own light or dark setting.
 """
 
+from django.conf import settings
 from django.shortcuts import redirect
 from django.utils.http import url_has_allowed_host_and_scheme
+from django.utils.translation import gettext_lazy
 
 COOKIE_NAME = "theme"
 COOKIE_MAX_AGE = 365 * 24 * 60 * 60  # one year
 
 THEMES = {
-    "auto": {"label": "Auto (follows your computer)", "icon": "🖥️"},
-    "dark": {"label": "Dark", "icon": "🌙"},
-    "light": {"label": "Light", "icon": "☀️"},
+    "auto": {"label": gettext_lazy("Auto (follows your computer)"), "icon": "🖥️"},
+    "dark": {"label": gettext_lazy("Dark"), "icon": "🌙"},
+    "light": {"label": gettext_lazy("Light"), "icon": "☀️"},
 }
 # Each click moves to the next mode.
 NEXT_THEME = {"auto": "dark", "dark": "light", "light": "auto"}
@@ -56,6 +58,26 @@ def set_theme(request):
         response.delete_cookie(COOKIE_NAME)
     else:
         response.set_cookie(COOKIE_NAME, choice, max_age=COOKIE_MAX_AGE, samesite="Lax")
+    return response
+
+
+def _safe_next(request):
+    next_url = request.GET.get("next") or "/"
+    if not url_has_allowed_host_and_scheme(
+        next_url, allowed_hosts={request.get_host()}, require_https=request.is_secure()
+    ):
+        return "/"
+    return next_url
+
+
+def set_language_link(request):
+    """Switch between English and Turkish with a plain link, then go back."""
+    language = request.GET.get("lang", "")
+    response = redirect(_safe_next(request))
+    if language in dict(settings.LANGUAGES):
+        response.set_cookie(
+            settings.LANGUAGE_COOKIE_NAME, language, max_age=COOKIE_MAX_AGE, samesite="Lax"
+        )
     return response
 
 

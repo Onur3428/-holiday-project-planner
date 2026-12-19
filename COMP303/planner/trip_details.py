@@ -8,6 +8,17 @@ filter_destinations, pick_destinations) so it can be changed independently.
 import urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 
+from django.utils.translation import gettext as _
+from django.utils.translation import gettext_noop, ngettext
+
+# Season names shown in lists like "Spring, Autumn" (translated when shown).
+SEASON_NAMES = {
+    "spring": gettext_noop("Spring"),
+    "summer": gettext_noop("Summer"),
+    "autumn": gettext_noop("Autumn"),
+    "winter": gettext_noop("Winter"),
+}
+
 SEASON_ORDER = ["spring", "summer", "autumn", "winter"]
 
 DEFAULT_DAYS = 7
@@ -89,47 +100,47 @@ def vibe_fit(destination, vibe):
 
 
 def join_words(words):
-    """["a", "b", "c"] -> "a, b and c"."""
+    """["a", "b", "c"] -> "a, b and c" (the "and" is translated)."""
     if len(words) == 1:
         return words[0]
-    return ", ".join(words[:-1]) + " and " + words[-1]
+    return _("%(first)s and %(last)s") % {"first": ", ".join(words[:-1]), "last": words[-1]}
 
 
-def build_summary(destination, vibe, vibe_text, budget, budget_text, season):
+def build_summary(destination, vibe, vibe_text, budget, budget_text, season, season_text=None):
     """Explain in one sentence what matches the user's choices and what does not."""
+    season_text = season_text or season
     matched, missed = [], []
 
     fit = vibe_fit(destination, vibe)
     if fit == "full":
-        matched.append(f"{vibe_text} travel")
+        matched.append(_("%(style)s travel") % {"style": vibe_text})
     elif fit == "partial":
-        matched.append(f"some {vibe_text} options")
+        matched.append(_("some %(style)s options") % {"style": vibe_text})
     else:
-        missed.append(f"{vibe_text} travel")
+        missed.append(_("%(style)s travel") % {"style": vibe_text})
 
-    if budget in destination.get("budget_fit", []):
-        matched.append(f"{budget_text} spending")
-    else:
-        missed.append(f"{budget_text} spending")
+    spending = _("%(tier)s spending") % {"tier": budget_text}
+    (matched if budget in destination.get("budget_fit", []) else missed).append(spending)
 
-    article = "an" if season[:1] in "aeiou" else "a"
-    if season in destination.get("best_seasons", []):
-        matched.append(f"{article} {season} trip")
+    # English needs "an autumn trip" but "a spring trip"; other languages ignore this.
+    if season[:1] in "aeiou":
+        trip = _("an %(season)s trip") % {"season": season_text}
     else:
-        missed.append(f"{article} {season} trip")
+        trip = _("a %(season)s trip") % {"season": season_text}
+    (matched if season in destination.get("best_seasons", []) else missed).append(trip)
 
     parts = []
     if matched:
-        parts.append("Good for " + join_words(matched) + ".")
+        parts.append(_("Good for %(things)s.") % {"things": join_words(matched)})
     if missed:
-        parts.append("Less ideal for " + join_words(missed) + ".")
+        parts.append(_("Less ideal for %(things)s.") % {"things": join_words(missed)})
     return " ".join(parts)
 
 
 def best_seasons_display(destination):
-    """Best seasons in calendar order, e.g. "Spring, Autumn"."""
+    """Best seasons in calendar order, e.g. "Spring, Autumn" (translated)."""
     seasons = destination.get("best_seasons", [])
-    return ", ".join(s.capitalize() for s in SEASON_ORDER if s in seasons)
+    return ", ".join(_(SEASON_NAMES[s]) for s in SEASON_ORDER if s in seasons)
 
 
 def build_dates(destination, season, days):
@@ -139,7 +150,7 @@ def build_dates(destination, season, days):
     if not window:
         return {}
     note_parts = window.get("note", "").split(" · ", 1)
-    label = f"{days} day" if days == 1 else f"{days} days"
+    label = ngettext("%(count)s day", "%(count)s days", days) % {"count": days}
     if len(note_parts) == 2 and note_parts[0].endswith("days"):
         window["note"] = f"{label} · {note_parts[1]}"
     return window
@@ -201,10 +212,11 @@ def build_map_views(request, destination, hotel, routes):
         hotel_label = city
 
     views = [{"key": "hotel", "label": f"📍 {hotel_label}", "url": maps_embed_place(base)}]
+    route_label = _("Day %(number)s route")
     for day in routes:
         stops = [f"{block['activity']}, {city}, {country}" for block in day.get("blocks", [])]
         views.append(
-            {"key": str(day["day"]), "label": f"Day {day['day']} route", "url": maps_embed_route(base, stops)}
+            {"key": str(day["day"]), "label": route_label % {"number": day["day"]}, "url": maps_embed_route(base, stops)}
         )
 
     chosen = request.GET.get("map", "hotel")

@@ -5,6 +5,7 @@ urlpatterns = [
     path("", views.home, name="home"),
     path("about/", views.about, name="about"),
     path("theme/", theme.set_theme, name="set_theme"),
+    path("language/", theme.set_language_link, name="set_language_link"),
     path("compare/", views.compare, name="compare"),
     path("accounts/signup/", accounts.signup, name="signup"),
     path("accounts/login/", accounts.SiteLoginView.as_view(), name="login"),

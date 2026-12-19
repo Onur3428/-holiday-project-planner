@@ -8,16 +8,25 @@ from pathlib import Path
 from django.conf import settings
 from django.shortcuts import render
 from django.http import Http404, HttpResponse
+from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy, gettext_noop
 
 from . import calendar_export, integration, live_data
 from . import trip_details as td
 
 VIBE_LABELS = {
-    "cultural": "Cultural City",
-    "relaxing": "Relaxing Beach",
-    "nature": "Nature & Adventure",
-    "food": "Food & Culinary",
+    "cultural": gettext_lazy("Cultural City"),
+    "relaxing": gettext_lazy("Relaxing Beach"),
+    "nature": gettext_lazy("Nature & Adventure"),
+    "food": gettext_lazy("Food & Culinary"),
 }
+# Names of the extra styles in data/extra_vibes.json, listed here so the
+# translation tools find them.
+EXTRA_STYLE_NAMES = (
+    gettext_noop("Nightlife & Fun"),
+    gettext_noop("Romantic Getaway"),
+    gettext_noop("Family Friendly"),
+)
 
 
 def _load_extra_vibes():
@@ -31,13 +40,19 @@ def _load_extra_vibes():
 
 
 EXTRA_VIBES = _load_extra_vibes()
-VIBE_LABELS.update(EXTRA_VIBES.get("styles", {}))
-BUDGET_LABELS = {1: "value-conscious", 2: "mid-range", 3: "premium"}
+VIBE_LABELS.update(
+    {key: gettext_lazy(label) for key, label in EXTRA_VIBES.get("styles", {}).items()}
+)
+BUDGET_LABELS = {
+    1: gettext_lazy("value-conscious"),
+    2: gettext_lazy("mid-range"),
+    3: gettext_lazy("premium"),
+}
 SEASON_LABELS = {
-    "spring": "spring",
-    "summer": "summer",
-    "autumn": "autumn",
-    "winter": "winter",
+    "spring": gettext_lazy("spring"),
+    "summer": gettext_lazy("summer"),
+    "autumn": gettext_lazy("autumn"),
+    "winter": gettext_lazy("winter"),
 }
 ANY = "any"
 MAX_RESULTS = 6
@@ -186,7 +201,7 @@ def pick_destinations(vibe, budget, season, currency, country):
     return ranked[:MAX_RESULTS], len(matches)
 
 
-RESULT_SORTS = {"match": "Best match", "price": "Cheapest trip"}
+RESULT_SORTS = {"match": gettext_lazy("Best match"), "price": gettext_lazy("Cheapest trip")}
 
 
 def pick_with_options(vibe, budget, season, currency, country, days, max_budget, order, fits_only):
@@ -221,6 +236,14 @@ def pick_with_options(vibe, budget, season, currency, country, days, max_budget,
     return chosen[:MAX_RESULTS], len(chosen)
 
 
+def translated_weather(dest_id):
+    """Current weather with its description in the visitor's language."""
+    weather = live_data.weather_for(dest_id)
+    if not weather:
+        return None
+    return {**weather, "condition": _(weather["condition"])}
+
+
 def decorate_destination(destination, vibe, budget, season, days=td.DEFAULT_DAYS, image_url=None):
     """Add presentation-ready values that templates can render directly."""
     score = score_destination(destination, vibe, budget, season)
@@ -239,15 +262,15 @@ def decorate_destination(destination, vibe, budget, season, days=td.DEFAULT_DAYS
     return {
         **destination,
         "image_url": image_url,
-        "live_weather": live_data.weather_for(destination["id"]),
+        "live_weather": translated_weather(destination["id"]),
         "match_score": td.match_percent(score, best_score),
         "dates": td.build_dates(destination, season, days),
-        "vibe_label": VIBE_LABELS[vibe],
+        "vibe_label": str(VIBE_LABELS[vibe]),
         "destination_vibe_labels": [
-            VIBE_LABELS[v] for v in destination.get("vibes", []) if v in VIBE_LABELS
+            str(VIBE_LABELS[v]) for v in destination.get("vibes", []) if v in VIBE_LABELS
         ],
-        "budget_label": BUDGET_LABELS[budget],
-        "season_label": SEASON_LABELS[season],
+        "budget_label": str(BUDGET_LABELS[budget]),
+        "season_label": str(SEASON_LABELS[season]),
         "best_seasons_display": td.best_seasons_display(destination),
         "daily_budget_display": (
             f"{symbol}{budget_info['min']:,} – {symbol}{budget_info['max']:,}"
@@ -257,8 +280,8 @@ def decorate_destination(destination, vibe, budget, season, days=td.DEFAULT_DAYS
         "recommended_hotel": recommended_hotel,
         "map_url": td.maps_search_url(destination.get("city"), destination.get("country")),
         "summary": td.build_summary(
-            destination, vibe, VIBE_LABELS[vibe].lower(),
-            budget, BUDGET_LABELS[budget], SEASON_LABELS[season],
+            destination, vibe, str(VIBE_LABELS[vibe]).lower(),
+            budget, str(BUDGET_LABELS[budget]), season, str(SEASON_LABELS[season]),
         ),
     }
 
@@ -343,9 +366,9 @@ def home(request):
         "all_destinations": sorted(load_destinations(), key=lambda d: d["name"]),
         "compare_query": detail_query,
         "match_count": match_count,
-        "budget_label": BUDGET_LABELS[budget],
-        "season_label": SEASON_LABELS[season],
-        "vibe_label": VIBE_LABELS[vibe],
+        "budget_label": str(BUDGET_LABELS[budget]),
+        "season_label": str(SEASON_LABELS[season]),
+        "vibe_label": str(VIBE_LABELS[vibe]),
     }
     return render(request, "home.html", context)
 
@@ -600,9 +623,9 @@ def compare(request):
 
 STAYS_PER_PAGE = 24
 STAY_SORTS = {
-    "price": ("Cheapest first", lambda s: (s["price"] or 0, s["name"])),
-    "price_desc": ("Most expensive first", lambda s: (-(s["price"] or 0), s["name"])),
-    "rating": ("Best rated first", lambda s: (-float(s.get("rating") or 0), s["price"] or 0)),
+    "price": (gettext_lazy("Cheapest first"), lambda s: (s["price"] or 0, s["name"])),
+    "price_desc": (gettext_lazy("Most expensive first"), lambda s: (-(s["price"] or 0), s["name"])),
+    "rating": (gettext_lazy("Best rated first"), lambda s: (-float(s.get("rating") or 0), s["price"] or 0)),
 }
 
 
