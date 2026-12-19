@@ -7,11 +7,18 @@ DEBUG = True
 ALLOWED_HOSTS = ["*"]
 
 INSTALLED_APPS = [
+    "django.contrib.contenttypes",
+    "django.contrib.auth",
+    "django.contrib.sessions",
     "django.contrib.staticfiles",
     "planner",
 ]
 
-MIDDLEWARE = []
+MIDDLEWARE = [
+    "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.middleware.csrf.CsrfViewMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+]
 
 ROOT_URLCONF = "travelmatch.urls"
 
@@ -25,6 +32,7 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "planner.theme.theme_context",
                 "planner.theme.rates_context",
+                "planner.accounts.account_context",
             ],
         },
     },
@@ -48,3 +56,8 @@ STATIC_URL = "/static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# Accounts (sign up, log in, saved trips). Run "python manage.py migrate" once.
+LOGIN_URL = "login"
+LOGIN_REDIRECT_URL = "my_trips"
+LOGOUT_REDIRECT_URL = "home"

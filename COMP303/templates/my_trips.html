@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}My trips — Travel Advisor{% endblock %}
+{% block content %}
+<section class="container detail-page">
+  <p class="eyebrow">MY TRIPS</p>
+  <h1 class="section-title">Saved trip plans</h1>
+  <p class="section-subtitle">Logged in as <strong>{{ user.get_username }}</strong>. Open a plan to see it with the same hotel, days and dates.</p>
+  {% if trips %}
+  <div class="destination-grid">
+    {% for trip in trips %}
+    <article class="destination-card saved-trip">
+      <p class="card-eyebrow">SAVED {{ trip.created_at|date:"j M Y" }}</p>
+      <h2 class="destination-name">{{ trip.destination_name }}</h2>
+      <div class="card-quick-stats">
+        <div><span class="info-label">DAYS</span><strong>{{ trip.days }}</strong></div>
+        <div><span class="info-label">STARTS</span><strong>{{ trip.start_date|date:"j M Y"|default:"—" }}</strong></div>
+        <div><span class="info-label">TRIP TOTAL</span><strong>{% if trip.total_usd %}≈ ${{ trip.total_usd }}{% else %}—{% endif %}</strong></div>
+      </div>
+      {% if trip.hotel_name %}<p class="card-summary">Stay: {{ trip.hotel_name }}</p>{% endif %}
+      <div class="saved-actions">
+        <a class="btn btn-teal" href="{% url 'destination_detail' trip.destination_id %}?{{ trip.query }}">Open plan →</a>
+        <form method="post" action="{% url 'delete_trip' trip.pk %}">
+          {% csrf_token %}
+          <button class="btn btn-link-danger" type="submit">Delete</button>
+        </form>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <h3>No saved trips yet</h3>
+    <p>Open any destination and press "Save this trip".</p>
+    <a class="btn btn-teal" href="{% url 'home' %}#quiz">Plan a trip</a>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

@@ -9,8 +9,13 @@ directly, so there is only one server to start:
 ```bash
 cd COMP303
 pip install -r requirements.txt
+python manage.py migrate
 python manage.py runserver
 ```
+
+`migrate` is needed once (and again after pulling new database changes). It
+creates the local `db.sqlite3` for user accounts and saved trips; that file
+is not shared in Git. Everything except accounts works even without it.
 
 Then open http://127.0.0.1:8000.
 

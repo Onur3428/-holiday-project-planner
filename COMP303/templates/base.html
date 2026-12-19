@@ -32,6 +32,11 @@
         <a href="{% url 'home' %}" class="{% block home_active %}{% endblock %}" {% block home_aria %}{% endblock %}>Home</a>
         <a href="{% url 'about' %}#how-it-works" class="{% block how_it_works_active %}{% endblock %}" {% block how_it_works_aria %}{% endblock %}>How It Works</a>
         <a href="{% url 'about' %}" class="{% block about_active %}{% endblock %}" {% block about_aria %}{% endblock %}>About Us</a>
+        {% if logged_in %}
+        <a href="{% url 'my_trips' %}" class="nav-account">My trips</a>
+        {% else %}
+        <a href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}" class="nav-account">Log in</a>
+        {% endif %}
       </nav>
       <div class="nav-actions">
         <a class="theme-toggle" href="{% url 'set_theme' %}?theme={{ next_theme }}&amp;next={{ request.get_full_path|urlencode }}"
@@ -39,6 +44,12 @@
            aria-label="Theme: {{ theme_label }}. Switch to {{ next_theme_label }}.">
           <span aria-hidden="true">{{ theme_icon }}</span>
         </a>
+        {% if logged_in %}
+        <form class="logout-form" method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button type="submit" class="logout-btn" title="Log out">Log out</button>
+        </form>
+        {% endif %}
         <a class="btn btn-coral nav-cta" href="{% url 'home' %}#quiz">Plan My Trip</a>
       </div>
     </div>

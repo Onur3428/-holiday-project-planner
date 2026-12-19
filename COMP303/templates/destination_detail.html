@@ -214,6 +214,20 @@
     <div class="plan-actions">
       <a class="btn btn-teal" href="{% url 'destination_calendar' destination.id %}?{{ calendar_query }}">📅 Add to my calendar (.ics)</a>
       <a class="btn btn-coral" href="{% url 'destination_print' destination.id %}?{{ calendar_query }}">🖨️ Printable plan / PDF</a>
+      {% if logged_in %}
+      <form method="post" action="{% url 'save_trip' %}" class="save-trip-form">
+        {% csrf_token %}
+        <input type="hidden" name="destination" value="{{ destination.id }}" />
+        <input type="hidden" name="query" value="{{ calendar_query }}" />
+        <input type="hidden" name="days" value="{{ days }}" />
+        <input type="hidden" name="start" value="{{ start_date|date:'Y-m-d' }}" />
+        <input type="hidden" name="hotel_name" value="{{ selected_hotel.name|default:'' }}" />
+        <input type="hidden" name="total_usd" value="{{ trip_total.total_usd|default:'' }}" />
+        <button class="btn btn-teal" type="submit">💾 Save this trip</button>
+      </form>
+      {% else %}
+      <a class="btn btn-teal" href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}">💾 Log in to save this trip</a>
+      {% endif %}
       <span class="info-note">{{ start_date|date:"D j M Y" }} – {{ end_date|date:"D j M Y" }}. Works with Google Calendar, Outlook and Apple Calendar.</span>
     </div>
     {% if routes %}
