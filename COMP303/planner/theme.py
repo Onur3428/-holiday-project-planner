@@ -57,3 +57,10 @@ def set_theme(request):
     else:
         response.set_cookie(COOKIE_NAME, choice, max_age=COOKIE_MAX_AGE, samesite="Lax")
     return response
+
+
+def rates_context(request):
+    """Where the USD conversions on the page come from (live or estimated)."""
+    from . import integration  # imported here so settings are ready
+
+    return {"rates_info": integration.rates_info()}

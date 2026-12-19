@@ -19,8 +19,8 @@
           <span class="match-badge">{{ destination.match_score }}% Match</span>
         {% endif %}
         <span class="weather-pill">
-          {% if destination.live_weather and destination.live_weather.temp %}
-            ☀ {{ destination.live_weather.temp }}°C{% if destination.live_weather.condition %} · {{ destination.live_weather.condition }}{% endif %}
+          {% if destination.live_weather %}
+            {{ destination.live_weather.icon }} {{ destination.live_weather.temp }}°C now · {{ destination.live_weather.condition }}
           {% elif destination.dates and destination.dates.weather %}
             ☀ {{ destination.dates.weather }}
           {% else %}
@@ -75,15 +75,15 @@
 
     <section class="info-panel">
       <p class="info-label">WEATHER SNAPSHOT</p>
-      {% if destination.live_weather and destination.live_weather.temp %}
-        <p class="info-value">{{ destination.live_weather.temp }}°C (Live)</p>
-        {% if destination.live_weather.condition %}<p class="info-detail">{{ destination.live_weather.condition }}</p>{% endif %}
-      {% elif destination.dates and destination.dates.weather %}
+      {% if destination.dates and destination.dates.weather %}
         <p class="info-value">{{ destination.dates.weather }}</p>
         <p class="info-detail">Typical {{ destination.season_label|default:"seasonal" }} conditions</p>
       {% else %}
         <p class="info-value">Seasonal average</p>
         <p class="info-detail">Check forecast closer to departure</p>
+      {% endif %}
+      {% if destination.live_weather %}
+        <p class="live-weather">{{ destination.live_weather.icon }} Right now: <strong>{{ destination.live_weather.temp }}°C</strong>, {{ destination.live_weather.condition|lower }}</p>
       {% endif %}
       {% if destination.best_seasons %}
         <p class="info-note">Best seasons: {{ destination.best_seasons_display }}{% if destination.seasons_estimated %} (estimated from its {{ destination.db_info.climate|lower }} climate){% endif %}</p>
@@ -123,7 +123,7 @@
       {% endfor %}
     </div>
     {% if destination.source == "database" %}
-      <p class="info-note">These stays come from our Airbnb listing database: a cheaper, a typical and a higher-priced option. Prices converted to USD at approximate rates.</p>
+      <p class="info-note">These stays come from our Airbnb listing database: a cheaper, a typical and a higher-priced option. {% include "partials/rates_note.html" %}</p>
     {% endif %}
   </section>
 
@@ -185,7 +185,7 @@
           {% endif %}
           <p class="info-note">
             {% if trip_total.includes_flight %}Flight price from our database.{% else %}Flights not included: no flight data for this city yet.{% endif %}
-            Local prices converted to USD at approximate rates.
+            {% include "partials/rates_note.html" %}
           </p>
         {% else %}
           <p class="info-value">Not available</p>
@@ -244,7 +244,7 @@
         <p class="info-label">TYPICAL STAY</p>
         <p class="info-value">${{ db.median_hotel_usd }} / night</p>
         <p class="info-detail">Median of {{ db.listing_count }} Airbnb listings</p>
-        <p class="info-note">Converted from {{ db.currency_code }} at an approximate rate.</p>
+        <p class="info-note">Original prices in {{ db.currency_code }}. {% include "partials/rates_note.html" %}</p>
       </section>
       <section class="info-panel">
         <p class="info-label">THINGS TO DO</p>

@@ -139,8 +139,8 @@
       <div class="card-media{% if not destination.image_url %} card-media--fallback{% endif %}"{% if destination.image_url %} style="background-image: url('{{ destination.image_url }}');"{% endif %}>
         <span class="card-media-label">{{ destination.country|default:"International" }}</span>
         <span class="weather-pill">
-          {% if destination.live_weather and destination.live_weather.temp %}
-            ☀ {{ destination.live_weather.temp }}°C
+          {% if destination.live_weather %}
+            {{ destination.live_weather.icon }} {{ destination.live_weather.temp }}°C now
           {% elif destination.dates and destination.dates.weather %}
             ☀ {{ destination.dates.weather }}
           {% else %}

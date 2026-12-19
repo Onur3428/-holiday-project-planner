@@ -8,7 +8,7 @@ from django.conf import settings
 from django.shortcuts import render
 from django.http import Http404
 
-from . import integration
+from . import integration, live_data
 from . import trip_details as td
 
 VIBE_LABELS = {
@@ -173,6 +173,7 @@ def decorate_destination(destination, vibe, budget, season, days=td.DEFAULT_DAYS
     return {
         **destination,
         "image_url": image_url,
+        "live_weather": live_data.weather_for(destination["id"]),
         "match_score": td.match_percent(score, best_score),
         "dates": td.build_dates(destination, season, days),
         "vibe_label": VIBE_LABELS[vibe],

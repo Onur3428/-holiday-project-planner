@@ -26,13 +26,16 @@ from pathlib import Path
 
 from django.conf import settings
 
+from . import live_data
+
 logger = logging.getLogger(__name__)
 
 BACKEND_DIR = Path(settings.BASE_DIR).parent / "backend"
 DB_PATH = BACKEND_DIR / "travel_planner.db"
 
-# Approximate exchange rates: units of each currency per 1 USD.
-# These are fixed estimates, not live rates. Update them here when needed.
+# Fallback exchange rates: units of each currency per 1 USD.
+# Live European Central Bank rates are used instead when they can be
+# fetched (see live_data.usd_rates); these numbers are only the backup.
 USD_RATES = {
     "USD": 1.0,
     "EUR": 0.87,
@@ -127,16 +130,25 @@ def backend_data():
 # Money helpers
 # ---------------------------------------------------------------------------
 
+def current_rates():
+    """(rates, info): live rates if available, otherwise USD_RATES."""
+    return live_data.usd_rates(USD_RATES)
+
+
+def rates_info():
+    return current_rates()[1]
+
+
 def to_usd(amount, currency_code):
     """Convert an amount in local currency to USD (rounded)."""
-    rate = USD_RATES.get(currency_code)
+    rate = current_rates()[0].get(currency_code)
     if not rate:
         return None
     return round(amount / rate)
 
 
 def from_usd(amount, currency_code):
-    rate = USD_RATES.get(currency_code, 1.0)
+    rate = current_rates()[0].get(currency_code, 1.0)
     return round(amount * rate)
 
 

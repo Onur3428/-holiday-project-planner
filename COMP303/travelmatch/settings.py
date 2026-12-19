@@ -24,6 +24,7 @@ TEMPLATES = [
             "context_processors": [
                 "django.template.context_processors.request",
                 "planner.theme.theme_context",
+                "planner.theme.rates_context",
             ],
         },
     },
