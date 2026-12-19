@@ -170,6 +170,55 @@ def maps_route_url(origin, stops, destination, travelmode="walking"):
     return "https://www.google.com/maps/dir/?" + urllib.parse.urlencode(params)
 
 
+def maps_embed_place(query):
+    """Google Maps page that can be shown inside an <iframe> (no API key needed)."""
+    return "https://maps.google.com/maps?" + urllib.parse.urlencode(
+        {"q": query, "z": 14, "output": "embed"}
+    )
+
+
+def maps_embed_route(origin, stops):
+    """Embeddable walking route: origin -> stops -> back to origin."""
+    destinations = " to:".join(stops + [origin])
+    return "https://maps.google.com/maps?" + urllib.parse.urlencode(
+        {"saddr": origin, "daddr": destinations, "dirflg": "w", "output": "embed"}
+    )
+
+
+def build_map_views(request, destination, hotel, routes):
+    """Map choices for the page: the hotel, then one per itinerary day.
+
+    The current choice comes from ?map=hotel|1|2|3; each choice links back
+    to the same page with only that value changed.
+    """
+    city = destination.get("city", "")
+    country = destination.get("country", "")
+    if hotel:
+        base = ", ".join(p for p in (hotel["name"], hotel.get("neighborhood"), city, country) if p)
+        hotel_label = hotel["name"]
+    else:
+        base = f"{city}, {country}"
+        hotel_label = city
+
+    views = [{"key": "hotel", "label": f"📍 {hotel_label}", "url": maps_embed_place(base)}]
+    for day in routes:
+        stops = [f"{block['activity']}, {city}, {country}" for block in day.get("blocks", [])]
+        views.append(
+            {"key": str(day["day"]), "label": f"Day {day['day']} route", "url": maps_embed_route(base, stops)}
+        )
+
+    chosen = request.GET.get("map", "hotel")
+    if chosen not in {view["key"] for view in views}:
+        chosen = "hotel"
+    for view in views:
+        params = request.GET.copy()
+        params["map"] = view["key"]
+        view["query"] = params.urlencode()
+        view["is_active"] = view["key"] == chosen
+    active = next(view for view in views if view["is_active"])
+    return views, active
+
+
 # ---------------------------------------------------------------------------
 # Hotels, routes and costs
 # ---------------------------------------------------------------------------

@@ -235,6 +235,19 @@
     {% endif %}
   </section>
 
+  <section class="detail-section" id="map">
+    <h2 class="section-title">Map</h2>
+    <nav class="map-tabs" aria-label="Choose what the map shows">
+      {% for view in map_views %}
+      <a class="tag{% if view.is_active %} tag-coral{% endif %}" href="?{{ view.query }}#map"{% if view.is_active %} aria-current="true"{% endif %}>{{ view.label }}</a>
+      {% endfor %}
+    </nav>
+    <div class="map-frame">
+      <iframe title="Map: {{ active_map.label }}" src="{{ active_map.url }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    <p class="info-note">Map by Google Maps. Day routes are walking routes that start and end at your stay.</p>
+  </section>
+
   {% with db=destination.db_info %}
   {% if db %}
   <section class="detail-section">

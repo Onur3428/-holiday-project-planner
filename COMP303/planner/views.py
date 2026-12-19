@@ -377,6 +377,9 @@ def build_plan(request, destination, prefs):
     plan["budget_check"] = integration.budget_check(
         destination, selected_price, days, prefs["max_budget"]
     )
+    plan["map_views"], plan["active_map"] = td.build_map_views(
+        request, destination, selected, plan["routes"]
+    )
     plan["stay_id"] = stay["stay_id"] if stay else None
     plan["stays_count"] = len(integration.all_listings(destination.get("city", ""))) + len(
         destination.get("hotels", [])
