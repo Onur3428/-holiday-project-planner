@@ -27,6 +27,15 @@ TO_USD_BY_DEST_KEY: dict[tuple[str, str], float] = {
     ("san francisco", "united states"): 1.0,   # USD -> USD
     ("singapore", "singapore"): 0.76769,       # SGD -> USD
     ("tokyo", "japan"): 0.006185,              # JPY -> USD
+    ("lyon", "france"): 1.06735,               # EUR -> USD
+    ("madrid", "spain"): 1.06735,              # EUR -> USD
+    ("venice", "italy"): 1.06735,              # EUR -> USD
+    ("cape town", "south africa"): 0.05631,    # ZAR -> USD (~1 / 17.75981)
+    ("bristol", "united kingdom"): 1.2746,     # GBP -> USD
+    ("brussels", "belgium"): 1.06735,          # EUR -> USD
+    ("austin", "united states"): 1.0,          # USD -> USD
+    ("mexico city", "mexico"): 0.04970,        # MXN -> USD (~1 / 20.11985)
+    ("winnipeg", "canada"): 0.69288,           # CAD -> USD (~1 / 1.44325)
 }
 
 # Estimated non-hotel daily spend (USD), matching planner.py's separate hotel_cost
@@ -43,6 +52,15 @@ DEFAULT_DAILY_SPEND_USD: dict[tuple[str, str], int] = {
     ("san francisco", "united states"): 140,
     ("singapore", "singapore"): 110,
     ("tokyo", "japan"): 95,
+    ("lyon", "france"): 95,
+    ("madrid", "spain"): 88,
+    ("venice", "italy"): 125,
+    ("cape town", "south africa"): 65,
+    ("bristol", "united kingdom"): 105,
+    ("brussels", "belgium"): 105,
+    ("austin", "united states"): 115,
+    ("mexico city", "mexico"): 55,
+    ("winnipeg", "canada"): 80,
 }
 
 TARGET_CITIES: dict[tuple[str, str], dict[str, int | str]] = {
@@ -106,6 +124,15 @@ TARGET_CITIES: dict[tuple[str, str], dict[str, int | str]] = {
         "primary_vibe": "Adventure",
         "avg_flight_cost": 950,
     },
+    ("lyon", "france"): {"climate": "Temperate", "primary_vibe": "Cultural", "avg_flight_cost": 680},
+    ("madrid", "spain"): {"climate": "Mediterranean", "primary_vibe": "Cultural", "avg_flight_cost": 650},
+    ("venice", "italy"): {"climate": "Mediterranean", "primary_vibe": "Cultural", "avg_flight_cost": 710},
+    ("cape town", "south africa"): {"climate": "Mediterranean", "primary_vibe": "Adventure", "avg_flight_cost": 1080},
+    ("bristol", "united kingdom"): {"climate": "Temperate", "primary_vibe": "Cultural", "avg_flight_cost": 640},
+    ("brussels", "belgium"): {"climate": "Temperate", "primary_vibe": "Cultural", "avg_flight_cost": 660},
+    ("austin", "united states"): {"climate": "Subtropical", "primary_vibe": "Adventure", "avg_flight_cost": 520},
+    ("mexico city", "mexico"): {"climate": "Temperate", "primary_vibe": "Cultural", "avg_flight_cost": 620},
+    ("winnipeg", "canada"): {"climate": "Continental", "primary_vibe": "Adventure", "avg_flight_cost": 740},
 }
 
 AIRBNB_FILES: dict[str, tuple[str, str]] = {
@@ -121,6 +148,15 @@ AIRBNB_FILES: dict[str, tuple[str, str]] = {
     "sanfrancisco.csv": ("san francisco", "united states"),
     "singapore.csv": ("singapore", "singapore"),
     "tokyo.csv": ("tokyo", "japan"),
+    "lyon.csv": ("lyon", "france"),
+    "madrid.csv": ("madrid", "spain"),
+    "venice.csv": ("venice", "italy"),
+    "capetown.csv": ("cape town", "south africa"),
+    "bristol.csv": ("bristol", "united kingdom"),
+    "brussels.csv": ("brussels", "belgium"),
+    "austin.csv": ("austin", "united states"),
+    "mexicocity.csv": ("mexico city", "mexico"),
+    "winnipeg.csv": ("winnipeg", "canada"),
 }
 
 CITY_TO_DEST_KEY: dict[str, tuple[str, str]] = {
@@ -137,6 +173,17 @@ CITY_TO_DEST_KEY: dict[str, tuple[str, str]] = {
     "sanfrancisco": ("san francisco", "united states"),
     "singapore": ("singapore", "singapore"),
     "tokyo": ("tokyo", "japan"),
+    "lyon": ("lyon", "france"),
+    "madrid": ("madrid", "spain"),
+    "venice": ("venice", "italy"),
+    "cape town": ("cape town", "south africa"),
+    "capetown": ("cape town", "south africa"),
+    "bristol": ("bristol", "united kingdom"),
+    "brussels": ("brussels", "belgium"),
+    "austin": ("austin", "united states"),
+    "mexico city": ("mexico city", "mexico"),
+    "mexicocity": ("mexico city", "mexico"),
+    "winnipeg": ("winnipeg", "canada"),
 }
 
 
