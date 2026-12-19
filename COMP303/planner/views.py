@@ -1,3 +1,4 @@
+import datetime
 import json
 import urllib.parse
 import urllib.request
@@ -6,9 +7,9 @@ from pathlib import Path
 
 from django.conf import settings
 from django.shortcuts import render
-from django.http import Http404
+from django.http import Http404, HttpResponse
 
-from . import integration, live_data
+from . import calendar_export, integration, live_data
 from . import trip_details as td
 
 VIBE_LABELS = {
@@ -314,6 +315,7 @@ def read_preferences(request):
     if country not in country_options:
         country = ANY
 
+    start = calendar_export.parse_start(request.GET.get("start"))
     return {
         "vibe": vibe,
         "budget": budget,
@@ -322,6 +324,8 @@ def read_preferences(request):
         "country": country,
         "days": td.parse_days(request),
         "max_budget": td.parse_budget_usd(request),
+        # Trip start date for the calendar; kept only when it is a real date.
+        "start": start.isoformat() if start else "",
     }
 
 
@@ -380,6 +384,16 @@ def build_plan(request, destination, prefs):
     plan["map_views"], plan["active_map"] = td.build_map_views(
         request, destination, selected, plan["routes"]
     )
+    start = calendar_export.parse_start(prefs.get("start")) or calendar_export.default_start(
+        decorated["dates"].get("range")
+    )
+    plan["start_date"] = start
+    plan["end_date"] = start + datetime.timedelta(days=days - 1)
+    plan["calendar_query"] = td.build_query(
+        **{**prefs, "start": start.isoformat()},
+        **({"stay": stay["stay_id"]} if stay else {}),
+        hotel=plan["selected_hotel"]["index"] if plan["selected_hotel"] else None,
+    )
     plan["stay_id"] = stay["stay_id"] if stay else None
     plan["stays_count"] = len(integration.all_listings(destination.get("city", ""))) + len(
         destination.get("hotels", [])
@@ -397,6 +411,19 @@ def destination_detail(request, dest_id):
         "destination_detail.html",
         {"destination": decorated, **preference_context(prefs), **plan},
     )
+
+
+def destination_calendar(request, dest_id):
+    """Download the plan as an .ics calendar file."""
+    destination = get_destination(dest_id)
+    prefs = read_preferences(request)
+    decorated, plan = build_plan(request, destination, prefs)
+    content = calendar_export.build_ics(
+        decorated, plan["selected_hotel"], plan["routes"], plan["start_date"], prefs["days"]
+    )
+    response = HttpResponse(content, content_type="text/calendar; charset=utf-8")
+    response["Content-Disposition"] = f'attachment; filename="{destination["id"]}-trip.ics"'
+    return response
 
 
 STAYS_PER_PAGE = 24

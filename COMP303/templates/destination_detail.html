@@ -148,6 +148,10 @@
             <label for="max_budget">Total budget (USD, optional)</label>
             <input id="max_budget" name="max_budget" type="number" min="{{ min_budget_usd }}" max="{{ max_budget_usd }}" step="1" value="{{ max_budget|default_if_none:'' }}" placeholder="e.g. 2000" />
           </div>
+      <div class="select-field days-field">
+        <label for="start">Start date</label>
+        <input id="start" name="start" type="date" value="{{ start_date|date:'Y-m-d' }}" />
+      </div>
       {% if destination.hotels %}
       <div class="select-field">
         <label for="hotel">Hotel</label>
@@ -206,6 +210,10 @@
       Every day starts and ends at {% if selected_hotel %}{{ selected_hotel.name }}{% else %}the city centre{% endif %}.
       {% if free_days %}The other {{ free_days }} day{{ free_days|pluralize }} of your trip {{ free_days|pluralize:"is,are" }} free for your own exploring.{% endif %}
     </p>
+    <div class="plan-actions">
+      <a class="btn btn-teal" href="{% url 'destination_calendar' destination.id %}?{{ calendar_query }}">📅 Add to my calendar (.ics)</a>
+      <span class="info-note">{{ start_date|date:"D j M Y" }} – {{ end_date|date:"D j M Y" }}. Works with Google Calendar, Outlook and Apple Calendar.</span>
+    </div>
     {% if routes %}
       <div class="detail-itinerary-grid">
         {% for day in routes %}
