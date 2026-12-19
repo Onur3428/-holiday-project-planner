@@ -1119,3 +1119,15 @@ button:focus-visible {
   /* The teal headline line was too dark to read on the dark background. */
   :root[data-theme="dark"] .hero-title span { color: #2dd4bf; }
 :root[data-theme="dark"] .theme-toggle { border-color: rgba(148, 163, 184, 0.25); }
+
+/* === Wide screens: use more of the screen for the destinations === */
+@media (min-width: 1400px) {
+  .container { width: min(1640px, calc(100% - 96px)); }
+  .destination-grid { grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .card-media { height: 220px; }
+  .detail-hero { min-height: 360px; }
+}
+
+@media (min-width: 1900px) {
+  .card-media { height: 240px; }
+}
