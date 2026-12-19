@@ -212,6 +212,7 @@
     </p>
     <div class="plan-actions">
       <a class="btn btn-teal" href="{% url 'destination_calendar' destination.id %}?{{ calendar_query }}">📅 Add to my calendar (.ics)</a>
+      <a class="btn btn-coral" href="{% url 'destination_print' destination.id %}?{{ calendar_query }}">🖨️ Printable plan / PDF</a>
       <span class="info-note">{{ start_date|date:"D j M Y" }} – {{ end_date|date:"D j M Y" }}. Works with Google Calendar, Outlook and Apple Calendar.</span>
     </div>
     {% if routes %}

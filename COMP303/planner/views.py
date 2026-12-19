@@ -426,6 +426,24 @@ def destination_calendar(request, dest_id):
     return response
 
 
+def destination_print(request, dest_id):
+    """A clean one-page version of the plan for printing or saving as PDF."""
+    destination = get_destination(dest_id)
+    prefs = read_preferences(request)
+    decorated, plan = build_plan(request, destination, prefs)
+    for offset, day in enumerate(plan["routes"]):
+        day["date"] = plan["start_date"] + datetime.timedelta(days=offset)
+    free_dates = [
+        plan["start_date"] + datetime.timedelta(days=offset)
+        for offset in range(len(plan["routes"]), prefs["days"])
+    ]
+    return render(
+        request,
+        "destination_print.html",
+        {"destination": decorated, **preference_context(prefs), **plan, "free_dates": free_dates},
+    )
+
+
 STAYS_PER_PAGE = 24
 STAY_SORTS = {
     "price": ("Cheapest first", lambda s: (s["price"] or 0, s["name"])),
