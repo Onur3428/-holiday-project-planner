@@ -16,6 +16,10 @@ class Destination(Base):
     primary_vibe: Mapped[str] = mapped_column(String(50), nullable=False)
     avg_flight_cost: Mapped[int] = mapped_column(Integer, nullable=False)
 
+    hotel_per_night: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    avg_daily_spend: Mapped[int] = mapped_column(Integer, nullable=False, default=60)
+    currency: Mapped[str] = mapped_column(String(3), nullable=False, default="USD")
+
     hotels: Mapped[list["Hotel"]] = relationship(
         back_populates="destination", cascade="all, delete-orphan"
     )

@@ -1,11 +1,11 @@
 from fastapi import Depends, FastAPI, HTTPException, Query
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, ConfigDict
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from db import engine, yield_session
 from models import Activity, Base, Destination, Hotel
-from fastapi.middleware.cors import CORSMiddleware
 
 Base.metadata.create_all(bind=engine)
 
@@ -15,12 +15,10 @@ app = FastAPI(
     version="1.0.0",
 )
 
-
-
 app.add_middleware(
-    CORSMiddleware,  # Tighten to specific frontend URLs before production if desired
+    CORSMiddleware,
+    allow_origins=["*"],  # Tighten to specific frontend URLs before production if desired
     allow_credentials=True,
-    allow_origins=["*"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -37,6 +35,9 @@ class DestinationOut(BaseModel):
     climate: str
     primary_vibe: str
     avg_flight_cost: int
+    hotel_per_night: int
+    avg_daily_spend: int
+    currency: str
 
 
 class HotelOut(BaseModel):

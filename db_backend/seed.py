@@ -1,5 +1,7 @@
 import re
 from pathlib import Path
+from statistics import median
+
 import pandas as pd
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -11,26 +13,93 @@ BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 AIRBNB_DIR = DATA_DIR / "airbnb"
 
+# Snapshot FX rates to USD (Dec 2026 baseline; update as needed)
+TO_USD_BY_DEST_KEY: dict[tuple[str, str], float] = {
+    ("amsterdam", "netherlands"): 1.06735,     # EUR -> USD
+    ("bangkok", "thailand"): 0.02922,          # THB -> USD
+    ("barcelona", "spain"): 1.06735,           # EUR -> USD
+    ("berlin", "germany"): 1.06735,            # EUR -> USD
+    ("copenhagen", "denmark"): 0.1428,         # DKK -> USD
+    ("istanbul", "turkey"): 0.01945,           # TRY -> USD
+    ("london", "united kingdom"): 1.2746,      # GBP -> USD
+    ("paris", "france"): 1.06735,              # EUR -> USD
+    ("rome", "italy"): 1.06735,                # EUR -> USD
+    ("san francisco", "united states"): 1.0,   # USD -> USD
+    ("singapore", "singapore"): 0.76769,       # SGD -> USD
+    ("tokyo", "japan"): 0.006185,              # JPY -> USD
+}
+
+# Estimated non-hotel daily spend (USD), matching planner.py's separate hotel_cost
+DEFAULT_DAILY_SPEND_USD: dict[tuple[str, str], int] = {
+    ("amsterdam", "netherlands"): 139,
+    ("bangkok", "thailand"): 45,
+    ("barcelona", "spain"): 76,
+    ("berlin", "germany"): 95,
+    ("copenhagen", "denmark"): 135,
+    ("istanbul", "turkey"): 65,
+    ("london", "united kingdom"): 130,
+    ("paris", "france"): 120,
+    ("rome", "italy"): 118,
+    ("san francisco", "united states"): 140,
+    ("singapore", "singapore"): 110,
+    ("tokyo", "japan"): 95,
+}
+
 TARGET_CITIES: dict[tuple[str, str], dict[str, int | str]] = {
     ("amsterdam", "netherlands"): {
         "climate": "Temperate",
         "primary_vibe": "Cultural",
         "avg_flight_cost": 450,
     },
+    ("bangkok", "thailand"): {
+        "climate": "Tropical",
+        "primary_vibe": "Adventure",
+        "avg_flight_cost": 850,
+    },
     ("barcelona", "spain"): {
         "climate": "Mediterranean",
         "primary_vibe": "Cultural",
         "avg_flight_cost": 500,
+    },
+    ("berlin", "germany"): {
+        "climate": "Temperate",
+        "primary_vibe": "Cultural",
+        "avg_flight_cost": 430,
+    },
+    ("copenhagen", "denmark"): {
+        "climate": "Temperate",
+        "primary_vibe": "Cultural",
+        "avg_flight_cost": 520,
     },
     ("istanbul", "turkey"): {
         "climate": "Temperate",
         "primary_vibe": "Cultural",
         "avg_flight_cost": 400,
     },
+    ("london", "united kingdom"): {
+        "climate": "Temperate",
+        "primary_vibe": "Cultural",
+        "avg_flight_cost": 470,
+    },
+    ("paris", "france"): {
+        "climate": "Temperate",
+        "primary_vibe": "Cultural",
+        "avg_flight_cost": 460,
+    },
     ("rome", "italy"): {
         "climate": "Mediterranean",
         "primary_vibe": "Cultural",
         "avg_flight_cost": 480,
+    },
+    ("san francisco", "united states"): {
+        "climate": "Mediterranean",
+        "primary_vibe": "Adventure",
+        "avg_flight_cost": 820,
+    },
+    ("singapore", "singapore"): {
+        "climate": "Tropical",
+        "primary_vibe": "Cultural",
+        "avg_flight_cost": 900,
     },
     ("tokyo", "japan"): {
         "climate": "Temperate",
@@ -41,17 +110,32 @@ TARGET_CITIES: dict[tuple[str, str], dict[str, int | str]] = {
 
 AIRBNB_FILES: dict[str, tuple[str, str]] = {
     "amsterdam.csv": ("amsterdam", "netherlands"),
+    "bangkok.csv": ("bangkok", "thailand"),
     "barcelona.csv": ("barcelona", "spain"),
+    "berlin.csv": ("berlin", "germany"),
+    "copenhagen.csv": ("copenhagen", "denmark"),
     "istanbul.csv": ("istanbul", "turkey"),
+    "london.csv": ("london", "united kingdom"),
+    "paris.csv": ("paris", "france"),
     "rome.csv": ("rome", "italy"),
+    "sanfrancisco.csv": ("san francisco", "united states"),
+    "singapore.csv": ("singapore", "singapore"),
     "tokyo.csv": ("tokyo", "japan"),
 }
 
 CITY_TO_DEST_KEY: dict[str, tuple[str, str]] = {
     "amsterdam": ("amsterdam", "netherlands"),
+    "bangkok": ("bangkok", "thailand"),
     "barcelona": ("barcelona", "spain"),
+    "berlin": ("berlin", "germany"),
+    "copenhagen": ("copenhagen", "denmark"),
     "istanbul": ("istanbul", "turkey"),
+    "london": ("london", "united kingdom"),
+    "paris": ("paris", "france"),
     "rome": ("rome", "italy"),
+    "san francisco": ("san francisco", "united states"),
+    "sanfrancisco": ("san francisco", "united states"),
+    "singapore": ("singapore", "singapore"),
     "tokyo": ("tokyo", "japan"),
 }
 
@@ -68,7 +152,14 @@ def _norm_country(value: object) -> str:
 
 
 def _dest_key(city: object, country: object) -> tuple[str, str]:
-    return (_norm(city), _norm_country(country))
+    key = (_norm(city), _norm_country(country))
+    aliases = {
+        ("san francisco", "united states of america"): ("san francisco", "united states"),
+        ("london", "united kingdom of great britain and northern ireland"): ("london", "united kingdom"),
+        ("istanbul", "türkiye"): ("istanbul", "turkey"),
+        ("istanbul", "turkiye"): ("istanbul", "turkey"),
+    }
+    return aliases.get(key, key)
 
 
 def _match_dest_key(article_value: object) -> tuple[str, str] | None:
@@ -77,6 +168,11 @@ def _match_dest_key(article_value: object) -> tuple[str, str] | None:
         return CITY_TO_DEST_KEY[raw]
     root = raw.split("/", 1)[0].strip()
     return CITY_TO_DEST_KEY.get(root)
+
+
+def _to_usd(amount: int | float, dest_key: tuple[str, str]) -> int:
+    rate = TO_USD_BY_DEST_KEY.get(dest_key, 1.0)
+    return max(0, round(float(amount) * rate))
 
 
 def _parse_int_amount(raw_value: object, default: int = 0) -> int:
@@ -163,6 +259,9 @@ def seed_destinations(db: Session, csv_path: Path) -> dict[tuple[str, str], Dest
             climate=str(meta["climate"])[:50],
             primary_vibe=str(meta["primary_vibe"])[:50],
             avg_flight_cost=int(meta["avg_flight_cost"]),
+            hotel_per_night=0,
+            avg_daily_spend=DEFAULT_DAILY_SPEND_USD.get((city_key, country_key), 60),
+            currency="USD",
         )
         db.add(dest)
         destination_map[(city_key, country_key)] = dest
@@ -210,10 +309,14 @@ def seed_hotels(
                 break
 
             name = str(getattr(row, "name")).strip()
-            price_per_night = _parse_hotel_price(getattr(row, "price"))
+            raw_price = _parse_hotel_price(getattr(row, "price"))
             property_type = str(getattr(row, "room_type")).strip()[:50]
 
-            if not name or price_per_night is None or not property_type:
+            if not name or raw_price is None or not property_type:
+                continue
+
+            price_per_night = _to_usd(raw_price, dest_key)
+            if price_per_night <= 0:
                 continue
 
             hotel_key = (dest.id, name.lower())
@@ -233,7 +336,7 @@ def seed_hotels(
             added_for_city += 1
 
         existing_counts[dest.id] = current_total + added_for_city
-        print(f"{filename}: {added_for_city} yeni konaklama kaydı eklendi.")
+        print(f"{filename}: {added_for_city} yeni konaklama kaydı eklendi (USD).")
 
 
 def seed_activities(
@@ -285,7 +388,8 @@ def seed_activities(
 
         listing_type = _norm(getattr(row, "type"))
         raw_price = getattr(row, "price") if "price" in df.columns else None
-        cost = _parse_int_amount(raw_price, default=0)
+        raw_cost = _parse_int_amount(raw_price, default=0)
+        cost = _to_usd(raw_cost, dest_key)
         duration_hours = 3 if listing_type == "do" else 2
 
         db.add(
@@ -299,7 +403,18 @@ def seed_activities(
         existing_activities.add(act_key)
         counts_by_dest[dest.id] = current_count + 1
 
-    print(f"Aktivite ekleme tamamlandı. Şehir bazlı sayılar: {counts_by_dest}")
+    print(f"Aktivite ekleme tamamlandı (USD). Şehir bazlı sayılar: {counts_by_dest}")
+
+
+def populate_destination_usd_summaries(db: Session) -> None:
+    db.flush()
+    destinations = list(db.scalars(select(Destination)).all())
+    for dest in destinations:
+        key = _dest_key(dest.city, dest.country)
+        hotel_prices = [h.price_per_night for h in dest.hotels if h.price_per_night is not None]
+        dest.hotel_per_night = int(round(median(hotel_prices))) if hotel_prices else 0
+        dest.avg_daily_spend = DEFAULT_DAILY_SPEND_USD.get(key, 60)
+        dest.currency = "USD"
 
 
 def run_seed() -> None:
@@ -308,6 +423,7 @@ def run_seed() -> None:
         dest_map = seed_destinations(db, DATA_DIR / "optd_por_public.csv")
         seed_hotels(db, AIRBNB_DIR, dest_map, max_per_city=200)
         seed_activities(db, DATA_DIR / "wikivoyage-listings-en.csv", dest_map, max_per_city=150)
+        populate_destination_usd_summaries(db)
     print("Veritabanı doldurma işlemi tamamlandı.")
 
 
