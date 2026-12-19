@@ -19,6 +19,14 @@ is not shared in Git. Everything except accounts works even without it.
 
 Then open http://127.0.0.1:8000.
 
+Run the automatic tests (they use fake weather and exchange-rate answers, so
+no internet is needed):
+
+```bash
+cd COMP303
+python manage.py test planner
+```
+
 How the pieces fit together:
 
 - `COMP303/` — the website (Django). Pages, forms, styles.
