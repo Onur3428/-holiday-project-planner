@@ -219,6 +219,31 @@
     </article>
     {% endfor %}
   </div>
+  {% if destinations|length > 1 %}
+  <form class="compare-form" method="get" action="{% url 'compare' %}">
+    <input type="hidden" name="vibe" value="{{ vibe }}" />
+    <input type="hidden" name="budget" value="{{ budget }}" />
+    <input type="hidden" name="season" value="{{ season }}" />
+    <input type="hidden" name="currency" value="{{ currency }}" />
+    <input type="hidden" name="country" value="{{ country }}" />
+    <input type="hidden" name="days" value="{{ days }}" />
+    {% if max_budget %}<input type="hidden" name="max_budget" value="{{ max_budget }}" />{% endif %}
+    <p class="compare-title">⚖️ Compare two cities side by side</p>
+    <div class="select-field">
+      <label for="compare-a">First city</label>
+      <select id="compare-a" name="a">
+        {% for d in all_destinations %}<option value="{{ d.id }}" {% if d.id == destinations.0.id %}selected{% endif %}>{{ d.name }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="select-field">
+      <label for="compare-b">Second city</label>
+      <select id="compare-b" name="b">
+        {% for d in all_destinations %}<option value="{{ d.id }}" {% if d.id == destinations.1.id %}selected{% endif %}>{{ d.name }}</option>{% endfor %}
+      </select>
+    </div>
+    <button class="btn btn-teal trip-form-btn" type="submit">Compare</button>
+  </form>
+  {% endif %}
   {% else %}
   <div class="empty-state">
     <h3>No destinations match those filters</h3>

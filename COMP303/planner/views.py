@@ -260,6 +260,11 @@ def home(request):
         "min_budget_usd": td.MIN_BUDGET_USD,
         "max_budget_usd": td.MAX_BUDGET_USD,
         "destination_count": len(load_destinations()),
+        "all_destinations": sorted(load_destinations(), key=lambda d: d["name"]),
+        "compare_query": td.build_query(
+            vibe=vibe, budget=budget, season=season, currency=currency, country=country,
+            days=days, max_budget=max_budget,
+        ),
         "match_count": match_count,
         "budget_label": BUDGET_LABELS[budget],
         "season_label": SEASON_LABELS[season],
@@ -280,6 +285,18 @@ def about(request):
             "country_count": len(country_options),
         },
     )
+
+
+def count_stays(destination):
+    """Recommended hotels plus database listings, without counting any twice.
+
+    For database-only cities the recommended stays are copies of database
+    listings, so only the listings are counted.
+    """
+    listings = len(integration.all_listings(destination.get("city", "")))
+    if destination.get("source") == "database":
+        return listings
+    return listings + len(destination.get("hotels", []))
 
 
 def get_destination(dest_id):
@@ -395,9 +412,7 @@ def build_plan(request, destination, prefs):
         hotel=plan["selected_hotel"]["index"] if plan["selected_hotel"] else None,
     )
     plan["stay_id"] = stay["stay_id"] if stay else None
-    plan["stays_count"] = len(integration.all_listings(destination.get("city", ""))) + len(
-        destination.get("hotels", [])
-    )
+    plan["stays_count"] = count_stays(destination)
     return decorated, plan
 
 
@@ -441,6 +456,65 @@ def destination_print(request, dest_id):
         request,
         "destination_print.html",
         {"destination": decorated, **preference_context(prefs), **plan, "free_dates": free_dates},
+    )
+
+
+def compare_summary(destination, prefs, image_url):
+    """Everything the comparison table shows for one city."""
+    days = prefs["days"]
+    decorated = decorate_destination(
+        destination, prefs["vibe"], prefs["budget"], prefs["season"], days, image_url
+    )
+    hotel = decorated["recommended_hotel"]
+    price = hotel["price"] if hotel else None
+    db_info = destination.get("db_info") or {}
+    return {
+        "destination": decorated,
+        "hotel": hotel,
+        "trip_total": integration.trip_total(destination, price, days),
+        "budget_check": integration.budget_check(destination, price, days, prefs["max_budget"]),
+        "stays_count": count_stays(destination),
+        "things_to_do": db_info.get("activity_count"),
+        "detail_query": td.build_query(**prefs),
+    }
+
+
+def compare(request):
+    """Two destinations side by side."""
+    prefs = read_preferences(request)
+    destinations = load_destinations()
+    by_id = {d["id"]: d for d in destinations}
+    first = request.GET.get("a") if request.GET.get("a") in by_id else destinations[0]["id"]
+    second = request.GET.get("b")
+    if second not in by_id or second == first:
+        second = next(d["id"] for d in destinations if d["id"] != first)
+    chosen = [by_id[first], by_id[second]]
+    images = td.fetch_all(destination_image, chosen)
+    cities = [compare_summary(d, prefs, image) for d, image in zip(chosen, images)]
+
+    # Only call one trip cheaper when both totals are worked out the same way
+    # (both with a flight, or both without).
+    totals = [c["trip_total"]["total_usd"] for c in cities if c["trip_total"]]
+    same_basis = len(totals) == 2 and (
+        cities[0]["trip_total"]["includes_flight"] == cities[1]["trip_total"]["includes_flight"]
+    )
+    if same_basis and totals[0] != totals[1]:
+        cheaper = 0 if totals[0] < totals[1] else 1
+        cities[cheaper]["is_cheaper"] = True
+    scores = [c["destination"]["match_score"] for c in cities]
+    if scores[0] != scores[1]:
+        cities[0 if scores[0] > scores[1] else 1]["is_better_match"] = True
+
+    return render(
+        request,
+        "compare.html",
+        {
+            **preference_context(prefs),
+            "cities": cities,
+            "a": first,
+            "b": second,
+            "all_destinations": sorted(destinations, key=lambda d: d["name"]),
+        },
     )
 
 

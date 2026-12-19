@@ -1159,3 +1159,34 @@ button:focus-visible {
 .plan-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 4px 0 18px; }
 .plan-actions .btn { text-decoration: none; }
 @media print { .plan-actions { display: none; } }
+
+/* === Compare === */
+.compare-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; margin-top: 28px; padding: 20px 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--white); }
+.compare-title { flex: 1 0 100%; margin: 0; font-weight: 800; }
+.compare-table { margin-top: 8px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--white); }
+.compare-row { display: grid; grid-template-columns: 200px 1fr 1fr; gap: 0; border-top: 1px solid var(--line); }
+.compare-row:first-child { border-top: 0; }
+.compare-row > div { padding: 14px 18px; font-size: 14px; }
+.compare-row > div + div { border-left: 1px solid var(--line); }
+.compare-label { font-size: 11px !important; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--coral); background: var(--soft); }
+.compare-head .destination-name { margin: 12px 0 4px; font-size: 22px; }
+.compare-head .card-media { margin-bottom: 0; }
+.compare-badges { margin: 8px 0 0; }
+.compare-page .muted { color: var(--muted); font-size: 12px; }
+@media (max-width: 700px) {
+  .compare-row { grid-template-columns: 1fr 1fr; }
+  .compare-label { grid-column: 1 / -1; }
+  .compare-row > div + div { border-left: 0; }
+  .compare-row > div:last-child { border-left: 1px solid var(--line); }
+  .compare-head > div:first-child { display: none; }
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .compare-form, :root:not([data-theme="light"]) .compare-table { background-color: #111827; border-color: rgba(148, 163, 184, 0.16); }
+  :root:not([data-theme="light"]) .compare-row, :root:not([data-theme="light"]) .compare-row > div + div { border-color: rgba(148, 163, 184, 0.16); }
+  :root:not([data-theme="light"]) .compare-label { background-color: #1e293b; }
+  :root:not([data-theme="light"]) .compare-page .muted { color: #94a3b8; }
+}
+:root[data-theme="dark"] .compare-form, :root[data-theme="dark"] .compare-table { background-color: #111827; border-color: rgba(148, 163, 184, 0.16); }
+:root[data-theme="dark"] .compare-row, :root[data-theme="dark"] .compare-row > div + div { border-color: rgba(148, 163, 184, 0.16); }
+:root[data-theme="dark"] .compare-label { background-color: #1e293b; }
+:root[data-theme="dark"] .compare-page .muted { color: #94a3b8; }
