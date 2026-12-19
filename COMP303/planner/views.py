@@ -18,6 +18,20 @@ VIBE_LABELS = {
     "nature": "Nature & Adventure",
     "food": "Food & Culinary",
 }
+
+
+def _load_extra_vibes():
+    """Extra travel styles and city tags from data/extra_vibes.json (optional file)."""
+    path = Path(settings.BASE_DIR) / "data" / "extra_vibes.json"
+    try:
+        with path.open(encoding="utf-8") as handle:
+            return json.load(handle)
+    except (FileNotFoundError, ValueError):
+        return {"styles": {}, "destinations": {}}
+
+
+EXTRA_VIBES = _load_extra_vibes()
+VIBE_LABELS.update(EXTRA_VIBES.get("styles", {}))
 BUDGET_LABELS = {1: "value-conscious", 2: "mid-range", 3: "premium"}
 SEASON_LABELS = {
     "spring": "spring",
@@ -92,7 +106,23 @@ def load_destinations():
     path = Path(settings.BASE_DIR) / "data" / "destinations.json"
     with path.open(encoding="utf-8") as handle:
         curated = json.load(handle)["destinations"]
-    return integration.combine_destinations(curated)
+    return add_extra_vibes(integration.combine_destinations(curated))
+
+
+def add_extra_vibes(destinations):
+    """Add the tags from data/extra_vibes.json to each destination's vibe lists."""
+    tags = EXTRA_VIBES.get("destinations", {})
+    result = []
+    for destination in destinations:
+        extra = tags.get(destination["id"])
+        if extra:
+            vibes = list(destination.get("vibes", []))
+            related = list(destination.get("related_vibes", []))
+            vibes += [v for v in extra.get("vibes", []) if v not in vibes]
+            related += [v for v in extra.get("related_vibes", []) if v not in vibes + related]
+            destination = {**destination, "vibes": vibes, "related_vibes": related}
+        result.append(destination)
+    return result
 
 
 @lru_cache(maxsize=1)
@@ -302,6 +332,7 @@ def home(request):
         "max_budget": max_budget,
         "order": order,
         "order_options": RESULT_SORTS.items(),
+        "vibe_options": VIBE_LABELS.items(),
         "fits": fits,
         "fits_only": fits_only,
         "min_days": td.MIN_DAYS,

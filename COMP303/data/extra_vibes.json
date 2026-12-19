@@ -1,0 +1,24 @@
+{
+  "_note": "Extra travel styles added to destinations.json at load time. 'vibes' = strong fit (4 points), 'related_vibes' = partial fit (1 point). Tags chosen from general knowledge of each city; please review and adjust.",
+  "styles": {
+    "nightlife": "Nightlife & Fun",
+    "romantic": "Romantic Getaway",
+    "family": "Family Friendly"
+  },
+  "destinations": {
+    "istanbul":      {"vibes": ["nightlife"], "related_vibes": ["romantic", "family"]},
+    "cappadocia":    {"vibes": ["romantic"], "related_vibes": ["family"]},
+    "antalya":       {"vibes": ["family"], "related_vibes": ["nightlife", "romantic"]},
+    "izmir-ephesus": {"vibes": [], "related_vibes": ["family", "romantic"]},
+    "kyoto":         {"vibes": ["romantic"], "related_vibes": ["family"]},
+    "tokyo":         {"vibes": ["nightlife", "family"], "related_vibes": []},
+    "rome":          {"vibes": ["romantic"], "related_vibes": ["family", "nightlife"]},
+    "florence":      {"vibes": ["romantic"], "related_vibes": []},
+    "lisbon":        {"vibes": ["nightlife"], "related_vibes": ["romantic", "family"]},
+    "porto":         {"vibes": ["romantic"], "related_vibes": ["nightlife"]},
+    "chiang-mai":    {"vibes": [], "related_vibes": ["family", "romantic"]},
+    "bangkok":       {"vibes": ["nightlife"], "related_vibes": ["family"]},
+    "amsterdam":     {"vibes": ["nightlife"], "related_vibes": ["romantic", "family"]},
+    "barcelona":     {"vibes": ["nightlife", "family"], "related_vibes": ["romantic", "relaxing"]}
+  }
+}

@@ -22,17 +22,10 @@
       <fieldset class="quiz-step">
         <legend class="step-label"><span class="step-number">1</span> Travel vibe</legend>
         <div class="option-row">
-          <input class="option-input" type="radio" required id="vibe-cultural" name="vibe" value="cultural" {% if vibe == "cultural" %}checked{% endif %} />
-          <label class="option" for="vibe-cultural">Cultural City</label>
-
-          <input class="option-input" type="radio" required id="vibe-relaxing" name="vibe" value="relaxing" {% if vibe == "relaxing" %}checked{% endif %} />
-          <label class="option" for="vibe-relaxing">Relaxing Beach</label>
-
-          <input class="option-input" type="radio" required id="vibe-nature" name="vibe" value="nature" {% if vibe == "nature" %}checked{% endif %} />
-          <label class="option" for="vibe-nature">Nature &amp; Adventure</label>
-
-          <input class="option-input" type="radio" required id="vibe-food" name="vibe" value="food" {% if vibe == "food" %}checked{% endif %} />
-          <label class="option" for="vibe-food">Food &amp; Culinary</label>
+          {% for key, label in vibe_options %}
+          <input class="option-input" type="radio" required id="vibe-{{ key }}" name="vibe" value="{{ key }}" {% if vibe == key %}checked{% endif %} />
+          <label class="option" for="vibe-{{ key }}">{{ label }}</label>
+          {% endfor %}
         </div>
       </fieldset>
 
