@@ -618,148 +618,148 @@ button:focus-visible {
 
 /* === Dark mode (pure CSS, follows the visitor's system setting) === */
 @media (prefers-color-scheme: dark) {
-  :root { color-scheme: dark; }
+  :root:not([data-theme="light"]) { color-scheme: dark; }
 
-  :root body {
+  :root:not([data-theme="light"]) body {
     background-color: #0b1120;
     color: #e2e8f0;
   }
 
-  :root .site-header {
+  :root:not([data-theme="light"]) .site-header {
     background-color: rgba(11, 17, 32, 0.9);
     border-bottom-color: rgba(148, 163, 184, 0.15);
   }
 
-  :root .brand-name,
-  :root .hero-title,
-  :root .section-title,
-  :root .form-heading h2,
-  :root .step-label,
-  :root .destination-name,
-  :root .info-value,
-  :root .hotel-name,
-  :root .hotel-price,
-  :root .mini-activity,
-  :root .detail-day-title,
-  :root .card-quick-stats strong,
-  :root .empty-state h3,
-  :root .about-title,
-  :root .about-card h3,
-  :root .how-step h3 {
+  :root:not([data-theme="light"]) .brand-name,
+  :root:not([data-theme="light"]) .hero-title,
+  :root:not([data-theme="light"]) .section-title,
+  :root:not([data-theme="light"]) .form-heading h2,
+  :root:not([data-theme="light"]) .step-label,
+  :root:not([data-theme="light"]) .destination-name,
+  :root:not([data-theme="light"]) .info-value,
+  :root:not([data-theme="light"]) .hotel-name,
+  :root:not([data-theme="light"]) .hotel-price,
+  :root:not([data-theme="light"]) .mini-activity,
+  :root:not([data-theme="light"]) .detail-day-title,
+  :root:not([data-theme="light"]) .card-quick-stats strong,
+  :root:not([data-theme="light"]) .empty-state h3,
+  :root:not([data-theme="light"]) .about-title,
+  :root:not([data-theme="light"]) .about-card h3,
+  :root:not([data-theme="light"]) .how-step h3 {
     color: #f8fafc;
   }
 
-  :root .hero-subtitle,
-  :root .section-subtitle,
-  :root .result-count,
-  :root .form-hint,
-  :root .quiz-helper,
-  :root .destination-location,
-  :root .destination-descriptor,
-  :root .card-summary,
-  :root .info-detail,
-  :root .info-note,
-  :root .hotel-place,
-  :root .mini-detail,
-  :root .detail-summary-bar p,
-  :root .empty-state p,
-  :root .about-intro,
-  :root .about-card p,
-  :root .how-step p,
-  :root .site-footer {
+  :root:not([data-theme="light"]) .hero-subtitle,
+  :root:not([data-theme="light"]) .section-subtitle,
+  :root:not([data-theme="light"]) .result-count,
+  :root:not([data-theme="light"]) .form-hint,
+  :root:not([data-theme="light"]) .quiz-helper,
+  :root:not([data-theme="light"]) .destination-location,
+  :root:not([data-theme="light"]) .destination-descriptor,
+  :root:not([data-theme="light"]) .card-summary,
+  :root:not([data-theme="light"]) .info-detail,
+  :root:not([data-theme="light"]) .info-note,
+  :root:not([data-theme="light"]) .hotel-place,
+  :root:not([data-theme="light"]) .mini-detail,
+  :root:not([data-theme="light"]) .detail-summary-bar p,
+  :root:not([data-theme="light"]) .empty-state p,
+  :root:not([data-theme="light"]) .about-intro,
+  :root:not([data-theme="light"]) .about-card p,
+  :root:not([data-theme="light"]) .how-step p,
+  :root:not([data-theme="light"]) .site-footer {
     color: #94a3b8;
   }
 
-  :root .nav-links a,
-  :root .footer-inner a {
+  :root:not([data-theme="light"]) .nav-links a,
+  :root:not([data-theme="light"]) .footer-inner a {
     color: #cbd5e1;
   }
 
-  :root .nav-links a:hover,
-  :root .nav-links a.is-current,
-  :root .back-link {
+  :root:not([data-theme="light"]) .nav-links a:hover,
+  :root:not([data-theme="light"]) .nav-links a.is-current,
+  :root:not([data-theme="light"]) .back-link {
     color: #2dd4bf;
   }
 
   /* Surfaces & Cards */
-  :root .form-card,
-  :root .destination-card,
-  :root .detail-hotel-card,
-  :root .detail-day-card,
-  :root .empty-state,
-  :root .about-card,
-  :root .how-step {
+  :root:not([data-theme="light"]) .form-card,
+  :root:not([data-theme="light"]) .destination-card,
+  :root:not([data-theme="light"]) .detail-hotel-card,
+  :root:not([data-theme="light"]) .detail-day-card,
+  :root:not([data-theme="light"]) .empty-state,
+  :root:not([data-theme="light"]) .about-card,
+  :root:not([data-theme="light"]) .how-step {
     background-color: #111827;
     border-color: rgba(148, 163, 184, 0.16);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
   }
 
-  :root .destination-card.is-featured {
+  :root:not([data-theme="light"]) .destination-card.is-featured {
     border-color: rgba(45, 212, 191, 0.55);
   }
 
-  :root .info-panel,
-  :root .mini-block,
-  :root .hotel-row {
+  :root:not([data-theme="light"]) .info-panel,
+  :root:not([data-theme="light"]) .mini-block,
+  :root:not([data-theme="light"]) .hotel-row {
     background-color: #1e293b;
     border-color: rgba(148, 163, 184, 0.14);
   }
 
-  :root .about-cta {
+  :root:not([data-theme="light"]) .about-cta {
     background-color: #134e4a;
   }
 
   /* Quiz Options & Inputs */
-  :root .quiz-step {
+  :root:not([data-theme="light"]) .quiz-step {
     border-color: rgba(148, 163, 184, 0.14);
   }
 
-  :root .option {
+  :root:not([data-theme="light"]) .option {
     background-color: #1e293b;
     border-color: rgba(148, 163, 184, 0.22);
     color: #e2e8f0;
   }
 
-  :root .option:hover {
+  :root:not([data-theme="light"]) .option:hover {
     border-color: #2dd4bf;
     background-color: #243247;
   }
 
-  :root .option-input:checked + .option {
+  :root:not([data-theme="light"]) .option-input:checked + .option {
     background-color: #0f766e;
     border-color: #2dd4bf;
     color: #ffffff;
   }
 
-  :root .select-field label {
+  :root:not([data-theme="light"]) .select-field label {
     color: #cbd5e1;
   }
 
-  :root .select-field select {
+  :root:not([data-theme="light"]) .select-field select {
     background-color: #1e293b;
     border-color: rgba(148, 163, 184, 0.25);
     color: #f8fafc;
   }
 
   /* Tags, Dividers & Footer */
-  :root .tag {
+  :root:not([data-theme="light"]) .tag {
     background-color: #1e293b;
     color: #cbd5e1;
     border-color: rgba(148, 163, 184, 0.2);
   }
 
-  :root .tag-teal {
+  :root:not([data-theme="light"]) .tag-teal {
     background-color: rgba(20, 184, 166, 0.16);
     color: #5eead4;
     border-color: rgba(45, 212, 191, 0.3);
   }
 
-  :root .card-quick-stats {
+  :root:not([data-theme="light"]) .card-quick-stats {
     border-top-color: rgba(148, 163, 184, 0.16);
     border-bottom-color: rgba(148, 163, 184, 0.16);
   }
 
-  :root .site-footer {
+  :root:not([data-theme="light"]) .site-footer {
     background-color: #090e1a;
     border-top-color: rgba(148, 163, 184, 0.14);
   }
@@ -880,18 +880,18 @@ button:focus-visible {
 .db-activity-list { margin: 4px 0 0; padding-left: 16px; font-size: 12px; line-height: 1.6; color: var(--muted); }
 
 @media (prefers-color-scheme: dark) {
-  :root .select-field input {
+  :root:not([data-theme="light"]) .select-field input {
     background-color: #1e293b;
     border-color: rgba(148, 163, 184, 0.25);
     color: #f8fafc;
   }
-  :root .hotel-links a { color: #2dd4bf; }
-  :root .tag-coral { background-color: var(--coral); border-color: var(--coral); color: #ffffff; }
-  :root .detail-hotel-card.is-selected { border-color: var(--coral); }
-  :root .total-panel { border-color: #2dd4bf; }
-  :root .route-box { border-top-color: rgba(148, 163, 184, 0.16); }
-  :root .route-stops,
-  :root .db-activity-list { color: #94a3b8; }
+  :root:not([data-theme="light"]) .hotel-links a { color: #2dd4bf; }
+  :root:not([data-theme="light"]) .tag-coral { background-color: var(--coral); border-color: var(--coral); color: #ffffff; }
+  :root:not([data-theme="light"]) .detail-hotel-card.is-selected { border-color: var(--coral); }
+  :root:not([data-theme="light"]) .total-panel { border-color: #2dd4bf; }
+  :root:not([data-theme="light"]) .route-box { border-top-color: rgba(148, 163, 184, 0.16); }
+  :root:not([data-theme="light"]) .route-stops,
+  :root:not([data-theme="light"]) .db-activity-list { color: #94a3b8; }
 }
 
 @media print {
@@ -917,14 +917,205 @@ button:focus-visible {
 }
 
 @media (prefers-color-scheme: dark) {
-  :root .tag-ok, :root .budget-status.is-ok { background-color: rgba(34, 197, 94, 0.15); border-color: rgba(34, 197, 94, 0.35); color: #86efac; }
-  :root .tag-over, :root .budget-status.is-over { background-color: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.35); color: #fca5a5; }
-  :root .stat-note { color: #94a3b8; }
+  :root:not([data-theme="light"]) .tag-ok, :root:not([data-theme="light"]) .budget-status.is-ok { background-color: rgba(34, 197, 94, 0.15); border-color: rgba(34, 197, 94, 0.35); color: #86efac; }
+  :root:not([data-theme="light"]) .tag-over, :root:not([data-theme="light"]) .budget-status.is-over { background-color: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.35); color: #fca5a5; }
+  :root:not([data-theme="light"]) .stat-note { color: #94a3b8; }
 }
 @media (prefers-color-scheme: dark) {
   /* The teal headline line was too dark to read on the dark background. */
-  :root .hero-title span { color: #2dd4bf; }
+  :root:not([data-theme="light"]) .hero-title span { color: #2dd4bf; }
 }
 
 /* Jumping to #plan must not hide the section heading under the sticky header. */
 .detail-section { scroll-margin-top: 96px; }
+
+
+/* === Theme button (light / dark / auto), set by the server, no JavaScript === */
+/* Rules above inside "prefers-color-scheme: dark" apply unless the user picked Light;
+   the copies below apply when the user picked Dark, whatever the computer uses. */
+:root[data-theme="light"] { color-scheme: light; }
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: transparent;
+  font-size: 1.05rem;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+.theme-toggle:hover { background: rgba(15, 23, 42, 0.06); transform: translateY(-1px); }
+@media print { .theme-toggle { display: none; } }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle { border-color: rgba(148, 163, 184, 0.25); }
+}
+
+/* Dark mode chosen with the button */
+  :root[data-theme="dark"] { color-scheme: dark; }
+
+  :root[data-theme="dark"] body {
+    background-color: #0b1120;
+    color: #e2e8f0;
+  }
+
+  :root[data-theme="dark"] .site-header {
+    background-color: rgba(11, 17, 32, 0.9);
+    border-bottom-color: rgba(148, 163, 184, 0.15);
+  }
+
+  :root[data-theme="dark"] .brand-name,
+  :root[data-theme="dark"] .hero-title,
+  :root[data-theme="dark"] .section-title,
+  :root[data-theme="dark"] .form-heading h2,
+  :root[data-theme="dark"] .step-label,
+  :root[data-theme="dark"] .destination-name,
+  :root[data-theme="dark"] .info-value,
+  :root[data-theme="dark"] .hotel-name,
+  :root[data-theme="dark"] .hotel-price,
+  :root[data-theme="dark"] .mini-activity,
+  :root[data-theme="dark"] .detail-day-title,
+  :root[data-theme="dark"] .card-quick-stats strong,
+  :root[data-theme="dark"] .empty-state h3,
+  :root[data-theme="dark"] .about-title,
+  :root[data-theme="dark"] .about-card h3,
+  :root[data-theme="dark"] .how-step h3 {
+    color: #f8fafc;
+  }
+
+  :root[data-theme="dark"] .hero-subtitle,
+  :root[data-theme="dark"] .section-subtitle,
+  :root[data-theme="dark"] .result-count,
+  :root[data-theme="dark"] .form-hint,
+  :root[data-theme="dark"] .quiz-helper,
+  :root[data-theme="dark"] .destination-location,
+  :root[data-theme="dark"] .destination-descriptor,
+  :root[data-theme="dark"] .card-summary,
+  :root[data-theme="dark"] .info-detail,
+  :root[data-theme="dark"] .info-note,
+  :root[data-theme="dark"] .hotel-place,
+  :root[data-theme="dark"] .mini-detail,
+  :root[data-theme="dark"] .detail-summary-bar p,
+  :root[data-theme="dark"] .empty-state p,
+  :root[data-theme="dark"] .about-intro,
+  :root[data-theme="dark"] .about-card p,
+  :root[data-theme="dark"] .how-step p,
+  :root[data-theme="dark"] .site-footer {
+    color: #94a3b8;
+  }
+
+  :root[data-theme="dark"] .nav-links a,
+  :root[data-theme="dark"] .footer-inner a {
+    color: #cbd5e1;
+  }
+
+  :root[data-theme="dark"] .nav-links a:hover,
+  :root[data-theme="dark"] .nav-links a.is-current,
+  :root[data-theme="dark"] .back-link {
+    color: #2dd4bf;
+  }
+
+  /* Surfaces & Cards */
+  :root[data-theme="dark"] .form-card,
+  :root[data-theme="dark"] .destination-card,
+  :root[data-theme="dark"] .detail-hotel-card,
+  :root[data-theme="dark"] .detail-day-card,
+  :root[data-theme="dark"] .empty-state,
+  :root[data-theme="dark"] .about-card,
+  :root[data-theme="dark"] .how-step {
+    background-color: #111827;
+    border-color: rgba(148, 163, 184, 0.16);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  }
+
+  :root[data-theme="dark"] .destination-card.is-featured {
+    border-color: rgba(45, 212, 191, 0.55);
+  }
+
+  :root[data-theme="dark"] .info-panel,
+  :root[data-theme="dark"] .mini-block,
+  :root[data-theme="dark"] .hotel-row {
+    background-color: #1e293b;
+    border-color: rgba(148, 163, 184, 0.14);
+  }
+
+  :root[data-theme="dark"] .about-cta {
+    background-color: #134e4a;
+  }
+
+  /* Quiz Options & Inputs */
+  :root[data-theme="dark"] .quiz-step {
+    border-color: rgba(148, 163, 184, 0.14);
+  }
+
+  :root[data-theme="dark"] .option {
+    background-color: #1e293b;
+    border-color: rgba(148, 163, 184, 0.22);
+    color: #e2e8f0;
+  }
+
+  :root[data-theme="dark"] .option:hover {
+    border-color: #2dd4bf;
+    background-color: #243247;
+  }
+
+  :root[data-theme="dark"] .option-input:checked + .option {
+    background-color: #0f766e;
+    border-color: #2dd4bf;
+    color: #ffffff;
+  }
+
+  :root[data-theme="dark"] .select-field label {
+    color: #cbd5e1;
+  }
+
+  :root[data-theme="dark"] .select-field select {
+    background-color: #1e293b;
+    border-color: rgba(148, 163, 184, 0.25);
+    color: #f8fafc;
+  }
+
+  /* Tags, Dividers & Footer */
+  :root[data-theme="dark"] .tag {
+    background-color: #1e293b;
+    color: #cbd5e1;
+    border-color: rgba(148, 163, 184, 0.2);
+  }
+
+  :root[data-theme="dark"] .tag-teal {
+    background-color: rgba(20, 184, 166, 0.16);
+    color: #5eead4;
+    border-color: rgba(45, 212, 191, 0.3);
+  }
+
+  :root[data-theme="dark"] .card-quick-stats {
+    border-top-color: rgba(148, 163, 184, 0.16);
+    border-bottom-color: rgba(148, 163, 184, 0.16);
+  }
+
+  :root[data-theme="dark"] .site-footer {
+    background-color: #090e1a;
+    border-top-color: rgba(148, 163, 184, 0.14);
+  }
+  :root[data-theme="dark"] .select-field input {
+    background-color: #1e293b;
+    border-color: rgba(148, 163, 184, 0.25);
+    color: #f8fafc;
+  }
+  :root[data-theme="dark"] .hotel-links a { color: #2dd4bf; }
+  :root[data-theme="dark"] .tag-coral { background-color: var(--coral); border-color: var(--coral); color: #ffffff; }
+  :root[data-theme="dark"] .detail-hotel-card.is-selected { border-color: var(--coral); }
+  :root[data-theme="dark"] .total-panel { border-color: #2dd4bf; }
+  :root[data-theme="dark"] .route-box { border-top-color: rgba(148, 163, 184, 0.16); }
+  :root[data-theme="dark"] .route-stops,
+  :root[data-theme="dark"] .db-activity-list { color: #94a3b8; }
+  :root[data-theme="dark"] .tag-ok, :root[data-theme="dark"] .budget-status.is-ok { background-color: rgba(34, 197, 94, 0.15); border-color: rgba(34, 197, 94, 0.35); color: #86efac; }
+  :root[data-theme="dark"] .tag-over, :root[data-theme="dark"] .budget-status.is-over { background-color: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.35); color: #fca5a5; }
+  :root[data-theme="dark"] .stat-note { color: #94a3b8; }
+  /* The teal headline line was too dark to read on the dark background. */
+  :root[data-theme="dark"] .hero-title span { color: #2dd4bf; }
+:root[data-theme="dark"] .theme-toggle { border-color: rgba(148, 163, 184, 0.25); }

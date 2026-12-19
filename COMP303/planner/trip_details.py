@@ -112,10 +112,11 @@ def build_summary(destination, vibe, vibe_text, budget, budget_text, season):
     else:
         missed.append(f"{budget_text} spending")
 
+    article = "an" if season[:1] in "aeiou" else "a"
     if season in destination.get("best_seasons", []):
-        matched.append(f"a {season} trip")
+        matched.append(f"{article} {season} trip")
     else:
-        missed.append(f"a {season} trip")
+        missed.append(f"{article} {season} trip")
 
     parts = []
     if matched:
