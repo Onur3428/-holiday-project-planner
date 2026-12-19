@@ -147,6 +147,16 @@ def to_usd(amount, currency_code):
     return round(amount / rate)
 
 
+def budget_to_usd(amount, currency_code):
+    """A budget typed in the display currency, in USD (kept within sensible limits)."""
+    if not amount:
+        return None
+    usd = amount if currency_code == "USD" else to_usd(amount, currency_code)
+    if usd is None:
+        return None
+    return min(max(usd, 100), 100000)
+
+
 def from_usd(amount, currency_code):
     rate = current_rates()[0].get(currency_code, 1.0)
     return round(amount * rate)

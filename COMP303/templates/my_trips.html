@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n money %}
 {% block title %}{% translate "My trips" %} — Travel Advisor{% endblock %}
 {% block content %}
 <section class="container detail-page">
@@ -15,7 +15,7 @@
       <div class="card-quick-stats">
         <div><span class="info-label">{% translate "DAYS" %}</span><strong>{{ trip.days }}</strong></div>
         <div><span class="info-label">{% translate "STARTS" %}</span><strong>{{ trip.start_date|date:"j M Y"|default:"—" }}</strong></div>
-        <div><span class="info-label">{% translate "TRIP TOTAL" %}</span><strong>{% if trip.total_usd %}≈ ${{ trip.total_usd }}{% else %}—{% endif %}</strong></div>
+        <div><span class="info-label">{% translate "TRIP TOTAL" %}</span><strong>{% if trip.total_usd %}≈ {{ trip.total_usd|money:show }}{% else %}—{% endif %}</strong></div>
       </div>
       {% if trip.hotel_name %}<p class="card-summary">{% translate "Stay:" %} {{ trip.hotel_name }}</p>{% endif %}
       <div class="saved-actions">

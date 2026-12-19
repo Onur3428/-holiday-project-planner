@@ -1,4 +1,4 @@
-{% load static i18n %}{% get_current_language as LANGUAGE_CODE %}<!DOCTYPE html>
+{% load static i18n money %}{% get_current_language as LANGUAGE_CODE %}<!DOCTYPE html>
 <html lang="{{ LANGUAGE_CODE }}">
 <head>
   <meta charset="UTF-8" />
@@ -25,8 +25,8 @@
         <h2>{% translate "Stay" %}</h2>
         {% if selected_hotel %}
           <p class="big">{{ selected_hotel.name }}</p>
-          <p>{% if selected_hotel.neighborhood %}{{ selected_hotel.neighborhood }} · {% endif %}${{ selected_hotel.price }} {% translate "/ night" %}{% if selected_hotel.rating %} · ★ {{ selected_hotel.rating }}{% endif %}</p>
-          <p>{% blocktranslate count counter=cost.nights %}{{ counter }} night{% plural %}{{ counter }} nights{% endblocktranslate %}: <strong>{{ cost.hotel_total_display }}</strong></p>
+          <p>{% if selected_hotel.neighborhood %}{{ selected_hotel.neighborhood }} · {% endif %}{{ selected_hotel.price|money:show }} {% translate "/ night" %}{% if selected_hotel.rating %} · ★ {{ selected_hotel.rating }}{% endif %}</p>
+          <p>{% blocktranslate count counter=cost.nights %}{{ counter }} night{% plural %}{{ counter }} nights{% endblocktranslate %}: <strong>{{ cost.hotel_total|money:show }}</strong></p>
         {% else %}
           <p>{% translate "No stay selected." %}</p>
         {% endif %}
@@ -34,11 +34,11 @@
       <div class="box">
         <h2>{% translate "Budget" %}</h2>
         {% if trip_total %}
-          <p class="big">≈ ${{ trip_total.total_usd }}</p>
-          <p>{% if trip_total.includes_flight %}{% blocktranslate with flight=trip_total.flight_usd spend=trip_total.daily_spend_usd %}Flight ${{ flight }} + stay + about ${{ spend }}/day spending{% endblocktranslate %}{% else %}{% blocktranslate with spend=trip_total.daily_spend_usd %}Stay + about ${{ spend }}/day spending{% endblocktranslate %} {% translate "(flight not included)" %}{% endif %}</p>
+          <p class="big">≈ {{ trip_total.total_usd|money:show }}</p>
+          <p>{% if trip_total.includes_flight %}{% blocktranslate with flight=trip_total.flight_usd|money:show spend=trip_total.daily_spend_usd|money:show %}Flight {{ flight }} + stay + about {{ spend }}/day spending{% endblocktranslate %}{% else %}{% blocktranslate with spend=trip_total.daily_spend_usd|money:show %}Stay + about {{ spend }}/day spending{% endblocktranslate %} {% translate "(flight not included)" %}{% endif %}</p>
         {% endif %}
         <p>{% translate "Daily spending:" %} {{ cost.spend_display }} ({{ cost.currency_code }})</p>
-        {% if budget_check %}<p><strong>{% if budget_check.fits %}{% blocktranslate with budget=budget_check.budget_usd %}Within your ${{ budget }} budget{% endblocktranslate %}{% else %}{% blocktranslate with budget=budget_check.budget_usd over=budget_check.difference_usd %}${{ over }} over your ${{ budget }} budget{% endblocktranslate %}{% endif %}</strong></p>{% endif %}
+        {% if budget_check %}<p><strong>{% if budget_check.fits %}{% blocktranslate with budget=max_budget|in_currency:show %}Within your {{ budget }} budget{% endblocktranslate %}{% else %}{% blocktranslate with budget=max_budget|in_currency:show over=budget_check.difference_usd|money:show %}{{ over }} over your {{ budget }} budget{% endblocktranslate %}{% endif %}</strong></p>{% endif %}
       </div>
       <div class="box">
         <h2>{% translate "Good to know" %}</h2>

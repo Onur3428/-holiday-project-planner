@@ -46,15 +46,15 @@ def parse_days(request):
 
 MIN_BUDGET_USD = 100
 MAX_BUDGET_USD = 100000
+MAX_BUDGET_AMOUNT = 10_000_000  # in the display currency (lira amounts are large)
 
 
-def parse_budget_usd(request):
-    """Optional total trip budget in USD; None when empty or not a number."""
+def parse_budget_amount(request):
+    """Optional total trip budget as typed, in the display currency; None if empty."""
     raw = (request.GET.get("max_budget") or "").strip()
     if not raw:
         return None
-    value = parse_int(raw, None, MIN_BUDGET_USD, MAX_BUDGET_USD)
-    return value
+    return parse_int(raw, None, 1, MAX_BUDGET_AMOUNT)
 
 
 def build_query(**params):
@@ -314,7 +314,7 @@ def build_cost(destination, hotel, days):
         "nights": nights,
         "hotel_name": hotel["name"] if hotel else "",
         "hotel_price": hotel["price"] if hotel else 0,
-        "hotel_total_display": f"${hotel_total:,}",
+        "hotel_total": hotel_total,
         "spend_display": f"{symbol}{daily['min'] * days:,} – {symbol}{daily['max'] * days:,}",
         "currency_code": currency["code"],
     }

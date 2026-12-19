@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n money %}
 
 {% block title %}{% blocktranslate with city=destination.city %}All stays in {{ city }}{% endblocktranslate %} — Travel Advisor{% endblock %}
 {% block meta_description %}{% blocktranslate with city=destination.city %}Compare every stay we know in {{ city }}: sort by price or rating and filter by budget and room type.{% endblocktranslate %}{% endblock %}
@@ -11,7 +11,7 @@
   <p class="eyebrow">{% translate "ALL STAYS" %}</p>
   <h1 class="section-title">{% blocktranslate with name=destination.name %}Where to stay in {{ name }}{% endblocktranslate %}</h1>
   <p class="section-subtitle">
-    {% blocktranslate count counter=total_count %}{{ counter }} stay{% plural %}{{ counter }} stays{% endblocktranslate %}{% if price_max %}, {% blocktranslate %}from ${{ price_min }} to ${{ price_max }} per night{% endblocktranslate %}{% endif %}.
+    {% blocktranslate count counter=total_count %}{{ counter }} stay{% plural %}{{ counter }} stays{% endblocktranslate %}{% if price_max %}, {% blocktranslate with low=price_min|money:show high=price_max|money:show %}from {{ low }} to {{ high }} per night{% endblocktranslate %}{% endif %}.
     {% translate "Pick one to use it for your routes and trip cost." %}
   </p>
 
@@ -33,7 +33,7 @@
       </select>
     </div>
     <div class="select-field days-field">
-      <label for="max_price">{% translate "Max price per night (USD)" %}</label>
+      <label for="max_price">{% blocktranslate %}Max price per night ({{ show }}){% endblocktranslate %}</label>
       <input id="max_price" name="max_price" type="number" min="1" step="1" value="{{ max_price|default_if_none:'' }}" placeholder="{% translate "Any" %}" />
     </div>
     {% if room_types|length > 1 %}
@@ -65,7 +65,7 @@
         </p>
       </div>
       <div class="detail-hotel-meta">
-        <p class="hotel-price">${{ stay.price }} <span>{% translate "/ night" %}</span></p>
+        <p class="hotel-price">{{ stay.price|money:show }} <span>{% translate "/ night" %}</span></p>
         {% if stay.rating %}<span class="rating" aria-label="{% blocktranslate with rating=stay.rating %}Rated {{ rating }} out of 5{% endblocktranslate %}">★ {{ stay.rating }}</span>{% endif %}
       </div>
     </article>

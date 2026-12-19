@@ -313,23 +313,26 @@ def home(request):
     if country != ANY and country not in valid_countries:
         country = ANY
     days = td.parse_days(request)
-    max_budget = td.parse_budget_usd(request)
+    max_budget = td.parse_budget_amount(request)
+    show = request.display_currency
+    budget_usd = integration.budget_to_usd(max_budget, show)
     order = request.GET.get("order", "match")
     if order not in RESULT_SORTS:
         order = "match"
     fits = "1" if request.GET.get("fits") == "1" else ""
-    fits_only = bool(fits and max_budget)
+    fits_only = bool(fits and budget_usd)
 
     if order == "match" and not fits_only:
         ranked, match_count = pick_destinations(vibe, budget, season, currency, country)
     else:
         ranked, match_count = pick_with_options(
-            vibe, budget, season, currency, country, days, max_budget, order, fits_only
+            vibe, budget, season, currency, country, days, budget_usd, order, fits_only
         )
     images = td.fetch_all(destination_image, ranked)
     detail_query = td.build_query(
         vibe=vibe, budget=budget, season=season, currency=currency, country=country,
         days=days, max_budget=max_budget, order=order if order != "match" else None, fits=fits,
+        show=show,
     )
     destinations = []
     for destination, image_url in zip(ranked, images):
@@ -339,7 +342,7 @@ def home(request):
         hotel = decorated["recommended_hotel"]
         price = hotel["price"] if hotel else None
         decorated["trip_total"] = integration.trip_total(destination, price, days)
-        decorated["budget_check"] = integration.budget_check(destination, price, days, max_budget)
+        decorated["budget_check"] = integration.budget_check(destination, price, days, budget_usd)
         destinations.append(decorated)
 
     context = {
@@ -360,8 +363,7 @@ def home(request):
         "fits_only": fits_only,
         "min_days": td.MIN_DAYS,
         "max_days": td.MAX_DAYS,
-        "min_budget_usd": td.MIN_BUDGET_USD,
-        "max_budget_usd": td.MAX_BUDGET_USD,
+        "max_budget_amount": td.MAX_BUDGET_AMOUNT,
         "destination_count": len(load_destinations()),
         "all_destinations": sorted(load_destinations(), key=lambda d: d["name"]),
         "compare_query": detail_query,
@@ -443,10 +445,16 @@ def read_preferences(request):
         "currency": currency,
         "country": country,
         "days": td.parse_days(request),
-        "max_budget": td.parse_budget_usd(request),
+        "max_budget": td.parse_budget_amount(request),
+        "show": request.display_currency,
         # Trip start date for the calendar; kept only when it is a real date.
         "start": start.isoformat() if start else "",
     }
+
+
+def budget_usd(prefs):
+    """The typed budget (in the display currency) converted to USD, or None."""
+    return integration.budget_to_usd(prefs.get("max_budget"), prefs.get("show", "USD"))
 
 
 def preference_context(prefs):
@@ -456,8 +464,7 @@ def preference_context(prefs):
         "budget": str(prefs["budget"]),
         "min_days": td.MIN_DAYS,
         "max_days": td.MAX_DAYS,
-        "min_budget_usd": td.MIN_BUDGET_USD,
-        "max_budget_usd": td.MAX_BUDGET_USD,
+        "max_budget_amount": td.MAX_BUDGET_AMOUNT,
         "back_query": td.build_query(**prefs),
     }
 
@@ -499,7 +506,7 @@ def build_plan(request, destination, prefs):
     selected_price = selected["price"] if selected else None
     plan["trip_total"] = integration.trip_total(destination, selected_price, days)
     plan["budget_check"] = integration.budget_check(
-        destination, selected_price, days, prefs["max_budget"]
+        destination, selected_price, days, budget_usd(prefs)
     )
     plan["map_views"], plan["active_map"] = td.build_map_views(
         request, destination, selected, plan["routes"]
@@ -575,7 +582,7 @@ def compare_summary(destination, prefs, image_url):
         "destination": decorated,
         "hotel": hotel,
         "trip_total": integration.trip_total(destination, price, days),
-        "budget_check": integration.budget_check(destination, price, days, prefs["max_budget"]),
+        "budget_check": integration.budget_check(destination, price, days, budget_usd(prefs)),
         "stays_count": count_stays(destination),
         "things_to_do": db_info.get("activity_count"),
         "detail_query": td.build_query(**prefs),
@@ -650,12 +657,19 @@ def destination_stays(request, dest_id):
     if sort not in STAY_SORTS:
         sort = "price"
     prices = [s["price"] for s in stays if s["price"]]
-    max_price = td.parse_int(request.GET.get("max_price"), None, 1, 100000) if request.GET.get("max_price") else None
+    # The price limit is typed in the display currency; listings are in USD.
+    max_price = td.parse_int(request.GET.get("max_price"), None, 1, td.MAX_BUDGET_AMOUNT) if request.GET.get("max_price") else None
+    show = request.display_currency
+
+    def shown_price(stay):
+        """The price exactly as the page shows it, so the filter matches what you see."""
+        price = stay["price"] or 0
+        return price if show == "USD" else integration.from_usd(price, show)
 
     shown = [
         s for s in stays
         if (not room or s["room_type"] == room)
-        and (max_price is None or (s["price"] or 0) <= max_price)
+        and (max_price is None or shown_price(s) <= max_price)
     ]
     shown.sort(key=STAY_SORTS[sort][1])
 

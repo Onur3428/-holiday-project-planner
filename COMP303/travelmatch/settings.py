@@ -17,6 +17,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.locale.LocaleMiddleware",
+    "planner.currency_choice.DisplayCurrencyMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
 ]
@@ -34,6 +35,7 @@ TEMPLATES = [
                 "planner.theme.theme_context",
                 "planner.theme.rates_context",
                 "planner.accounts.account_context",
+                "planner.currency_choice.currency_context",
             ],
         },
     },

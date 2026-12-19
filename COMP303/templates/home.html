@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static i18n %}
+{% load static i18n money %}
 
 {% block title %}{% translate "Travel Advisor — Find your next international destination" %}{% endblock %}
 {% block meta_description %}{% translate "Answer five quick questions about your travel style, budget, season, currency and trip length and get a shortlist of international destinations with a 3-day plan." %}{% endblock %}
@@ -97,8 +97,14 @@
             <input id="days" name="days" type="number" min="{{ min_days }}" max="{{ max_days }}" value="{{ days }}" required />
           </div>
           <div class="select-field days-field">
-            <label for="max_budget">{% translate "Total budget (USD, optional)" %}</label>
-            <input id="max_budget" name="max_budget" type="number" min="{{ min_budget_usd }}" max="{{ max_budget_usd }}" step="1" value="{{ max_budget|default_if_none:'' }}" placeholder="{% translate "e.g. 2000" %}" />
+            <label for="max_budget">{% blocktranslate %}Total budget ({{ show }}, optional){% endblocktranslate %}</label>
+            <input id="max_budget" name="max_budget" type="number" min="1" max="{{ max_budget_amount }}" step="1" value="{{ max_budget|default_if_none:'' }}" placeholder="{% if show == "TRY" %}{% translate "e.g. 80000" %}{% else %}{% translate "e.g. 2000" %}{% endif %}" />
+          </div>
+          <div class="select-field days-field">
+            <label for="show">{% translate "Show prices in" %}</label>
+            <select id="show" name="show">
+              {% for code, symbol in display_currencies %}<option value="{{ code }}" {% if code == show %}selected{% endif %}>{{ symbol }} {{ code }}</option>{% endfor %}
+            </select>
           </div>
           <p class="form-hint">{% translate "Days set your hotel nights. Add a total budget to see which trips fit it (flight, stay and daily spending)." %}</p>
         </div>
@@ -118,12 +124,12 @@
   <p class="eyebrow">{% translate "YOUR SHORTLIST" %}</p>
   <h2 class="section-title" id="results-heading">{% translate "Destinations matched to your profile" %}</h2>
   <p class="section-subtitle">
-    {{ vibe_label }} · {% blocktranslate %}{{ budget_label }} budget{% endblocktranslate %} · {% blocktranslate %}{{ season_label }} travel{% endblocktranslate %} · {% blocktranslate count counter=days %}{{ counter }} day{% plural %}{{ counter }} days{% endblocktranslate %} ·{% if max_budget %} {% blocktranslate %}up to ${{ max_budget }}{% endblocktranslate %} ·{% endif %}
+    {{ vibe_label }} · {% blocktranslate %}{{ budget_label }} budget{% endblocktranslate %} · {% blocktranslate %}{{ season_label }} travel{% endblocktranslate %} · {% blocktranslate count counter=days %}{{ counter }} day{% plural %}{{ counter }} days{% endblocktranslate %} ·{% if max_budget %} {% blocktranslate with amount=max_budget|in_currency:show %}up to {{ amount }}{% endblocktranslate %} ·{% endif %}
     {% if not currency or currency == "any" %}{% translate "any currency" %}{% else %}{{ currency }}{% endif %} ·
     {% if not country or country == "any" %}{% translate "all countries" %}{% else %}{{ country }}{% endif %}
   </p>
   <p class="result-count">
-    {% with shown=destinations|length %}{% blocktranslate %}Showing {{ shown }} of {{ match_count }} matching destinations{% endblocktranslate %}{% endwith %}{% if fits_only %} {% blocktranslate %}within your ${{ max_budget }} budget{% endblocktranslate %}{% endif %}{% if order == "price" %}, {% translate "cheapest trip first" %}{% endif %}.
+    {% with shown=destinations|length %}{% blocktranslate %}Showing {{ shown }} of {{ match_count }} matching destinations{% endblocktranslate %}{% endwith %}{% if fits_only %} {% blocktranslate with amount=max_budget|in_currency:show %}within your {{ amount }} budget{% endblocktranslate %}{% endif %}{% if order == "price" %}, {% translate "cheapest trip first" %}{% endif %}.
   </p>
 
   <form class="result-options" method="get" action="{% url 'home' %}#results">
@@ -139,7 +145,7 @@
       {% for key, label in order_options %}<option value="{{ key }}" {% if key == order %}selected{% endif %}>{{ label }}</option>{% endfor %}
     </select>
     {% if max_budget %}
-      <label class="check"><input type="checkbox" name="fits" value="1" {% if fits %}checked{% endif %} /> {% blocktranslate %}Only trips within my ${{ max_budget }} budget{% endblocktranslate %}</label>
+      <label class="check"><input type="checkbox" name="fits" value="1" {% if fits %}checked{% endif %} /> {% blocktranslate with amount=max_budget|in_currency:show %}Only trips within my {{ amount }} budget{% endblocktranslate %}</label>
     {% else %}
       <span class="form-hint">{% translate "Add a total budget above to filter by budget." %}</span>
     {% endif %}
@@ -191,9 +197,9 @@
         {% endif %}
         {% if destination.budget_check %}
           {% if destination.budget_check.fits %}
-            <span class="tag tag-ok">{% blocktranslate with amount=destination.budget_check.budget_usd %}Fits your ${{ amount }} budget{% endblocktranslate %}{% if not destination.budget_check.includes_flight %} {% translate "(excl. flight)" %}{% endif %}</span>
+            <span class="tag tag-ok">{% blocktranslate with amount=max_budget|in_currency:show %}Fits your {{ amount }} budget{% endblocktranslate %}{% if not destination.budget_check.includes_flight %} {% translate "(excl. flight)" %}{% endif %}</span>
           {% else %}
-            <span class="tag tag-over">{% blocktranslate with amount=destination.budget_check.difference_usd %}${{ amount }} over budget{% endblocktranslate %}{% if not destination.budget_check.includes_flight %} {% translate "(excl. flight)" %}{% endif %}</span>
+            <span class="tag tag-over">{% blocktranslate with amount=destination.budget_check.difference_usd|money:show %}{{ amount }} over budget{% endblocktranslate %}{% if not destination.budget_check.includes_flight %} {% translate "(excl. flight)" %}{% endif %}</span>
           {% endif %}
         {% endif %}
         {% if destination.dates and destination.dates.range %}
@@ -210,7 +216,7 @@
           <span class="info-label">{% translate "STAYS FROM" %}</span>
           <strong>
             {% if destination.cheapest_hotel %}
-              {% blocktranslate with price=destination.cheapest_hotel.price %}${{ price }}/night{% endblocktranslate %}
+              {% blocktranslate with price=destination.cheapest_hotel.price|money:show %}{{ price }}/night{% endblocktranslate %}
             {% else %}
               {% translate "Varies" %}
             {% endif %}
@@ -219,7 +225,7 @@
         <div>
           <span class="info-label">{% blocktranslate count counter=days %}TRIP TOTAL · {{ counter }} DAY{% plural %}TRIP TOTAL · {{ counter }} DAYS{% endblocktranslate %}</span>
           <strong>
-            {% if destination.trip_total %}≈ ${{ destination.trip_total.total_usd }}{% if not destination.trip_total.includes_flight %}<span class="stat-note"> {% translate "+ flight" %}</span>{% endif %}{% else %}—{% endif %}
+            {% if destination.trip_total %}≈ {{ destination.trip_total.total_usd|money:show }}{% if not destination.trip_total.includes_flight %}<span class="stat-note"> {% translate "+ flight" %}</span>{% endif %}{% else %}—{% endif %}
           </strong>
         </div>
       </div>
@@ -263,7 +269,7 @@
   {% else %}
   <div class="empty-state">
     <h3>{% translate "No destinations match those filters" %}</h3>
-    <p>{% if fits_only %}{% blocktranslate %}No trip fits your ${{ max_budget }} budget for {{ days }} days. Try fewer days, a higher budget, or untick “Only trips within my budget”.{% endblocktranslate %}{% else %}{% translate "Your combination is quite specific. Try one of these:" %}{% endif %}</p>
+    <p>{% if fits_only %}{% blocktranslate with amount=max_budget|in_currency:show %}No trip fits your {{ amount }} budget for {{ days }} days. Try fewer days, a higher budget, or untick “Only trips within my budget”.{% endblocktranslate %}{% else %}{% translate "Your combination is quite specific. Try one of these:" %}{% endif %}</p>
     <ul class="empty-tips">
       <li>{% blocktranslate %}Set currency to <strong>Any currency</strong>{% endblocktranslate %}</li>
       <li>{% blocktranslate %}Set country to <strong>All countries</strong>{% endblocktranslate %}</li>

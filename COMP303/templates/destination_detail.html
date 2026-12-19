@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static i18n %}
+{% load static i18n money %}
 
 {% block title %}{{ destination.name }} — Travel Advisor{% endblock %}
 {% block meta_description %}{{ destination.summary }}{% endblock %}
@@ -104,7 +104,7 @@
         </div>
         <div class="detail-hotel-meta">
           <p class="hotel-price">
-            {% if hotel.price %}${{ hotel.price }} <span>{% translate "/ night" %}</span>{% else %}{% translate "Rate varies" %}{% endif %}
+            {% if hotel.price %}{{ hotel.price|money:show }} <span>{% translate "/ night" %}</span>{% else %}{% translate "Rate varies" %}{% endif %}
           </p>
           {% if hotel.rating %}
             <span class="rating" aria-label="{% blocktranslate with rating=hotel.rating %}Rated {{ rating }} out of 5{% endblocktranslate %}">★ {{ hotel.rating }}</span>
@@ -138,8 +138,8 @@
         <input id="days" name="days" type="number" min="{{ min_days }}" max="{{ max_days }}" value="{{ days }}" required />
       </div>
       <div class="select-field days-field">
-        <label for="max_budget">{% translate "Total budget (USD, optional)" %}</label>
-        <input id="max_budget" name="max_budget" type="number" min="{{ min_budget_usd }}" max="{{ max_budget_usd }}" step="1" value="{{ max_budget|default_if_none:'' }}" placeholder="{% translate "e.g. 2000" %}" />
+        <label for="max_budget">{% blocktranslate %}Total budget ({{ show }}, optional){% endblocktranslate %}</label>
+        <input id="max_budget" name="max_budget" type="number" min="1" max="{{ max_budget_amount }}" step="1" value="{{ max_budget|default_if_none:'' }}" placeholder="{% if show == "TRY" %}{% translate "e.g. 80000" %}{% else %}{% translate "e.g. 2000" %}{% endif %}" />
       </div>
       <div class="select-field days-field">
         <label for="start">{% translate "Start date" %}</label>
@@ -150,7 +150,7 @@
         <label for="hotel">{% translate "Hotel" %}</label>
         <select id="hotel" name="hotel">
           {% for hotel in destination.hotels %}
-          <option value="{{ hotel.index }}" {% if hotel.is_selected %}selected{% endif %}>{{ hotel.name }} — {% blocktranslate with price=hotel.price %}${{ price }}/night{% endblocktranslate %}</option>
+          <option value="{{ hotel.index }}" {% if hotel.is_selected %}selected{% endif %}>{{ hotel.name }} — {% blocktranslate with price=hotel.price|money:show %}{{ price }}/night{% endblocktranslate %}</option>
           {% endfor %}
         </select>
       </div>
@@ -161,9 +161,9 @@
     <div class="detail-info-grid cost-grid">
       <section class="info-panel">
         <p class="info-label">{% blocktranslate count counter=cost.nights %}STAY · {{ counter }} NIGHT{% plural %}STAY · {{ counter }} NIGHTS{% endblocktranslate %}</p>
-        <p class="info-value">{{ cost.hotel_total_display }}</p>
-        <p class="info-detail">{{ cost.hotel_name }} · ${{ cost.hotel_price }} × {% blocktranslate count counter=cost.nights %}{{ counter }} night{% plural %}{{ counter }} nights{% endblocktranslate %}</p>
-        <p class="info-note">{% translate "Hotel prices are shown in USD." %}</p>
+        <p class="info-value">{{ cost.hotel_total|money:show }}</p>
+        <p class="info-detail">{{ cost.hotel_name }} · {{ cost.hotel_price|money:show }} × {% blocktranslate count counter=cost.nights %}{{ counter }} night{% plural %}{{ counter }} nights{% endblocktranslate %}</p>
+        <p class="info-note">{% blocktranslate %}Prices are shown in {{ show }}.{% endblocktranslate %}</p>
       </section>
       <section class="info-panel">
         <p class="info-label">{% blocktranslate count counter=cost.days %}DAILY SPENDING · {{ counter }} DAY{% plural %}DAILY SPENDING · {{ counter }} DAYS{% endblocktranslate %}</p>
@@ -174,15 +174,15 @@
       <section class="info-panel total-panel">
         <p class="info-label">{% translate "ESTIMATED TRIP TOTAL" %}</p>
         {% if trip_total %}
-          <p class="info-value">≈ ${{ trip_total.total_usd }}</p>
+          <p class="info-value">≈ {{ trip_total.total_usd|money:show }}</p>
           <p class="info-detail">
-            {% if trip_total.includes_flight %}{% blocktranslate with flight=trip_total.flight_usd spend=trip_total.daily_spend_usd %}Flight ${{ flight }} + stay + about ${{ spend }}/day spending{% endblocktranslate %}{% else %}{% blocktranslate with spend=trip_total.daily_spend_usd %}Stay + about ${{ spend }}/day spending{% endblocktranslate %}{% endif %}
+            {% if trip_total.includes_flight %}{% blocktranslate with flight=trip_total.flight_usd|money:show spend=trip_total.daily_spend_usd|money:show %}Flight {{ flight }} + stay + about {{ spend }}/day spending{% endblocktranslate %}{% else %}{% blocktranslate with spend=trip_total.daily_spend_usd|money:show %}Stay + about {{ spend }}/day spending{% endblocktranslate %}{% endif %}
           </p>
           {% if budget_check %}
             {% if budget_check.fits %}
-              <p class="budget-status is-ok">{% if budget_check.includes_flight %}{% blocktranslate with budget=budget_check.budget_usd spare=budget_check.difference_usd %}Fits your ${{ budget }} budget (${{ spare }} to spare){% endblocktranslate %}{% else %}{% blocktranslate with budget=budget_check.budget_usd spare=budget_check.difference_usd %}Fits your ${{ budget }} budget (${{ spare }} to spare, before the flight){% endblocktranslate %}{% endif %}</p>
+              <p class="budget-status is-ok">{% if budget_check.includes_flight %}{% blocktranslate with budget=max_budget|in_currency:show spare=budget_check.difference_usd|money:show %}Fits your {{ budget }} budget ({{ spare }} to spare){% endblocktranslate %}{% else %}{% blocktranslate with budget=max_budget|in_currency:show spare=budget_check.difference_usd|money:show %}Fits your {{ budget }} budget ({{ spare }} to spare, before the flight){% endblocktranslate %}{% endif %}</p>
             {% else %}
-              <p class="budget-status is-over">{% if budget_check.includes_flight %}{% blocktranslate with budget=budget_check.budget_usd over=budget_check.difference_usd %}${{ over }} over your ${{ budget }} budget. Try fewer days or a cheaper stay.{% endblocktranslate %}{% else %}{% blocktranslate with budget=budget_check.budget_usd over=budget_check.difference_usd %}${{ over }} over your ${{ budget }} budget even before the flight. Try fewer days or a cheaper stay.{% endblocktranslate %}{% endif %}</p>
+              <p class="budget-status is-over">{% if budget_check.includes_flight %}{% blocktranslate with budget=max_budget|in_currency:show over=budget_check.difference_usd|money:show %}{{ over }} over your {{ budget }} budget. Try fewer days or a cheaper stay.{% endblocktranslate %}{% else %}{% blocktranslate with budget=max_budget|in_currency:show over=budget_check.difference_usd|money:show %}{{ over }} over your {{ budget }} budget even before the flight. Try fewer days or a cheaper stay.{% endblocktranslate %}{% endif %}</p>
             {% endif %}
           {% endif %}
           <p class="info-note">
@@ -271,12 +271,12 @@
     <div class="detail-info-grid">
       <section class="info-panel">
         <p class="info-label">{% translate "AVERAGE FLIGHT" %}</p>
-        <p class="info-value">${{ db.flight_cost_usd }}</p>
+        <p class="info-value">{{ db.flight_cost_usd|money:show }}</p>
         <p class="info-detail">{% blocktranslate with city=db.city %}Typical flight price to {{ city }}{% endblocktranslate %}</p>
       </section>
       <section class="info-panel">
         <p class="info-label">{% translate "TYPICAL STAY" %}</p>
-        <p class="info-value">${{ db.median_hotel_usd }} {% translate "/ night" %}</p>
+        <p class="info-value">{{ db.median_hotel_usd|money:show }} {% translate "/ night" %}</p>
         <p class="info-detail">{% blocktranslate with count=db.listing_count %}Median of {{ count }} Airbnb listings{% endblocktranslate %}</p>
         <p class="info-note">{% blocktranslate with code=db.currency_code %}Original prices in {{ code }}.{% endblocktranslate %} {% include "partials/rates_note.html" %}</p>
       </section>
