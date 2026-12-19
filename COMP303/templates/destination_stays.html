@@ -22,6 +22,7 @@
     <input type="hidden" name="country" value="{{ country }}" />
     <input type="hidden" name="days" value="{{ days }}" />
     {% if max_budget %}<input type="hidden" name="max_budget" value="{{ max_budget }}" />{% endif %}
+    {% include "partials/result_option_inputs.html" %}
     <div class="select-field">
       <label for="sort">Sort</label>
       <select id="sort" name="sort">

@@ -140,6 +140,7 @@
       <input type="hidden" name="currency" value="{{ currency }}" />
       <input type="hidden" name="country" value="{{ country }}" />
       {% if stay_id %}<input type="hidden" name="stay" value="{{ stay_id }}" />{% endif %}
+      {% include "partials/result_option_inputs.html" %}
       <div class="select-field days-field">
         <label for="days">Number of days</label>
         <input id="days" name="days" type="number" min="{{ min_days }}" max="{{ max_days }}" value="{{ days }}" required />

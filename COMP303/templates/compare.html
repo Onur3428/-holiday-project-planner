@@ -17,6 +17,7 @@
     <input type="hidden" name="currency" value="{{ currency }}" />
     <input type="hidden" name="country" value="{{ country }}" />
     {% if max_budget %}<input type="hidden" name="max_budget" value="{{ max_budget }}" />{% endif %}
+    {% include "partials/result_option_inputs.html" %}
     <div class="select-field">
       <label for="a">First city</label>
       <select id="a" name="a">{% for d in all_destinations %}<option value="{{ d.id }}" {% if d.id == a %}selected{% endif %}>{{ d.name }}</option>{% endfor %}</select>

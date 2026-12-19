@@ -1190,3 +1190,17 @@ button:focus-visible {
 :root[data-theme="dark"] .compare-row, :root[data-theme="dark"] .compare-row > div + div { border-color: rgba(148, 163, 184, 0.16); }
 :root[data-theme="dark"] .compare-label { background-color: #1e293b; }
 :root[data-theme="dark"] .compare-page .muted { color: #94a3b8; }
+
+/* === Result options (sort, budget filter) === */
+.result-options { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: -8px 0 22px; font-size: 13px; }
+.result-options label { font-weight: 700; color: var(--muted); }
+.result-options select { height: 36px; padding: 0 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); color: var(--ink); font: inherit; }
+.result-options .check { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ink); }
+.result-options .btn { height: 36px; }
+.result-options .form-hint { flex: 0 1 auto; margin: 0; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .result-options select { background-color: #1e293b; border-color: rgba(148, 163, 184, 0.25); color: #f8fafc; }
+  :root:not([data-theme="light"]) .result-options .check { color: #e2e8f0; }
+}
+:root[data-theme="dark"] .result-options select { background-color: #1e293b; border-color: rgba(148, 163, 184, 0.25); color: #f8fafc; }
+:root[data-theme="dark"] .result-options .check { color: #e2e8f0; }

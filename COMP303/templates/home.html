@@ -111,6 +111,7 @@
         </div>
       </fieldset>
 
+      {% include "partials/result_option_inputs.html" %}
       <div class="quiz-actions">
         <button class="btn btn-teal generate-btn" type="submit">Generate My Trip Plan <span aria-hidden="true">→</span></button>
         <a class="quiz-reset" href="{% url 'home' %}#quiz">Reset</a>
@@ -129,8 +130,29 @@
     {% if not country or country == "any" %}all countries{% else %}{{ country }}{% endif %}
   </p>
   <p class="result-count">
-    Showing {{ destinations|length }} of {{ match_count }} matching destinations.
+    Showing {{ destinations|length }} of {{ match_count }} matching destinations{% if fits_only %} within your ${{ max_budget }} budget{% endif %}{% if order == "price" %}, cheapest trip first{% endif %}.
   </p>
+
+  <form class="result-options" method="get" action="{% url 'home' %}#results">
+    <input type="hidden" name="vibe" value="{{ vibe }}" />
+    <input type="hidden" name="budget" value="{{ budget }}" />
+    <input type="hidden" name="season" value="{{ season }}" />
+    <input type="hidden" name="currency" value="{{ currency }}" />
+    <input type="hidden" name="country" value="{{ country }}" />
+    <input type="hidden" name="days" value="{{ days }}" />
+    {% if max_budget %}<input type="hidden" name="max_budget" value="{{ max_budget }}" />{% endif %}
+    <label for="order">Sort by</label>
+    <select id="order" name="order">
+      {% for key, label in order_options %}<option value="{{ key }}" {% if key == order %}selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select>
+    {% if max_budget %}
+      <label class="check"><input type="checkbox" name="fits" value="1" {% if fits %}checked{% endif %} /> Only trips within my ${{ max_budget }} budget</label>
+    {% else %}
+      <span class="form-hint">Add a total budget above to filter by budget.</span>
+    {% endif %}
+    <button class="btn btn-teal" type="submit">Apply</button>
+    {% if order == "price" %}<span class="form-hint">Trips marked "+ flight" are compared without the flight.</span>{% endif %}
+  </form>
 
   {% if destinations %}
   <div class="destination-grid">
@@ -228,6 +250,7 @@
     <input type="hidden" name="country" value="{{ country }}" />
     <input type="hidden" name="days" value="{{ days }}" />
     {% if max_budget %}<input type="hidden" name="max_budget" value="{{ max_budget }}" />{% endif %}
+    {% include "partials/result_option_inputs.html" %}
     <p class="compare-title">⚖️ Compare two cities side by side</p>
     <div class="select-field">
       <label for="compare-a">First city</label>
@@ -247,7 +270,7 @@
   {% else %}
   <div class="empty-state">
     <h3>No destinations match those filters</h3>
-    <p>Your combination is quite specific. Try one of these:</p>
+    <p>{% if fits_only %}No trip fits your ${{ max_budget }} budget for {{ days }} days. Try fewer days, a higher budget, or untick "Only trips within my budget".{% else %}Your combination is quite specific. Try one of these:{% endif %}</p>
     <ul class="empty-tips">
       <li>Set currency to <strong>Any currency</strong></li>
       <li>Set country to <strong>All countries</strong></li>

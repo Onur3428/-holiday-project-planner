@@ -156,6 +156,41 @@ def pick_destinations(vibe, budget, season, currency, country):
     return ranked[:MAX_RESULTS], len(matches)
 
 
+RESULT_SORTS = {"match": "Best match", "price": "Cheapest trip"}
+
+
+def pick_with_options(vibe, budget, season, currency, country, days, max_budget, order, fits_only):
+    """Like pick_destinations, plus "only within my budget" and "cheapest first".
+
+    The order starts from the same ranking as pick_destinations (score, then
+    base_score); the options only filter or re-sort that list.
+    """
+    matches = filter_destinations(load_destinations(), currency, country)
+    ranked = sorted(
+        matches,
+        key=lambda item: (
+            score_destination(item, vibe, budget, season),
+            item.get("base_score", 0),
+        ),
+        reverse=True,
+    )
+    estimated = []
+    for item in ranked:
+        hotel = td.prepare_hotels(item, budget)[1]
+        price = hotel["price"] if hotel else None
+        total = integration.trip_total(item, price, days)
+        check = integration.budget_check(item, price, days, max_budget)
+        if fits_only and not (check and check["fits"]):
+            continue
+        estimated.append((item, total["total_usd"] if total else None))
+
+    if order == "price":
+        # Stable sort: equal totals keep their match order; unknown totals last.
+        estimated.sort(key=lambda pair: (pair[1] is None, pair[1] or 0))
+    chosen = [item for item, _ in estimated]
+    return chosen[:MAX_RESULTS], len(chosen)
+
+
 def decorate_destination(destination, vibe, budget, season, days=td.DEFAULT_DAYS, image_url=None):
     """Add presentation-ready values that templates can render directly."""
     score = score_destination(destination, vibe, budget, season)
@@ -226,12 +261,22 @@ def home(request):
         country = ANY
     days = td.parse_days(request)
     max_budget = td.parse_budget_usd(request)
+    order = request.GET.get("order", "match")
+    if order not in RESULT_SORTS:
+        order = "match"
+    fits = "1" if request.GET.get("fits") == "1" else ""
+    fits_only = bool(fits and max_budget)
 
-    ranked, match_count = pick_destinations(vibe, budget, season, currency, country)
+    if order == "match" and not fits_only:
+        ranked, match_count = pick_destinations(vibe, budget, season, currency, country)
+    else:
+        ranked, match_count = pick_with_options(
+            vibe, budget, season, currency, country, days, max_budget, order, fits_only
+        )
     images = td.fetch_all(destination_image, ranked)
     detail_query = td.build_query(
         vibe=vibe, budget=budget, season=season, currency=currency, country=country,
-        days=days, max_budget=max_budget,
+        days=days, max_budget=max_budget, order=order if order != "match" else None, fits=fits,
     )
     destinations = []
     for destination, image_url in zip(ranked, images):
@@ -255,16 +300,17 @@ def home(request):
         "country": country,
         "days": days,
         "max_budget": max_budget,
+        "order": order,
+        "order_options": RESULT_SORTS.items(),
+        "fits": fits,
+        "fits_only": fits_only,
         "min_days": td.MIN_DAYS,
         "max_days": td.MAX_DAYS,
         "min_budget_usd": td.MIN_BUDGET_USD,
         "max_budget_usd": td.MAX_BUDGET_USD,
         "destination_count": len(load_destinations()),
         "all_destinations": sorted(load_destinations(), key=lambda d: d["name"]),
-        "compare_query": td.build_query(
-            vibe=vibe, budget=budget, season=season, currency=currency, country=country,
-            days=days, max_budget=max_budget,
-        ),
+        "compare_query": detail_query,
         "match_count": match_count,
         "budget_label": BUDGET_LABELS[budget],
         "season_label": SEASON_LABELS[season],
@@ -333,7 +379,10 @@ def read_preferences(request):
         country = ANY
 
     start = calendar_export.parse_start(request.GET.get("start"))
+    order = request.GET.get("order")
     return {
+        "order": order if order in RESULT_SORTS and order != "match" else "",
+        "fits": "1" if request.GET.get("fits") == "1" else "",
         "vibe": vibe,
         "budget": budget,
         "season": season,
