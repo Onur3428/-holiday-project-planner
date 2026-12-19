@@ -925,3 +925,6 @@ button:focus-visible {
   /* The teal headline line was too dark to read on the dark background. */
   :root .hero-title span { color: #2dd4bf; }
 }
+
+/* Jumping to #plan must not hide the section heading under the sticky header. */
+.detail-section { scroll-margin-top: 96px; }
