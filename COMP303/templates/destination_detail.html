@@ -251,6 +251,16 @@
     {% endif %}
   </section>
 
+  <section class="detail-section" id="packing">
+    <h2 class="section-title">🧳 {% translate "Packing &amp; Weather Tips" %}</h2>
+    <p class="section-subtitle">{% blocktranslate with season=destination.season_label city=destination.city count counter=days %}For a {{ counter }}-day {{ season }} trip to {{ city }}.{% plural %}For a {{ counter }}-day {{ season }} trip to {{ city }}.{% endblocktranslate %}</p>
+    <ul class="packing-list">
+      {% for tip in packing_tips %}
+      <li><span class="packing-icon" aria-hidden="true">{{ tip.icon }}</span> {{ tip.text }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+
   <section class="detail-section share-box" id="share">
     <h2 class="section-title">🔗 {% translate "Share this trip" %}</h2>
     <p class="section-subtitle">{% translate "Anyone with this link sees the same plan: city, stay, days, dates and currency. No account needed." %}</p>

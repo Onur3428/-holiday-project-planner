@@ -33,3 +33,6 @@ tr.day-start td { border-top: 2px solid #cfd8dc; }
   .sheet { max-width: none; margin: 0; padding: 0; box-shadow: none; }
   tr { break-inside: avoid; }
 }
+.packing { columns: 2; column-gap: 24px; padding-left: 0; list-style: none; }
+.packing li { margin-bottom: 4px; break-inside: avoid; }
+@media (max-width: 700px) { .packing { columns: 1; } }

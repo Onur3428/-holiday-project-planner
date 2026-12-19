@@ -70,6 +70,13 @@
     </section>
 
     <section>
+      <h2>{% translate "Packing list" %}</h2>
+      <ul class="packing">
+        {% for tip in packing_tips %}<li>☐ {{ tip.icon }} {{ tip.text }}</li>{% endfor %}
+      </ul>
+    </section>
+
+    <section>
       <h2>{% translate "Routes" %}</h2>
       <ol class="routes">
         {% for day in routes %}

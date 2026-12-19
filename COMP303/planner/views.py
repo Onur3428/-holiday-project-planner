@@ -11,7 +11,7 @@ from django.http import Http404, HttpResponse
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy, gettext_noop
 
-from . import calendar_export, integration, live_data
+from . import calendar_export, integration, live_data, packing
 from . import trip_details as td
 
 VIBE_LABELS = {
@@ -522,6 +522,7 @@ def build_plan(request, destination, prefs):
         hotel=plan["selected_hotel"]["index"] if plan["selected_hotel"] else None,
     )
     plan["share"] = build_share(request, destination, plan["calendar_query"])
+    plan["packing_tips"] = packing.build_tips(decorated, days, prefs["vibe"])
     plan["stay_id"] = stay["stay_id"] if stay else None
     plan["stays_count"] = count_stays(destination)
     return decorated, plan
