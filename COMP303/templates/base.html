@@ -24,10 +24,12 @@
 
   <header class="site-header">
     <div class="container nav-inner">
-      <a class="brand" href="{% url 'home' %}" aria-label="{% translate "Travel Advisor home" %}">
-        <span class="brand-mark">TA</span>
-        <span class="brand-name">Travel Advisor</span>
-      </a>
+     <a class="brand" href="{% url 'home' %}"
+        aria-label="Travel Advisor home">
+        <img src="{% static 'images/logo.png' %}"
+             alt="Travel Advisor"
+             class="brand-logo">
+     </a>
       <nav class="nav-links" aria-label="{% translate "Main navigation" %}">
         <a href="{% url 'home' %}" class="{% block home_active %}{% endblock %}" {% block home_aria %}{% endblock %}>{% translate "Home" %}</a>
         <a href="{% url 'about' %}#how-it-works" class="{% block how_it_works_active %}{% endblock %}" {% block how_it_works_aria %}{% endblock %}>{% translate "How It Works" %}</a>
