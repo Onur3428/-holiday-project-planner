@@ -1,8 +1,12 @@
 import json
 
-
-# fake data
-
+# Sample data for testing, shaped like the rows in travel_planner.db.
+# "hotel_per_night" is not a database column: later, load_destinations()
+# will work it out from the hotels table (the median price per city).
+# "avg_daily_spend" is the new column the database will get; the numbers
+# here are placeholders until the real (AI-generated, checked) values exist.
+# All prices are in euros. Istanbul and Tokyo hotel prices are rough
+# guesses until the database currency is fixed.
 DESTINATIONS = [
     {"city": "Amsterdam", "country": "The Netherlands", "climate": "Temperate",
      "primary_vibe": "Cultural", "avg_flight_cost": 450, "hotel_per_night": 226,
@@ -21,18 +25,24 @@ DESTINATIONS = [
      "avg_daily_spend": 80},
 ]
 
-# Algorithm logic
 
+# Scoring settings
 CLIMATE_WEIGHT = 3
 STYLE_WEIGHT = 2
 MAX_RESULT = 3
 
-ALLOWED_CLIMATES = {"Temperate", "Mediterranean"}
+# Allowed answers: must match the words in the database exactly.
+ALLOWED_CLIMATES = {"Temperate", "Mediterranean", "Tropical", "Subtropical", "Continental"}
 ALLOWED_STYLES = {"Cultural", "Adventure"}
 MAX_DAYS = 60
 
+# Cost settings
+# Fallback daily spend (food, local transport, entry tickets) in euros,
+# used only when a destination has no "avg_daily_spend" value.
 DEFAULT_DAILY_SPEND = 60
 
+
+# Input checks
 
 def is_number(value):
     """Check whether value is an int or float (True/False don't count)."""
@@ -73,110 +83,126 @@ def validate_answers(answers):
     return None
 
 
-
+# Algorithm logic
 
 def flight_cost(dest):
-    """
-    Return the flight cost for the destination.
+    """Return the flight cost for the destination.
+
     TODO: waiting to hear whether avg_flight_cost is one-way or return.
     If it is one-way, this should be doubled.
     """
     return dest["avg_flight_cost"]
 
-def hotel_cost(answers,dest):
+
+def hotel_cost(answers, dest):
     """Return the hotel cost for the whole trip.
 
-       A trip of N days has N - 1 nights (a 7-day trip is 6 nights).
-       max() stops a 1-day trip from giving a negative number of nights.
-       """
-    night = max(answers["days"] - 1, 0)
-    return dest["hotel_per_night"] * night
+    A trip of N days has N - 1 nights (a 7-day trip is 6 nights).
+    max() stops a 1-day trip from giving a negative number of nights.
+    """
+    nights = max(answers["days"] - 1, 0)
+    return dest["hotel_per_night"] * nights
 
-def daily_spending_cost(answers,dest):
+
+def daily_spending_cost(answers, dest):
     """Return the spending on food, transport and tickets for the trip.
 
-       Uses the city's own "avg_daily_spend". If the destination doesn't
-       have one (for example, the column isn't in the database yet), it
-       falls back to DEFAULT_DAILY_SPEND instead of crashing.
-       """
-    per_day = dest.get("avg_daily_spend",DEFAULT_DAILY_SPEND)
+    Uses the city's own "avg_daily_spend". If the destination doesn't
+    have one (for example, the column isn't in the database yet), it
+    falls back to DEFAULT_DAILY_SPEND instead of crashing.
+    """
+    per_day = dest.get("avg_daily_spend", DEFAULT_DAILY_SPEND)
     return per_day * answers["days"]
 
-def calculate_cost(answers,dest):
-    """Calculates the total cost of the vacation"""
+
+def calculate_cost(answers, dest):
+    """Return the total estimated cost of the trip: flight + hotel + daily spending."""
     return (
         flight_cost(dest)
-        + hotel_cost(answers,dest)
+        + hotel_cost(answers, dest)
         + daily_spending_cost(answers, dest)
     )
 
 
 def is_within_budget(answers, dest):
-    """Finds if the total cost is within the user budget of vacation"""
-    total_expenses = calculate_cost(answers,dest)
-    return total_expenses <= answers["budget"]
+    """Check whether the total trip cost fits within the user's budget."""
+    return calculate_cost(answers, dest) <= answers["budget"]
 
 
-
-def climate_points(answers,dest):
-    """Returns a score of climate based on user answer"""
+def climate_points(answers, dest):
+    """Return CLIMATE_WEIGHT if the climate matches the user's answer, else 0."""
     if dest["climate"] == answers["climate"]:
         return CLIMATE_WEIGHT
     else:
         return 0
 
-def style_points(answers,dest):
-    """returns a score of style based on user answer"""
+
+def style_points(answers, dest):
+    """Return STYLE_WEIGHT if the vibe matches the user's style answer, else 0."""
     if dest["primary_vibe"] == answers["style"]:
         return STYLE_WEIGHT
     else:
         return 0
 
 
-def score_one_destination(answers,dest):
-    """Returns None if cost is not within budget else it returns the total points of the destination"""
-    if not is_within_budget(answers,dest):
+def score_one_destination(answers, dest):
+    """Return None if the trip is over budget, otherwise its match score."""
+    if not is_within_budget(answers, dest):
         return None
     else:
         return climate_points(answers, dest) + style_points(answers, dest)
 
 
-def match_destinations(answers,destinations):
-    """Gives a list of suitable destinations"""
+def match_destinations(answers, destinations):
+    """Return up to MAX_RESULT (score, destination) pairs, highest score first.
 
+    Destinations over budget are left out.
+    """
     scored = []
 
     for dest in destinations:
-        score = score_one_destination(answers,dest)
+        score = score_one_destination(answers, dest)
         if score is not None:
             scored.append((score, dest))
     scored.sort(key=lambda pair: pair[0], reverse=True)
     return scored[:MAX_RESULT]
 
 
-
-def build_option(answers, dest,score):
-    """Make destination list organized"""
+def build_option(answers, dest, score):
+    """Turn one destination into one result dictionary."""
     return {
         "destination": dest["city"],
-        "estimated_cost": calculate_cost(answers,dest),
+        "country": dest["country"],
+        "estimated_cost": calculate_cost(answers, dest),
+        "cost_breakdown": {
+            "flight": flight_cost(dest),
+            "hotel": hotel_cost(answers, dest),
+            "daily_spending": daily_spending_cost(answers, dest),
+        },
         "is_match": score > 0,
-        "itinerary": "coming soon"
+        "itinerary": "coming soon",
     }
 
 
-
-def create_plan(answers,destinations):
+def create_plan(answers, destinations):
     """
-    This function returns a list of destinations that fits the users budget and most suitable for the user
-
-
+    Return the destinations that fit the user's budget, best match first.
 
     Args:
-        answers: data which contains the answers of the user, type of dictionary, it must contain int "budget",
-        a string "style", a string "climate" and a int "days"
-        destinations: data which contains the destinations, type of list, it must contain a string "name"(name
-        of the place),a string "style", a string "climate" and a int "cost_per_day"
+        answers: the user's answers (dict) with these keys:
+            "budget": total budget in euros (number)
+            "days": length of the trip, at least 1 (int)
+            "climate": "Temperate" or "Mediterranean" (str)
+            "style": "Cultural" or "Adventure" (str)
+        destinations: a list of dicts. Each one needs:
+            "city": the city's name (str)
+            "country": the country's name (str)
+            "climate": same values as answers["climate"] (str)
+            "primary_vibe": same values as answers["style"] (str)
+            "avg_flight_cost": flight price in euros (number)
+            "hotel_per_night": typical hotel price in euros (number)
+            "avg_daily_spend": optional, daily spending in euros (number);
+                DEFAULT_DAILY_SPEND is used if it's missing
 
     Returns:
         A dictionary in one of two shapes.
@@ -185,29 +211,46 @@ def create_plan(answers,destinations):
             {"options": [...]}
             A list of up to MAX_RESULT options, best match first.
             Each option is a dictionary with:
-                "destination": the destination's name (str)
-                "estimated_cost": cost_per_day * days (number)
+                "destination": the city's name (str)
+                "country": the country's name (str)
+                "estimated_cost": flight + hotel + daily spending (number)
+                "cost_breakdown": a dict with "flight", "hotel" and
+                    "daily_spending" (numbers)
                 "is_match": True if it matches at least one answer,
-                            False if it's only a budget backup (bool)
+                    False if it's only a budget backup (bool)
                 "itinerary": always "coming soon" for now (str)
+
+        If the answers are invalid (see validate_answers):
+            {"error": "<what is wrong>"}
 
         If no destination fits the budget:
             {"error": "No destinations fit this budget"}
-
     """
-    top = match_destinations(answers,destinations)
+    error = validate_answers(answers)
+    if error:
+        return {"error": error}
+
+    top = match_destinations(answers, destinations)
     if not top:
         return {"error": "No destinations fit this budget"}
 
     options = []
 
-    for score,dest in top:
-     options.append(build_option(answers,dest,score))
+    for score, dest in top:
+        options.append(build_option(answers, dest, score))
 
     return {"options": options}
 
 
-
 if __name__ == "__main__":
-    test_answers = {"budget": 2000, "style": "Adventure", "climate": "Temperate", "days": 7}
-    print(json.dumps(create_plan(test_answers,DESTINATIONS), indent=2))
+    test_answers = {"budget": 2000, "style": "Cultural", "climate": "Mediterranean", "days": 7}
+
+    print("--- With sample data ---")
+    print(json.dumps(create_plan(test_answers, DESTINATIONS), indent=2))
+
+    # Same answers, but with the real database.
+    from data import load_destinations
+
+    print("--- With the database ---")
+    real_destinations = load_destinations("travel_planner.db")
+    print(json.dumps(create_plan(test_answers, real_destinations), indent=2))
