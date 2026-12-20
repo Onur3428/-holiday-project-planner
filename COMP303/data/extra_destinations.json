@@ -1,0 +1,1003 @@
+{
+  "_note": "Extra curated destinations added to destinations.json at load time. Sights in the itineraries are real places; weather is typical for the period and prices (stays and daily budgets) are estimates in USD / local currency. Stays are described by type and area, not as specific hotels. Please review and adjust.",
+  "destinations": [
+    {
+      "id": "prague",
+      "city": "Prague",
+      "country": "Czech Republic",
+      "name": "Prague, Czech Republic",
+      "region": "Bohemia, Czech Republic",
+      "descriptor": "Castles · Old Town · Beer Gardens",
+      "vibes": [
+        "cultural",
+        "romantic",
+        "nightlife"
+      ],
+      "related_vibes": [
+        "food"
+      ],
+      "best_seasons": [
+        "spring",
+        "autumn"
+      ],
+      "budget_fit": [
+        1,
+        2
+      ],
+      "base_score": 90,
+      "date_windows": {
+        "spring": {
+          "range": "May 10 – May 17",
+          "note": "7 days · Blossoms on Petřín Hill",
+          "weather": "Mild 18°C days",
+          "reason": "Pleasant walking weather · 8.7/10 experience score",
+          "context": "blossoms on Petřín Hill, mild 18°C days, long evenings"
+        },
+        "summer": {
+          "range": "Jul 05 – Jul 12",
+          "note": "7 days · Riverside summer",
+          "weather": "Warm 25°C days",
+          "reason": "Busiest months · 8.0/10 experience score",
+          "context": "beer gardens and river terraces, warm 25°C days, big crowds"
+        },
+        "autumn": {
+          "range": "Sep 20 – Sep 27",
+          "note": "7 days · Golden city",
+          "weather": "Crisp 16°C days",
+          "reason": "Fewer crowds · 8.6/10 experience score",
+          "context": "golden trees, crisp 16°C days, fewer crowds"
+        },
+        "winter": {
+          "range": "Dec 05 – Dec 12",
+          "note": "7 days · Christmas markets",
+          "weather": "Cold 3°C days, chance of snow",
+          "reason": "Festive but cold · 8.2/10 experience score",
+          "context": "Christmas markets, cold 3°C days, chance of snow"
+        },
+        "flexible": {
+          "range": "May 10 – May 17",
+          "note": "7 days · Best-value spring window",
+          "weather": "Mild 18°C days",
+          "reason": "Pleasant walking weather · 8.7/10 experience score",
+          "context": "spring blossoms, mild 18°C days"
+        }
+      },
+      "hotels": [
+        {
+          "name": "Guesthouse in Žižkov",
+          "neighborhood": "Žižkov",
+          "price": 70,
+          "type_note": "typical price"
+        },
+        {
+          "name": "Hotel near Old Town Square",
+          "neighborhood": "Staré Město",
+          "price": 120,
+          "type_note": "typical price"
+        },
+        {
+          "name": "Boutique hotel in Malá Strana",
+          "neighborhood": "Malá Strana",
+          "price": 220,
+          "type_note": "typical price"
+        }
+      ],
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Old Town & Charles Bridge",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:00 AM",
+              "activity": "Old Town Square & Astronomical Clock",
+              "detail": "Gothic towers and the hourly show"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "01:30 PM",
+              "activity": "Charles Bridge & Malá Strana",
+              "detail": "Baroque streets below the castle"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Dinner in the Old Town",
+              "detail": "Svíčková, goulash and Czech beer"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "title": "Prague Castle & the River",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:30 AM",
+              "activity": "Prague Castle & St. Vitus Cathedral",
+              "detail": "The largest castle complex in Europe"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Petřín Hill",
+              "detail": "Gardens, a lookout tower and city views"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:30 PM",
+              "activity": "Vltava river cruise",
+              "detail": "The bridges lit up at night"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "title": "Josefov & Vyšehrad",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "10:00 AM",
+              "activity": "Jewish Quarter (Josefov)",
+              "detail": "Historic synagogues and the old cemetery"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:30 PM",
+              "activity": "Vyšehrad fortress",
+              "detail": "Quiet ramparts above the river"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Letná beer garden",
+              "detail": "Sunset over the bridges"
+            }
+          ]
+        }
+      ],
+      "currency": {
+        "name": "Czech Koruna",
+        "code": "CZK",
+        "symbol": "Kč ",
+        "daily_budget": {
+          "min": 1500,
+          "max": 3800,
+          "note": "per person / day, mid-range travel"
+        }
+      }
+    },
+    {
+      "id": "budapest",
+      "city": "Budapest",
+      "country": "Hungary",
+      "name": "Budapest, Hungary",
+      "region": "Central Hungary",
+      "descriptor": "Thermal Baths · Danube · Ruin Bars",
+      "vibes": [
+        "cultural",
+        "nightlife"
+      ],
+      "related_vibes": [
+        "relaxing",
+        "food",
+        "romantic"
+      ],
+      "best_seasons": [
+        "spring",
+        "autumn"
+      ],
+      "budget_fit": [
+        1,
+        2
+      ],
+      "base_score": 89,
+      "date_windows": {
+        "spring": {
+          "range": "May 03 – May 10",
+          "note": "7 days · Terraces open on the Danube",
+          "weather": "Mild 20°C days",
+          "reason": "Comfortable sightseeing · 8.6/10 experience score",
+          "context": "Danube terraces, mild 20°C days, green parks"
+        },
+        "summer": {
+          "range": "Jul 12 – Jul 19",
+          "note": "7 days · Festival season",
+          "weather": "Hot 28°C days",
+          "reason": "Lively but hot · 8.1/10 experience score",
+          "context": "summer festivals, hot 28°C days, outdoor bars"
+        },
+        "autumn": {
+          "range": "Sep 27 – Oct 04",
+          "note": "7 days · Wine harvest",
+          "weather": "Pleasant 18°C days",
+          "reason": "Fewer crowds · 8.5/10 experience score",
+          "context": "wine harvest, pleasant 18°C days, warm thermal baths"
+        },
+        "winter": {
+          "range": "Dec 12 – Dec 19",
+          "note": "7 days · Christmas markets & warm baths",
+          "weather": "Cold 3°C days",
+          "reason": "Cold air, hot baths · 8.3/10 experience score",
+          "context": "Christmas markets, cold 3°C days, steaming outdoor baths"
+        },
+        "flexible": {
+          "range": "Sep 27 – Oct 04",
+          "note": "7 days · Best-value autumn window",
+          "weather": "Pleasant 18°C days",
+          "reason": "Fewer crowds · 8.5/10 experience score",
+          "context": "wine harvest, pleasant 18°C days"
+        }
+      },
+      "hotels": [
+        {
+          "name": "Guesthouse in Józsefváros",
+          "neighborhood": "Józsefváros",
+          "price": 60,
+          "type_note": "typical price"
+        },
+        {
+          "name": "Hotel in the Jewish Quarter",
+          "neighborhood": "Erzsébetváros",
+          "price": 110,
+          "type_note": "typical price"
+        },
+        {
+          "name": "Riverside hotel on the Pest bank",
+          "neighborhood": "Belváros",
+          "price": 200,
+          "type_note": "typical price"
+        }
+      ],
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Buda Castle Hill",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:00 AM",
+              "activity": "Buda Castle & Fisherman's Bastion",
+              "detail": "Turrets with views over the Danube"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "01:30 PM",
+              "activity": "Matthias Church",
+              "detail": "Colourful roof tiles and painted walls"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Danube promenade",
+              "detail": "Chain Bridge and the lit-up Parliament"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "title": "Parliament & Markets",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:30 AM",
+              "activity": "Hungarian Parliament",
+              "detail": "Guided tour of the neo-Gothic landmark"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Great Market Hall",
+              "detail": "Paprika, lángos and local snacks"
+            },
+            {
+              "period": "EVENING",
+              "time": "08:00 PM",
+              "activity": "Ruin bars in the Jewish Quarter",
+              "detail": "Courtyard bars in old buildings"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "title": "Baths & Boulevards",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:30 AM",
+              "activity": "Széchenyi Thermal Bath",
+              "detail": "Outdoor pools fed by hot springs"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Andrássy Avenue & Heroes' Square",
+              "detail": "Grand boulevard and City Park"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:30 PM",
+              "activity": "Evening Danube cruise",
+              "detail": "The city from the river"
+            }
+          ]
+        }
+      ],
+      "currency": {
+        "name": "Hungarian Forint",
+        "code": "HUF",
+        "symbol": "Ft ",
+        "daily_budget": {
+          "min": 22000,
+          "max": 55000,
+          "note": "per person / day, mid-range travel"
+        }
+      }
+    },
+    {
+      "id": "dubrovnik",
+      "city": "Dubrovnik",
+      "country": "Croatia",
+      "name": "Dubrovnik, Croatia",
+      "region": "Dalmatian Coast, Croatia",
+      "descriptor": "City Walls · Adriatic · Islands",
+      "vibes": [
+        "relaxing",
+        "cultural",
+        "romantic"
+      ],
+      "related_vibes": [
+        "food"
+      ],
+      "best_seasons": [
+        "spring",
+        "autumn"
+      ],
+      "budget_fit": [
+        2,
+        3
+      ],
+      "base_score": 88,
+      "date_windows": {
+        "spring": {
+          "range": "May 24 – May 31",
+          "note": "7 days · Warm sea, fewer cruise crowds",
+          "weather": "Warm 22°C days",
+          "reason": "Before the summer rush · 8.8/10 experience score",
+          "context": "swimmable sea, warm 22°C days, fewer cruise crowds"
+        },
+        "summer": {
+          "range": "Jul 19 – Jul 26",
+          "note": "7 days · Summer festival",
+          "weather": "Hot 29°C days",
+          "reason": "Very crowded · 7.9/10 experience score",
+          "context": "Dubrovnik Summer Festival, hot 29°C days, busy old town"
+        },
+        "autumn": {
+          "range": "Sep 13 – Sep 20",
+          "note": "7 days · Warm sea, calmer town",
+          "weather": "Warm 24°C days",
+          "reason": "Sea still warm · 8.9/10 experience score",
+          "context": "warm sea, 24°C days, calmer old town"
+        },
+        "winter": {
+          "range": "Jan 17 – Jan 24",
+          "note": "7 days · Quiet old town",
+          "weather": "Mild 13°C days, rainy spells",
+          "reason": "Quiet, some places closed · 7.2/10 experience score",
+          "context": "quiet streets, mild 13°C days, rainy spells"
+        },
+        "flexible": {
+          "range": "Sep 13 – Sep 20",
+          "note": "7 days · Best-value early autumn",
+          "weather": "Warm 24°C days",
+          "reason": "Sea still warm · 8.9/10 experience score",
+          "context": "warm sea, 24°C days"
+        }
+      },
+      "hotels": [
+        {
+          "name": "Apartment in Gruž",
+          "neighborhood": "Gruž",
+          "price": 110,
+          "type_note": "typical price"
+        },
+        {
+          "name": "Guesthouse near Ploče Gate",
+          "neighborhood": "Ploče",
+          "price": 180,
+          "type_note": "typical price"
+        },
+        {
+          "name": "Sea-view hotel in Lapad",
+          "neighborhood": "Lapad",
+          "price": 320,
+          "type_note": "typical price"
+        }
+      ],
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Walls & Stradun",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "08:30 AM",
+              "activity": "City walls walk",
+              "detail": "Two kilometres of walls above the sea"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "01:30 PM",
+              "activity": "Stradun & Rector's Palace",
+              "detail": "Marble main street and the old palace"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Sunset at a cliff-side bar",
+              "detail": "Drinks on the rocks outside the walls"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "title": "Mount Srđ & the Beach",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:30 AM",
+              "activity": "Cable car to Mount Srđ",
+              "detail": "Views over the old town and islands"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "01:30 PM",
+              "activity": "Banje Beach",
+              "detail": "Swimming with the walls behind you"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:30 PM",
+              "activity": "Seafood in the Old Port",
+              "detail": "Grilled fish and Dalmatian wine"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "title": "Lokrum Island",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:30 AM",
+              "activity": "Ferry to Lokrum Island",
+              "detail": "Forest paths, peacocks and swimming spots"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:30 PM",
+              "activity": "Fort Lovrijenac",
+              "detail": "Fortress on a rock above the sea"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Evening stroll in the old town",
+              "detail": "Lit squares and gelato"
+            }
+          ]
+        }
+      ],
+      "currency": {
+        "name": "Euro",
+        "code": "EUR",
+        "symbol": "€",
+        "daily_budget": {
+          "min": 90,
+          "max": 220,
+          "note": "per person / day, mid-range travel"
+        }
+      }
+    },
+    {
+      "id": "santorini",
+      "city": "Santorini",
+      "country": "Greece",
+      "name": "Santorini, Greece",
+      "region": "Cyclades, Greece",
+      "descriptor": "Caldera · Sunsets · Black-Sand Beaches",
+      "vibes": [
+        "relaxing",
+        "romantic"
+      ],
+      "related_vibes": [
+        "food",
+        "nature"
+      ],
+      "best_seasons": [
+        "spring",
+        "autumn",
+        "summer"
+      ],
+      "budget_fit": [
+        2,
+        3
+      ],
+      "base_score": 88,
+      "date_windows": {
+        "spring": {
+          "range": "May 17 – May 24",
+          "note": "7 days · Island season begins",
+          "weather": "Warm 22°C days",
+          "reason": "Calm before summer · 8.7/10 experience score",
+          "context": "island season begins, warm 22°C days, fewer crowds"
+        },
+        "summer": {
+          "range": "Jul 05 – Jul 12",
+          "note": "7 days · Peak island summer",
+          "weather": "Hot 29°C days, windy afternoons",
+          "reason": "Busy and pricey · 8.0/10 experience score",
+          "context": "peak season, hot 29°C days, strong meltemi winds"
+        },
+        "autumn": {
+          "range": "Sep 20 – Sep 27",
+          "note": "7 days · Warm sea and harvest",
+          "weather": "Warm 25°C days",
+          "reason": "Best balance · 8.9/10 experience score",
+          "context": "warm sea, 25°C days, grape harvest"
+        },
+        "winter": {
+          "range": "Feb 07 – Feb 14",
+          "note": "7 days · Off-season island",
+          "weather": "Cool 15°C days, windy and rainy",
+          "reason": "Many places closed · 6.8/10 experience score",
+          "context": "off-season, cool 15°C days, windy and rainy"
+        },
+        "flexible": {
+          "range": "Sep 20 – Sep 27",
+          "note": "7 days · Best-value autumn window",
+          "weather": "Warm 25°C days",
+          "reason": "Best balance · 8.9/10 experience score",
+          "context": "warm sea, 25°C days"
+        }
+      },
+      "hotels": [
+        {
+          "name": "Studio in Kamari",
+          "neighborhood": "Kamari",
+          "price": 120,
+          "type_note": "typical price"
+        },
+        {
+          "name": "Cave room in Fira",
+          "neighborhood": "Fira",
+          "price": 220,
+          "type_note": "typical price"
+        },
+        {
+          "name": "Caldera-view suite in Oia",
+          "neighborhood": "Oia",
+          "price": 450,
+          "type_note": "typical price"
+        }
+      ],
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Fira to Oia",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:00 AM",
+              "activity": "Fira caldera path",
+              "detail": "Clifftop walk with views into the volcano"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "01:30 PM",
+              "activity": "Skaros Rock in Imerovigli",
+              "detail": "Old castle rock above the caldera"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:30 PM",
+              "activity": "Sunset in Oia",
+              "detail": "The island's most famous view"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "title": "Ancient Akrotiri & Red Beach",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:30 AM",
+              "activity": "Akrotiri archaeological site",
+              "detail": "Bronze Age town buried by the eruption"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "01:00 PM",
+              "activity": "Red Beach",
+              "detail": "Red cliffs and clear water"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:30 PM",
+              "activity": "Dinner in Pyrgos village",
+              "detail": "Quiet lanes and a hilltop view"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "title": "Caldera by Boat",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "10:00 AM",
+              "activity": "Caldera boat tour & hot springs",
+              "detail": "Volcanic islets and warm water"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "03:00 PM",
+              "activity": "Kamari black-sand beach",
+              "detail": "Swim and relax under Mesa Vouno"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Wine tasting at a caldera winery",
+              "detail": "Assyrtiko wines with a view"
+            }
+          ]
+        }
+      ],
+      "currency": {
+        "name": "Euro",
+        "code": "EUR",
+        "symbol": "€",
+        "daily_budget": {
+          "min": 110,
+          "max": 280,
+          "note": "per person / day, mid-range travel"
+        }
+      }
+    },
+    {
+      "id": "ubud-bali",
+      "city": "Ubud",
+      "country": "Indonesia",
+      "name": "Ubud (Bali), Indonesia",
+      "region": "Bali, Indonesia",
+      "descriptor": "Rice Terraces · Temples · Jungle",
+      "vibes": [
+        "nature",
+        "relaxing"
+      ],
+      "related_vibes": [
+        "cultural",
+        "food",
+        "romantic"
+      ],
+      "best_seasons": [
+        "summer",
+        "spring"
+      ],
+      "budget_fit": [
+        1,
+        2
+      ],
+      "base_score": 89,
+      "date_windows": {
+        "spring": {
+          "range": "May 10 – May 17",
+          "note": "7 days · Start of the dry season",
+          "weather": "Warm 30°C days, humid",
+          "reason": "Green and drier · 8.6/10 experience score",
+          "context": "start of the dry season, warm 30°C days, green terraces"
+        },
+        "summer": {
+          "range": "Jul 19 – Jul 26",
+          "note": "7 days · Dry season",
+          "weather": "Warm 29°C days, dry",
+          "reason": "Best weather, busier · 8.7/10 experience score",
+          "context": "dry season, warm 29°C days, clear mornings"
+        },
+        "autumn": {
+          "range": "Oct 04 – Oct 11",
+          "note": "7 days · End of the dry season",
+          "weather": "Hot 31°C days, humid",
+          "reason": "Fewer visitors · 8.3/10 experience score",
+          "context": "end of the dry season, hot 31°C days, fewer visitors"
+        },
+        "winter": {
+          "range": "Jan 17 – Jan 24",
+          "note": "7 days · Rainy season",
+          "weather": "Warm 29°C days, daily rain showers",
+          "reason": "Lush but wet · 7.4/10 experience score",
+          "context": "rainy season, warm 29°C days, daily rain showers"
+        },
+        "flexible": {
+          "range": "Jul 19 – Jul 26",
+          "note": "7 days · Best-value dry season",
+          "weather": "Warm 29°C days, dry",
+          "reason": "Best weather, busier · 8.7/10 experience score",
+          "context": "dry season, warm 29°C days"
+        }
+      },
+      "hotels": [
+        {
+          "name": "Family homestay in central Ubud",
+          "neighborhood": "Ubud Centre",
+          "price": 40,
+          "type_note": "typical price"
+        },
+        {
+          "name": "Villa near the rice fields",
+          "neighborhood": "Penestanan",
+          "price": 90,
+          "type_note": "typical price"
+        },
+        {
+          "name": "Jungle resort in the Ayung valley",
+          "neighborhood": "Sayan",
+          "price": 220,
+          "type_note": "typical price"
+        }
+      ],
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Terraces & Monkeys",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "08:00 AM",
+              "activity": "Tegallalang Rice Terraces",
+              "detail": "Morning light on the green steps"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "01:30 PM",
+              "activity": "Sacred Monkey Forest Sanctuary",
+              "detail": "Temples in a forest full of macaques"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Dance at Ubud Palace",
+              "detail": "Traditional Legong performance"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "title": "Water Temple & Ridge Walk",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "08:30 AM",
+              "activity": "Tirta Empul temple",
+              "detail": "Holy spring water and stone pools"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "03:30 PM",
+              "activity": "Campuhan Ridge Walk",
+              "detail": "Easy walk along a green ridge"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Balinese cooking class",
+              "detail": "Learn local dishes and eat them"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "title": "Mount Batur",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "04:00 AM",
+              "activity": "Mount Batur sunrise trek",
+              "detail": "Guided climb to watch sunrise from a volcano"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "01:00 PM",
+              "activity": "Toya Bungkah hot springs",
+              "detail": "Soak tired legs by the crater lake"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Ubud night market & dinner",
+              "detail": "Satay, nasi campur and fresh juice"
+            }
+          ]
+        }
+      ],
+      "currency": {
+        "name": "Indonesian Rupiah",
+        "code": "IDR",
+        "symbol": "Rp ",
+        "daily_budget": {
+          "min": 700000,
+          "max": 1800000,
+          "note": "per person / day, mid-range travel"
+        }
+      }
+    },
+    {
+      "id": "reykjavik",
+      "city": "Reykjavik",
+      "country": "Iceland",
+      "name": "Reykjavík, Iceland",
+      "region": "Capital Region, Iceland",
+      "descriptor": "Waterfalls · Geysers · Northern Lights",
+      "vibes": [
+        "nature"
+      ],
+      "related_vibes": [
+        "cultural",
+        "relaxing",
+        "romantic"
+      ],
+      "best_seasons": [
+        "summer",
+        "winter"
+      ],
+      "budget_fit": [
+        3
+      ],
+      "base_score": 87,
+      "date_windows": {
+        "spring": {
+          "range": "May 03 – May 10",
+          "note": "7 days · Long days return",
+          "weather": "Cool 8°C days",
+          "reason": "Quiet, changeable weather · 7.8/10 experience score",
+          "context": "long days return, cool 8°C days, changeable weather"
+        },
+        "summer": {
+          "range": "Jul 05 – Jul 12",
+          "note": "7 days · Midnight sun",
+          "weather": "Cool 14°C days",
+          "reason": "All roads open · 8.9/10 experience score",
+          "context": "midnight sun, cool 14°C days, all roads open"
+        },
+        "autumn": {
+          "range": "Sep 27 – Oct 04",
+          "note": "7 days · First northern lights",
+          "weather": "Cool 8°C days, rainy spells",
+          "reason": "Fewer visitors · 8.2/10 experience score",
+          "context": "first northern lights, cool 8°C days, rainy spells"
+        },
+        "winter": {
+          "range": "Feb 07 – Feb 14",
+          "note": "7 days · Northern lights season",
+          "weather": "Cold 1°C days, snow and ice",
+          "reason": "Short days, best aurora · 8.4/10 experience score",
+          "context": "northern lights, cold 1°C days, snow and ice"
+        },
+        "flexible": {
+          "range": "Jul 05 – Jul 12",
+          "note": "7 days · Best-value summer window",
+          "weather": "Cool 14°C days",
+          "reason": "All roads open · 8.9/10 experience score",
+          "context": "midnight sun, cool 14°C days"
+        }
+      },
+      "hotels": [
+        {
+          "name": "Guesthouse near Hlemmur",
+          "neighborhood": "Hlemmur",
+          "price": 150,
+          "type_note": "typical price"
+        },
+        {
+          "name": "Hotel on Laugavegur",
+          "neighborhood": "Laugavegur",
+          "price": 230,
+          "type_note": "typical price"
+        },
+        {
+          "name": "Harbour-view hotel",
+          "neighborhood": "Old Harbour",
+          "price": 380,
+          "type_note": "typical price"
+        }
+      ],
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Around Reykjavík",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:30 AM",
+              "activity": "Hallgrímskirkja church",
+              "detail": "Tower views over the colourful roofs"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "01:30 PM",
+              "activity": "Harpa & the Old Harbour",
+              "detail": "Glass concert hall and harbour cafés"
+            },
+            {
+              "period": "EVENING",
+              "time": "08:00 PM",
+              "activity": "Grótta lighthouse",
+              "detail": "Sunset, or northern lights in winter"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "title": "The Golden Circle",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "08:30 AM",
+              "activity": "Þingvellir National Park",
+              "detail": "Walk between two tectonic plates"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "12:30 PM",
+              "activity": "Geysir & Strokkur",
+              "detail": "A geyser erupting every few minutes"
+            },
+            {
+              "period": "EVENING",
+              "time": "04:00 PM",
+              "activity": "Gullfoss waterfall",
+              "detail": "Two-step waterfall into a canyon"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "title": "Reykjanes Peninsula",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:00 AM",
+              "activity": "Blue Lagoon",
+              "detail": "Warm milky-blue geothermal water"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "01:30 PM",
+              "activity": "Reykjanes lava fields & lighthouse",
+              "detail": "Steam vents and black lava coast"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:30 PM",
+              "activity": "Icelandic dinner downtown",
+              "detail": "Lamb soup and fresh fish"
+            }
+          ]
+        }
+      ],
+      "currency": {
+        "name": "Icelandic Króna",
+        "code": "ISK",
+        "symbol": "kr ",
+        "daily_budget": {
+          "min": 18000,
+          "max": 42000,
+          "note": "per person / day, mid-range travel"
+        }
+      }
+    }
+  ]
+}

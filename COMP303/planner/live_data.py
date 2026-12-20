@@ -52,6 +52,29 @@ CITY_COORDINATES = {
     "bangkok": (13.76, 100.50),
     "amsterdam": (52.37, 4.90),
     "barcelona": (41.39, 2.17),
+    # Cities in Furkan's newer database
+    "berlin": (52.52, 13.40),
+    "copenhagen": (55.68, 12.57),
+    "london": (51.51, -0.13),
+    "paris": (48.86, 2.35),
+    "san-francisco": (37.77, -122.42),
+    "singapore": (1.29, 103.85),
+    "lyon": (45.76, 4.84),
+    "madrid": (40.42, -3.70),
+    "venice": (45.44, 12.33),
+    "cape-town": (-33.92, 18.42),
+    "bristol": (51.45, -2.59),
+    "brussels": (50.85, 4.35),
+    "austin": (30.27, -97.74),
+    "mexico-city": (19.43, -99.13),
+    "winnipeg": (49.90, -97.14),
+    # Curated cities in data/extra_destinations.json
+    "prague": (50.08, 14.44),
+    "budapest": (47.50, 19.04),
+    "dubrovnik": (42.65, 18.09),
+    "santorini": (36.42, 25.43),
+    "ubud-bali": (-8.51, 115.26),
+    "reykjavik": (64.15, -21.94),
 }
 
 # WMO weather codes used by Open-Meteo -> (icon, description)

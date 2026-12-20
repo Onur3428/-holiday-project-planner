@@ -10,17 +10,34 @@ import re
 
 from django.utils.translation import gettext as _
 
-# Plug types and voltage by country (from the IEC "World Plugs" list).
-# Turkish and most European plugs are types C and F.
+from .integration import _country_key
+
+# Plug types, voltage and whether a Turkish/European (type C/F) plug needs
+# an adapter, by country (from the IEC "World Plugs" list).
 PLUGS = {
-    "turkey": ("C, F", 230),
-    "italy": ("C, F, L", 230),
-    "portugal": ("C, F", 230),
-    "spain": ("C, F", 230),
-    "the netherlands": ("C, F", 230),
-    "netherlands": ("C, F", 230),
-    "japan": ("A, B", 100),
-    "thailand": ("A, B, C, F, O", 220),
+    "turkey": ("C, F", 230, False),
+    "italy": ("C, F, L", 230, False),
+    "portugal": ("C, F", 230, False),
+    "spain": ("C, F", 230, False),
+    "netherlands": ("C, F", 230, False),
+    "germany": ("C, F", 230, False),
+    "france": ("C, E", 230, False),
+    "belgium": ("C, E", 230, False),
+    "croatia": ("C, F", 230, False),
+    "greece": ("C, F", 230, False),
+    "czech republic": ("C, E", 230, False),
+    "hungary": ("C, F", 230, False),
+    "iceland": ("C, F", 230, False),
+    "indonesia": ("C, F", 230, False),
+    "denmark": ("C, E, F, K", 230, False),
+    "thailand": ("A, B, C, F, O", 220, False),
+    "japan": ("A, B", 100, True),
+    "united kingdom": ("G", 230, True),
+    "singapore": ("G", 230, True),
+    "united states": ("A, B", 120, True),
+    "canada": ("A, B", 120, True),
+    "mexico": ("A, B", 127, True),
+    "south africa": ("C, D, M, N", 230, True),
 }
 
 RAIN_WORDS = re.compile(r"\b(rain\w*|shower\w*|monsoon|storm\w*|wet|drizzle)\b", re.I)
@@ -100,10 +117,10 @@ def build_tips(destination, days, chosen_vibe=None):
         add("🧺", _("Pack for about a week and plan one laundry stop"))
 
     # Plugs and money.
-    plug = PLUGS.get((destination.get("country") or "").lower())
+    plug = PLUGS.get(_country_key(destination.get("country")))
     if plug:
-        types, volts = plug
-        if "C" in types or "F" in types:
+        types, volts, needs_adapter = plug
+        if not needs_adapter:
             add("🔌", _("Plugs: type %(types)s, %(volts)s V — Turkish and most European plugs fit") % {"types": types, "volts": volts})
         else:
             add("🔌", _("Plugs: type %(types)s, %(volts)s V — bring an adapter") % {"types": types, "volts": volts})

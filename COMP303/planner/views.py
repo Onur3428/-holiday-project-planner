@@ -121,6 +121,12 @@ def load_destinations():
     path = Path(settings.BASE_DIR) / "data" / "destinations.json"
     with path.open(encoding="utf-8") as handle:
         curated = json.load(handle)["destinations"]
+    # More curated cities, kept in their own file so destinations.json stays as the team wrote it.
+    extra_path = Path(settings.BASE_DIR) / "data" / "extra_destinations.json"
+    if extra_path.exists():
+        with extra_path.open(encoding="utf-8") as handle:
+            known = {d["id"] for d in curated}
+            curated += [d for d in json.load(handle)["destinations"] if d["id"] not in known]
     return add_extra_vibes(integration.combine_destinations(curated))
 
 
