@@ -27,7 +27,52 @@ CLIMATE_WEIGHT = 3
 STYLE_WEIGHT = 2
 MAX_RESULT = 3
 
+ALLOWED_CLIMATES = {"Temperate", "Mediterranean"}
+ALLOWED_STYLES = {"Cultural", "Adventure"}
+MAX_DAYS = 60
+
 DEFAULT_DAILY_SPEND = 60
+
+
+def is_number(value):
+    """Check whether value is an int or float (True/False don't count)."""
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
+def validate_answers(answers):
+    """
+    Check the user's answers before any calculation happens.
+
+    Returns:
+        None if everything is fine, otherwise a short error message (str)
+        that can be shown to the user.
+    """
+    if not isinstance(answers, dict):
+        return "Answers must be a dictionary"
+
+    for key in ("budget", "days", "climate", "style"):
+        if key not in answers:
+            return f"Missing answer: {key}"
+
+    budget = answers["budget"]
+    if not is_number(budget) or budget <= 0:
+        return "Budget must be a number greater than 0"
+
+    days = answers["days"]
+    if not isinstance(days, int) or isinstance(days, bool):
+        return "Days must be a whole number"
+    if days < 1 or days > MAX_DAYS:
+        return f"Days must be between 1 and {MAX_DAYS}"
+
+    if answers["climate"] not in ALLOWED_CLIMATES:
+        return f"Climate must be one of: {', '.join(sorted(ALLOWED_CLIMATES))}"
+
+    if answers["style"] not in ALLOWED_STYLES:
+        return f"Style must be one of: {', '.join(sorted(ALLOWED_STYLES))}"
+
+    return None
+
+
 
 
 def flight_cost(dest):

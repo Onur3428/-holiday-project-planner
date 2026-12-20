@@ -46,6 +46,31 @@ def load_destinations(db_path):
 
     return destinations
 
+
+def load_activities(db_path, city):
+    """
+    Return the activities for one city, for the AI itinerary.
+
+    Returns:
+        A list of dicts with "name", "cost" and "duration_hours",
+        or an empty list if the city isn't found.
+    """
+    connection = sqlite3.connect(db_path)
+    connection.row_factory = sqlite3.Row
+    try:
+        rows = connection.execute(
+            """
+            SELECT activities.name, activities.cost, activities.duration_hours
+            FROM activities
+            JOIN destinations ON activities.destination_id = destinations.id
+            WHERE destinations.city = ?
+            """,
+            (city,),
+        )
+        return [dict(row) for row in rows]
+    finally:
+        connection.close()
+
 if __name__ == "__main__":
     for dest in load_destinations("travel_planner.db"):
         print(dest)
