@@ -1298,3 +1298,30 @@ button:focus-visible {
     width: auto;
     object-fit: contain;
 }
+
+/* === Share a trip === */
+.share-label { display: block; margin: 8px 0 6px; font-size: 12px; font-weight: 700; color: var(--muted); }
+.share-url { width: 100%; height: 42px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); color: var(--ink); font: inherit; font-size: 13px; }
+.share-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+.share-actions .btn { text-decoration: none; }
+.share-local { margin-top: 12px; }
+@media print { .share-box { display: none; } }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .share-url { background-color: #1e293b; border-color: rgba(148, 163, 184, 0.25); color: #f8fafc; }
+}
+:root[data-theme="dark"] .share-url { background-color: #1e293b; border-color: rgba(148, 163, 184, 0.25); color: #f8fafc; }
+
+/* === Packing & weather tips === */
+.packing-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; margin: 14px 0 0; padding: 0; list-style: none; }
+.packing-list li { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); font-size: 13px; line-height: 1.45; }
+.packing-icon { font-size: 18px; line-height: 1; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .packing-list li { background-color: #111827; border-color: rgba(148, 163, 184, 0.16); color: #e2e8f0; }
+}
+:root[data-theme="dark"] .packing-list li { background-color: #111827; border-color: rgba(148, 163, 184, 0.16); color: #e2e8f0; }
+
+/* The logo's dark-teal "Travel" needs a light backdrop on the dark header. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .brand-logo { background: #f8fafc; border-radius: 10px; padding: 3px 6px; }
+}
+:root[data-theme="dark"] .brand-logo { background: #f8fafc; border-radius: 10px; padding: 3px 6px; }

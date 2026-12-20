@@ -111,6 +111,27 @@ class NewDatabaseFormatTests(OfflineTestCase):
         response = self.client.get("/?vibe=cultural&budget=2&season=summer&country=Singapore")
         self.assertEqual([d["id"] for d in response.context["destinations"]], ["singapore"])
 
+    def test_old_format_prices_are_converted_from_local_currency(self):
+        from .base import build_test_database
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        old = Path(folder.name) / "old.db"
+        # Old format: same tables but prices in lira and no currency column.
+        build_test_database(old, cities=[(3, "Istanbul", "Turkey", "Temperate", "Cultural", 400, 65)],
+                            listings=3, price_currency=None)
+        connection = sqlite3.connect(old)
+        connection.executescript(
+            "CREATE TABLE d2 AS SELECT id, city, country, climate, primary_vibe, avg_flight_cost FROM destinations;"
+            "DROP TABLE destinations; ALTER TABLE d2 RENAME TO destinations;"
+            "UPDATE hotels SET price_per_night = price_per_night * 100;"
+        )
+        connection.close()
+        with mock.patch.object(integration, "DB_PATH", old):
+            clear_caches()
+            istanbul = self.by_id()["istanbul"]
+        # median of 1500, 2000, 2500 lira = 2000 lira -> USD at the fallback rate
+        self.assertEqual(istanbul["db_info"]["median_hotel_usd"], round(2000 / integration.USD_RATES["TRY"]))
+
     def test_the_database_with_more_cities_is_chosen(self):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)

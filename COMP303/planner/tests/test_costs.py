@@ -16,9 +16,9 @@ class IntegrationTests(OfflineTestCase):
         self.assertIn("db_info", destination("istanbul"))
         self.assertNotIn("db_info", destination("kyoto"))
 
-    def test_database_prices_are_converted_with_fallback_rates(self):
-        median_try = integration.backend_data().load_destinations(str(integration.DB_PATH))[2]["hotel_per_night"]
-        self.assertEqual(destination("istanbul")["db_info"]["median_hotel_usd"], round(median_try / integration.USD_RATES["TRY"]))
+    def test_usd_database_prices_are_used_as_they_are(self):
+        # Test database: 200 stays at 15, 20, ... 1010 USD -> median 512.5
+        self.assertEqual(destination("istanbul")["db_info"]["median_hotel_usd"], round(512.5))
 
     def test_trip_total_uses_the_backend_formula(self):
         rome = destination("rome")
