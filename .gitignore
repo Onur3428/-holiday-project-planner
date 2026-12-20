@@ -19,7 +19,7 @@ __pycache__/
 
 # SQLite database files
 *.db
-backend/travel_planner.db
+!backend/travel_planner.db
 *.sqlite
 *.sqlite3
 
