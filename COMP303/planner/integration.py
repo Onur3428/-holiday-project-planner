@@ -31,7 +31,33 @@ from . import live_data
 logger = logging.getLogger(__name__)
 
 BACKEND_DIR = Path(settings.BASE_DIR).parent / "backend"
-DB_PATH = BACKEND_DIR / "travel_planner.db"
+# Kaan's database (backend/) and Furkan's newer one (db_backend/, made by
+# db_backend/seed.py). The one with more cities is used.
+DB_CANDIDATES = (
+    Path(settings.BASE_DIR).parent / "db_backend" / "travel_planner.db",
+    BACKEND_DIR / "travel_planner.db",
+)
+
+
+def _city_count(path):
+    try:
+        connection = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+        try:
+            return connection.execute("SELECT COUNT(*) FROM destinations").fetchone()[0]
+        finally:
+            connection.close()
+    except sqlite3.Error:
+        return -1
+
+
+def choose_database():
+    existing = [path for path in DB_CANDIDATES if path.exists()]
+    if not existing:
+        return BACKEND_DIR / "travel_planner.db"
+    return max(existing, key=_city_count)
+
+
+DB_PATH = choose_database()
 
 # Fallback exchange rates: units of each currency per 1 USD.
 # Live European Central Bank rates are used instead when they can be
@@ -42,33 +68,102 @@ USD_RATES = {
     "TRY": 42.0,
     "JPY": 150.0,
     "THB": 32.0,
+    "GBP": 0.79,
+    "DKK": 6.9,
+    "SGD": 1.35,
+    "ZAR": 18.0,
+    "MXN": 19.5,
+    "CAD": 1.38,
+    "CZK": 23.0,
+    "HUF": 370.0,
+    "ISK": 138.0,
+    "IDR": 16000.0,
 }
 
 CURRENCY_INFO = {
+    "USD": {"name": "US Dollar", "symbol": "$"},
     "EUR": {"name": "Euro", "symbol": "€"},
     "TRY": {"name": "Turkish Lira", "symbol": "₺"},
     "JPY": {"name": "Japanese Yen", "symbol": "¥"},
     "THB": {"name": "Thai Baht", "symbol": "฿"},
+    "GBP": {"name": "British Pound", "symbol": "£"},
+    "DKK": {"name": "Danish Krone", "symbol": "kr "},
+    "SGD": {"name": "Singapore Dollar", "symbol": "S$"},
+    "ZAR": {"name": "South African Rand", "symbol": "R "},
+    "MXN": {"name": "Mexican Peso", "symbol": "MX$"},
+    "CAD": {"name": "Canadian Dollar", "symbol": "C$"},
+    "CZK": {"name": "Czech Koruna", "symbol": "Kč "},
+    "HUF": {"name": "Hungarian Forint", "symbol": "Ft "},
+    "ISK": {"name": "Icelandic Króna", "symbol": "kr "},
+    "IDR": {"name": "Indonesian Rupiah", "symbol": "Rp "},
 }
 
-# The database has no currency column; its Airbnb prices are in the
-# country's own currency.
+# Local currency of each country (keys as normalised by _country_key).
 COUNTRY_CURRENCY = {
-    "the netherlands": "EUR",
     "netherlands": "EUR",
     "spain": "EUR",
     "italy": "EUR",
     "portugal": "EUR",
+    "germany": "EUR",
+    "france": "EUR",
+    "belgium": "EUR",
+    "croatia": "EUR",
+    "greece": "EUR",
     "turkey": "TRY",
     "japan": "JPY",
     "thailand": "THB",
+    "united kingdom": "GBP",
+    "denmark": "DKK",
+    "singapore": "SGD",
+    "south africa": "ZAR",
+    "mexico": "MXN",
+    "canada": "CAD",
+    "united states": "USD",
+    "czech republic": "CZK",
+    "hungary": "HUF",
+    "iceland": "ISK",
+    "indonesia": "IDR",
 }
+
+# Official country names (as in Furkan's data source) -> the short form.
+COUNTRY_ALIASES = {
+    "united states of america": "united states",
+    "usa": "united states",
+    "united kingdom of great britain and northern ireland": "united kingdom",
+    "uk": "united kingdom",
+    "türkiye": "turkey",
+    "turkiye": "turkey",
+    "czechia": "czech republic",
+}
+COUNTRY_DISPLAY = {
+    "united states": "United States",
+    "united kingdom": "United Kingdom",
+    "turkey": "Turkey",
+    "netherlands": "The Netherlands",
+    "czech republic": "Czech Republic",
+}
+
+
+def _country_key(name):
+    """'The Netherlands' -> 'netherlands', 'United States of America' -> 'united states'."""
+    key = (name or "").strip().lower()
+    if key.startswith("the "):
+        key = key[4:]
+    return COUNTRY_ALIASES.get(key, key)
+
+
+def display_country(name):
+    return COUNTRY_DISPLAY.get(_country_key(name), name)
 
 # Mapping from the database's words to the site's quiz values.
 VIBE_MAP = {"cultural": "cultural", "adventure": "nature"}
 CLIMATE_SEASONS = {
     "temperate": ["spring", "summer", "autumn"],
     "mediterranean": ["spring", "summer", "autumn"],
+    # Dry, cooler months are the usual best time in the tropics.
+    "tropical": ["winter", "spring"],
+    "subtropical": ["spring", "autumn"],
+    "continental": ["summer"],
 }
 NEW_CITY_BASE_SCORE = 85  # below the hand-curated JSON cities
 
@@ -256,26 +351,35 @@ def load_database_cities():
 
     cities = {}
     try:
-        ids = {
-            city.lower(): destination_id
-            for destination_id, city in connection.execute("SELECT id, city FROM destinations")
-        }
+        columns = {row[1] for row in connection.execute("PRAGMA table_info(destinations)")}
+        price_column = "currency" if "currency" in columns else "NULL"
+        ids, price_codes = {}, {}
+        for destination_id, city, price_code in connection.execute(
+            f"SELECT id, city, {price_column} FROM destinations"
+        ):
+            ids[city.lower()] = destination_id
+            price_codes[city.lower()] = price_code
         for row in base_rows:
             key = row["city"].lower()
-            code = COUNTRY_CURRENCY.get(row["country"].lower())
-            if key not in ids or code is None:
+            local_code = COUNTRY_CURRENCY.get(_country_key(row["country"]))
+            # Furkan's newer database stores prices already in USD (currency
+            # column); the older one stores them in the local currency.
+            price_code = price_codes.get(key) or local_code
+            if key not in ids or price_code is None:
                 continue
             listings, activities, activity_count, listing_count = _city_details(
-                connection, ids[key], code
+                connection, ids[key], price_code
             )
             cities[key] = {
                 "city": row["city"],
-                "country": row["country"],
+                "country": display_country(row["country"]),
                 "climate": row["climate"],
                 "primary_vibe": row["primary_vibe"],
-                "currency_code": code,
+                "currency_code": local_code or price_code,
+                "price_currency": price_code,
                 "flight_cost_usd": row["avg_flight_cost"],
-                "median_hotel_usd": to_usd(row["hotel_per_night"], code),
+                "median_hotel_usd": to_usd(row["hotel_per_night"], price_code),
+                "daily_spend_usd": row.get("avg_daily_spend"),
                 "listing_count": listing_count,
                 "listings": listings,
                 "activities": activities,
@@ -292,7 +396,7 @@ def all_listings(city):
     db_city = load_database_cities().get(city.lower())
     if not db_city or not DB_PATH.exists():
         return ()
-    code = db_city["currency_code"]
+    code = db_city["price_currency"]
     connection = _connect()
     try:
         rows = connection.execute(
@@ -372,6 +476,20 @@ def _budget_fit(median_usd):
     return [2, 3]
 
 
+def _daily_budget(db_city, json_destinations):
+    """Daily budget for a database city, in its local currency."""
+    code = db_city["currency_code"]
+    spend = db_city.get("daily_spend_usd")
+    if spend:
+        # Furkan's database gives a typical daily spend in USD; show a range around it.
+        return {
+            "min": from_usd(spend * 0.75, code),
+            "max": from_usd(spend * 1.5, code),
+            "note": "per person / day, from our travel database",
+        }
+    return _average_daily_budget(json_destinations, code)
+
+
 def _average_daily_budget(json_destinations, currency_code):
     """Daily budget for a new city: the average of JSON cities with the same currency."""
     same = [
@@ -412,7 +530,7 @@ def _new_city(db_city, json_destinations):
         "currency": {
             "code": code,
             **CURRENCY_INFO.get(code, {"name": code, "symbol": ""}),
-            "daily_budget": _average_daily_budget(json_destinations, code),
+            "daily_budget": _daily_budget(db_city, json_destinations),
         },
         "source": "database",
     }

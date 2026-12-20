@@ -171,12 +171,20 @@ def usd_rates(fallback):
         for url in RATES_URLS:
             answer = fetch_json(url, {"from": "USD", "to": ",".join(wanted)})
             live = (answer or {}).get("rates") or {}
-            if all(isinstance(live.get(code), (int, float)) and live[code] > 0 for code in wanted):
-                rates.update({code: float(live[code]) for code in wanted})
+            usable = {
+                code: float(live[code])
+                for code in wanted
+                if isinstance(live.get(code), (int, float)) and live[code] > 0
+            }
+            if usable:
+                # Use every live rate we got; any currency the service lacks
+                # keeps its fallback rate.
+                rates.update(usable)
                 info = {
                     "live": True,
                     "date": answer.get("date", ""),
                     "source": "European Central Bank (via Frankfurter)",
+                    "missing": sorted(set(wanted) - set(usable)),
                 }
                 break
 
