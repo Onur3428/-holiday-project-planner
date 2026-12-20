@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% load i18n money %}
+
+{% block title %}{% blocktranslate with a=cities.0.destination.city b=cities.1.destination.city %}Compare {{ a }} and {{ b }}{% endblocktranslate %} — Travel Advisor{% endblock %}
+{% block meta_description %}{% blocktranslate with a=cities.0.destination.name b=cities.1.destination.name %}Side-by-side comparison of {{ a }} and {{ b }}: costs, weather, stays and best time to go.{% endblocktranslate %}{% endblock %}
+
+{% block content %}
+<section class="container detail-page compare-page">
+  <a class="back-link" href="{% url 'home' %}?{{ back_query }}#results">← {% translate "Back to matched destinations" %}</a>
+  <p class="eyebrow">{% translate "COMPARE" %}</p>
+  <h1 class="section-title">{% blocktranslate with a=cities.0.destination.city b=cities.1.destination.city %}{{ a }} vs {{ b }}{% endblocktranslate %}</h1>
+  <p class="section-subtitle">{% if max_budget %}{% blocktranslate with amount=max_budget|in_currency:show count counter=days %}For {{ counter }} day and a {{ amount }} budget, using the stay that fits your budget tier in each city.{% plural %}For {{ counter }} days and a {{ amount }} budget, using the stay that fits your budget tier in each city.{% endblocktranslate %}{% else %}{% blocktranslate count counter=days %}For {{ counter }} day, using the stay that fits your budget tier in each city.{% plural %}For {{ counter }} days, using the stay that fits your budget tier in each city.{% endblocktranslate %}{% endif %}</p>
+
+  <form class="trip-form" method="get" action="">
+    <input type="hidden" name="vibe" value="{{ vibe }}" />
+    <input type="hidden" name="budget" value="{{ budget }}" />
+    <input type="hidden" name="season" value="{{ season }}" />
+    <input type="hidden" name="currency" value="{{ currency }}" />
+    <input type="hidden" name="country" value="{{ country }}" />
+    {% if max_budget %}<input type="hidden" name="max_budget" value="{{ max_budget }}" />{% endif %}
+    {% include "partials/result_option_inputs.html" %}
+    <div class="select-field">
+      <label for="a">{% translate "First city" %}</label>
+      <select id="a" name="a">{% for d in all_destinations %}<option value="{{ d.id }}" {% if d.id == a %}selected{% endif %}>{{ d.name }}</option>{% endfor %}</select>
+    </div>
+    <div class="select-field">
+      <label for="b">{% translate "Second city" %}</label>
+      <select id="b" name="b">{% for d in all_destinations %}<option value="{{ d.id }}" {% if d.id == b %}selected{% endif %}>{{ d.name }}</option>{% endfor %}</select>
+    </div>
+    <div class="select-field days-field">
+      <label for="days">{% translate "Number of days" %}</label>
+      <input id="days" name="days" type="number" min="{{ min_days }}" max="{{ max_days }}" value="{{ days }}" required />
+    </div>
+    <button class="btn btn-teal trip-form-btn" type="submit">{% translate "Compare" %}</button>
+  </form>
+
+  <div class="compare-table" role="table" aria-label="{% translate "Comparison" %}">
+    <div class="compare-row compare-head" role="row">
+      <div role="columnheader"></div>
+      {% for c in cities %}
+      <div role="columnheader">
+        <div class="card-media{% if not c.destination.image_url %} card-media--fallback{% endif %}"{% if c.destination.image_url %} style="background-image: url('{{ c.destination.image_url }}');"{% endif %}>
+          <span class="card-media-label">{{ c.destination.country }}</span>
+        </div>
+        <h2 class="destination-name">{{ c.destination.name }}</h2>
+        <p class="destination-descriptor">{{ c.destination.descriptor }}</p>
+        <div class="tag-row compare-badges">
+          {% if c.is_better_match %}<span class="tag tag-teal">{% translate "Better match" %}</span>{% endif %}
+          {% if c.is_cheaper %}<span class="tag tag-ok">{% translate "Cheaper trip" %}</span>{% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="compare-row" role="row"><div class="compare-label" role="rowheader">{% translate "Match" %}</div>{% for c in cities %}<div role="cell"><strong>{{ c.destination.match_score }}%</strong><br /><span class="muted">{{ c.destination.summary }}</span></div>{% endfor %}</div>
+    <div class="compare-row" role="row"><div class="compare-label" role="rowheader">{% translate "Travel styles" %}</div>{% for c in cities %}<div role="cell">{{ c.destination.destination_vibe_labels|join:", " }}</div>{% endfor %}</div>
+    <div class="compare-row" role="row"><div class="compare-label" role="rowheader">{% translate "Best travel window" %}</div>{% for c in cities %}<div role="cell">{{ c.destination.dates.range|default:_("Flexible") }}{% if c.destination.dates.reason %}<br /><span class="muted">{{ c.destination.dates.reason }}</span>{% endif %}</div>{% endfor %}</div>
+    <div class="compare-row" role="row"><div class="compare-label" role="rowheader">{% translate "Typical weather" %}</div>{% for c in cities %}<div role="cell">{{ c.destination.dates.weather|default:_("Seasonal average") }}{% if c.destination.live_weather %}<br /><span class="muted">{% translate "Now:" %} {{ c.destination.live_weather.icon }} {{ c.destination.live_weather.temp }}°C</span>{% endif %}</div>{% endfor %}</div>
+    <div class="compare-row" role="row"><div class="compare-label" role="rowheader">{% translate "Best seasons" %}</div>{% for c in cities %}<div role="cell">{{ c.destination.best_seasons_display|default:"—" }}</div>{% endfor %}</div>
+    <div class="compare-row" role="row"><div class="compare-label" role="rowheader">{% translate "Daily spending" %}</div>{% for c in cities %}<div role="cell">{{ c.destination.daily_budget_display }}<br /><span class="muted">{{ c.destination.currency.name }}</span></div>{% endfor %}</div>
+    <div class="compare-row" role="row"><div class="compare-label" role="rowheader">{% translate "Stay for your tier" %}</div>{% for c in cities %}<div role="cell">{% if c.hotel %}{{ c.hotel.name }}<br /><span class="muted">{% blocktranslate with price=c.hotel.price|money:show cheapest=c.destination.cheapest_hotel.price|money:show %}{{ price }} / night · cheapest {{ cheapest }}{% endblocktranslate %}</span>{% else %}—{% endif %}</div>{% endfor %}</div>
+    <div class="compare-row" role="row"><div class="compare-label" role="rowheader">{% blocktranslate count counter=days %}Trip total · {{ counter }} day{% plural %}Trip total · {{ counter }} days{% endblocktranslate %}</div>{% for c in cities %}<div role="cell">{% if c.trip_total %}<strong>≈ {{ c.trip_total.total_usd|money:show }}</strong>{% if not c.trip_total.includes_flight %}<span class="stat-note"> {% translate "+ flight" %}</span>{% else %}<br /><span class="muted">{% blocktranslate with flight=c.trip_total.flight_usd|money:show %}incl. {{ flight }} flight{% endblocktranslate %}</span>{% endif %}{% else %}—{% endif %}</div>{% endfor %}</div>
+    {% if max_budget %}
+    <div class="compare-row" role="row"><div class="compare-label" role="rowheader">{% translate "Your budget" %}</div>{% for c in cities %}<div role="cell">{% if c.budget_check %}{% if c.budget_check.fits %}<span class="tag tag-ok">{% blocktranslate with spare=c.budget_check.difference_usd|money:show %}Fits ({{ spare }} to spare){% endblocktranslate %}</span>{% else %}<span class="tag tag-over">{% blocktranslate with over=c.budget_check.difference_usd|money:show %}{{ over }} over{% endblocktranslate %}</span>{% endif %}{% endif %}</div>{% endfor %}</div>
+    {% endif %}
+    <div class="compare-row" role="row"><div class="compare-label" role="rowheader">{% translate "Stays to choose from" %}</div>{% for c in cities %}<div role="cell">{{ c.stays_count }}</div>{% endfor %}</div>
+    <div class="compare-row" role="row"><div class="compare-label" role="rowheader">{% translate "Places in our database" %}</div>{% for c in cities %}<div role="cell">{{ c.things_to_do|default:"—" }}</div>{% endfor %}</div>
+    <div class="compare-row" role="row"><div class="compare-label" role="rowheader"></div>{% for c in cities %}<div role="cell"><a class="btn btn-teal card-detail-btn" href="{% url 'destination_detail' c.destination.id %}?{{ c.detail_query }}">{% blocktranslate with city=c.destination.city %}Open {{ city }} plan{% endblocktranslate %} →</a></div>{% endfor %}</div>
+  </div>
+  <p class="info-note">{% include "partials/rates_note.html" %}</p>
+</section>
+{% endblock %}

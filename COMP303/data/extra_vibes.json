@@ -1,0 +1,245 @@
+{
+  "_note": "Extra travel styles added to destinations.json at load time. 'vibes' = strong fit (4 points), 'related_vibes' = partial fit (1 point). Tags chosen from general knowledge of each city; please review and adjust. Tags for the cities in Furkan's newer database apply once that database is in place.",
+  "styles": {
+    "nightlife": "Nightlife & Fun",
+    "romantic": "Romantic Getaway",
+    "family": "Family Friendly"
+  },
+  "destinations": {
+    "istanbul": {
+      "vibes": [
+        "nightlife"
+      ],
+      "related_vibes": [
+        "romantic",
+        "family"
+      ]
+    },
+    "cappadocia": {
+      "vibes": [
+        "romantic"
+      ],
+      "related_vibes": [
+        "family"
+      ]
+    },
+    "antalya": {
+      "vibes": [
+        "family"
+      ],
+      "related_vibes": [
+        "nightlife",
+        "romantic"
+      ]
+    },
+    "izmir-ephesus": {
+      "vibes": [],
+      "related_vibes": [
+        "family",
+        "romantic"
+      ]
+    },
+    "kyoto": {
+      "vibes": [
+        "romantic"
+      ],
+      "related_vibes": [
+        "family"
+      ]
+    },
+    "tokyo": {
+      "vibes": [
+        "nightlife",
+        "family"
+      ],
+      "related_vibes": []
+    },
+    "rome": {
+      "vibes": [
+        "romantic"
+      ],
+      "related_vibes": [
+        "family",
+        "nightlife"
+      ]
+    },
+    "florence": {
+      "vibes": [
+        "romantic"
+      ],
+      "related_vibes": []
+    },
+    "lisbon": {
+      "vibes": [
+        "nightlife"
+      ],
+      "related_vibes": [
+        "romantic",
+        "family"
+      ]
+    },
+    "porto": {
+      "vibes": [
+        "romantic"
+      ],
+      "related_vibes": [
+        "nightlife"
+      ]
+    },
+    "chiang-mai": {
+      "vibes": [],
+      "related_vibes": [
+        "family",
+        "romantic"
+      ]
+    },
+    "bangkok": {
+      "vibes": [
+        "nightlife"
+      ],
+      "related_vibes": [
+        "family"
+      ]
+    },
+    "amsterdam": {
+      "vibes": [
+        "nightlife"
+      ],
+      "related_vibes": [
+        "romantic",
+        "family"
+      ]
+    },
+    "barcelona": {
+      "vibes": [
+        "nightlife",
+        "family"
+      ],
+      "related_vibes": [
+        "romantic",
+        "relaxing"
+      ]
+    },
+    "berlin": {
+      "vibes": [
+        "nightlife"
+      ],
+      "related_vibes": [
+        "food",
+        "family"
+      ]
+    },
+    "copenhagen": {
+      "vibes": [
+        "food"
+      ],
+      "related_vibes": [
+        "family",
+        "romantic"
+      ]
+    },
+    "london": {
+      "vibes": [
+        "nightlife",
+        "family"
+      ],
+      "related_vibes": [
+        "food"
+      ]
+    },
+    "paris": {
+      "vibes": [
+        "romantic",
+        "food"
+      ],
+      "related_vibes": [
+        "nightlife"
+      ]
+    },
+    "san-francisco": {
+      "vibes": [
+        "food"
+      ],
+      "related_vibes": [
+        "nightlife"
+      ]
+    },
+    "singapore": {
+      "vibes": [
+        "food",
+        "family"
+      ],
+      "related_vibes": [
+        "nightlife"
+      ]
+    },
+    "lyon": {
+      "vibes": [
+        "food"
+      ],
+      "related_vibes": [
+        "romantic"
+      ]
+    },
+    "madrid": {
+      "vibes": [
+        "nightlife",
+        "food"
+      ],
+      "related_vibes": [
+        "family"
+      ]
+    },
+    "venice": {
+      "vibes": [
+        "romantic"
+      ],
+      "related_vibes": [
+        "food"
+      ]
+    },
+    "cape-town": {
+      "vibes": [
+        "relaxing"
+      ],
+      "related_vibes": [
+        "food",
+        "family"
+      ]
+    },
+    "bristol": {
+      "vibes": [],
+      "related_vibes": [
+        "nightlife",
+        "food"
+      ]
+    },
+    "brussels": {
+      "vibes": [
+        "food"
+      ],
+      "related_vibes": []
+    },
+    "austin": {
+      "vibes": [
+        "nightlife",
+        "food"
+      ],
+      "related_vibes": []
+    },
+    "mexico-city": {
+      "vibes": [
+        "food"
+      ],
+      "related_vibes": [
+        "nightlife"
+      ]
+    },
+    "winnipeg": {
+      "vibes": [],
+      "related_vibes": [
+        "family"
+      ]
+    }
+  }
+}

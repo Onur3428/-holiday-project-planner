@@ -1,83 +1,84 @@
-{% load static %}
+{% load static i18n %}{% get_current_language as LANGUAGE_CODE %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ LANGUAGE_CODE }}"{% if theme != "auto" %} data-theme="{{ theme }}"{% endif %}>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Travel Advisor matches your travel style, budget, season, and currency with international destinations and a complete three-day plan." />
-  <title>{% block title %}Travel Advisor — International trips, matched to you{% endblock %}</title>
-  <script>
-    (function () {
-      const saved = localStorage.getItem("theme");
-      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      if (saved === "dark" || (!saved && prefersDark)) {
-        document.documentElement.setAttribute("data-theme", "dark");
-      }
-    })();
-  </script>
+  <meta name="description" content="{% block meta_description %}{% translate "Travel Advisor matches your travel style, budget, season, and currency with international destinations and a complete three-day plan." %}{% endblock %}" />
+  <meta name="color-scheme" content="{% if theme == "dark" %}dark{% elif theme == "light" %}light{% else %}light dark{% endif %}" />
+
+  <!-- Open Graph (link previews) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Travel Advisor" />
+  <meta property="og:title" content="{% block og_title %}{% translate "Travel Advisor — International trips, matched to you" %}{% endblock %}" />
+  <meta property="og:description" content="{% block og_description %}{% translate "Pick your vibe, budget, season and currency — get a destination shortlist and a complete 3-day plan." %}{% endblock %}" />
+
+  <!-- Favicon (inline SVG, no extra file needed) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230F4C5C%22/><text x=%2250%22 y=%2268%22 font-size=%2250%22 font-family=%22Arial%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22white%22>TA</text></svg>" />
+
+  <title>{% block title %}{% translate "Travel Advisor — International trips, matched to you" %}{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
 </head>
 <body>
+  <a class="skip-link" href="#main">{% translate "Skip to main content" %}</a>
+
   <header class="site-header">
     <div class="container nav-inner">
-      <a class="brand" href="{% url 'home' %}" aria-label="Travel Advisor home">
-        <span class="brand-mark">TA</span>
-        <span class="brand-name">Travel Advisor</span>
-      </a>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="{% url 'home' %}" class="{% block home_active %}{% endblock %}">Home</a>
-        <a href="{% url 'about' %}#how-it-works">How It Works</a>
-        <a href="{% url 'about' %}" class="{% block about_active %}{% endblock %}">About Us</a>
+     <a class="brand" href="{% url 'home' %}"
+        aria-label="Travel Advisor home">
+        <img src="{% static 'images/logo.png' %}"
+             alt="Travel Advisor"
+             class="brand-logo">
+     </a>
+      <nav class="nav-links" aria-label="{% translate "Main navigation" %}">
+        <a href="{% url 'home' %}" class="{% block home_active %}{% endblock %}" {% block home_aria %}{% endblock %}>{% translate "Home" %}</a>
+        <a href="{% url 'about' %}#how-it-works" class="{% block how_it_works_active %}{% endblock %}" {% block how_it_works_aria %}{% endblock %}>{% translate "How It Works" %}</a>
+        <a href="{% url 'about' %}" class="{% block about_active %}{% endblock %}" {% block about_aria %}{% endblock %}>{% translate "About Us" %}</a>
+        {% if logged_in %}
+        <a href="{% url 'my_trips' %}" class="nav-account">{% translate "My trips" %}</a>
+        {% else %}
+        <a href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}" class="nav-account">{% translate "Log in" %}</a>
+        {% endif %}
       </nav>
       <div class="nav-actions">
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
-          <span id="theme-icon" aria-hidden="true">🌙</span>
-        </button>
-        <a class="btn btn-coral nav-cta" href="{% url 'home' %}#quiz">Plan My Trip</a>
+        {% if LANGUAGE_CODE == "tr" %}
+        <a class="lang-toggle" href="{% url 'set_language_link' %}?lang=en&amp;next={{ request.get_full_path|urlencode }}" lang="en" title="Switch to English">EN</a>
+        {% else %}
+        <a class="lang-toggle" href="{% url 'set_language_link' %}?lang=tr&amp;next={{ request.get_full_path|urlencode }}" lang="tr" title="Türkçeye geç">TR</a>
+        {% endif %}
+        <a class="theme-toggle" href="{% url 'set_theme' %}?theme={{ next_theme }}&amp;next={{ request.get_full_path|urlencode }}"
+           title="{% blocktranslate %}Theme: {{ theme_label }}. Click for {{ next_theme_label }}.{% endblocktranslate %}"
+           aria-label="{% blocktranslate %}Theme: {{ theme_label }}. Switch to {{ next_theme_label }}.{% endblocktranslate %}">
+          <span aria-hidden="true">{{ theme_icon }}</span>
+        </a>
+        {% if logged_in %}
+        <form class="logout-form" method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button type="submit" class="logout-btn" title="{% translate "Log out" %}">{% translate "Log out" %}</button>
+        </form>
+        {% endif %}
+        <a class="btn btn-coral nav-cta" href="{% url 'home' %}#quiz">{% translate "Plan My Trip" %}</a>
       </div>
     </div>
   </header>
 
-  <main>
+  <main id="main">
     {% block content %}{% endblock %}
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span><strong>Travel Advisor</strong> — international destinations, local currency, the right time.</span>
+      <span><strong>Travel Advisor</strong> — {% translate "international destinations, local currency, the right time." %}</span>
       <span>
-        <a href="{% url 'home' %}">Home</a> ·
-        <a href="{% url 'about' %}">About Us</a> ·
-        <a href="{% url 'home' %}#quiz">Plan My Trip</a>
+        <a href="{% url 'home' %}">{% translate "Home" %}</a> ·
+        <a href="{% url 'about' %}#how-it-works">{% translate "How It Works" %}</a> ·
+        <a href="{% url 'about' %}">{% translate "About Us" %}</a> ·
+        <a href="{% url 'home' %}#quiz">{% translate "Plan My Trip" %}</a>
       </span>
     </div>
+    <div class="container footer-inner">
+      <span>{% translate "© COMP303 group project · Yeditepe University. Prices and weather are estimates; check before you book." %}</span>
+    </div>
   </footer>
-
-  <script>
-    (function () {
-      const root = document.documentElement;
-      const btn = document.getElementById("theme-toggle");
-      const icon = document.getElementById("theme-icon");
-
-      function syncIcon() {
-        const isDark = root.getAttribute("data-theme") === "dark";
-        icon.textContent = isDark ? "☀️" : "🌙";
-      }
-
-      syncIcon();
-
-      btn.addEventListener("click", function () {
-        const isDark = root.getAttribute("data-theme") === "dark";
-        if (isDark) {
-          root.removeAttribute("data-theme");
-          localStorage.setItem("theme", "light");
-        } else {
-          root.setAttribute("data-theme", "dark");
-          localStorage.setItem("theme", "dark");
-        }
-        syncIcon();
-      });
-    })();
-  </script>
 </body>
 </html>

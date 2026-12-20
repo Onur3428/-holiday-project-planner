@@ -1,0 +1,1 @@
+{% load i18n %}{% if rates_info.live %}{% blocktranslate with source=rates_info.source date=rates_info.date %}Converted to USD at {{ source }} rates of {{ date }}.{% endblocktranslate %}{% else %}{% translate "Converted to USD at approximate rates (live rates unavailable)." %}{% endif %}

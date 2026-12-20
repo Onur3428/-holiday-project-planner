@@ -1,114 +1,157 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static i18n money %}
 
-{% block title %}Travel Advisor — Find your next international destination{% endblock %}
+{% block title %}{% translate "Travel Advisor — Find your next international destination" %}{% endblock %}
+{% block meta_description %}{% translate "Answer five quick questions about your travel style, budget, season, currency and trip length and get a shortlist of international destinations with a 3-day plan." %}{% endblock %}
 {% block home_active %}is-current{% endblock %}
+{% block home_aria %}aria-current="page"{% endblock %}
 
 {% block content %}
 <section class="hero container" aria-labelledby="hero-title">
-  <p class="eyebrow">PERSONALIZED INTERNATIONAL TRAVEL PLANNER</p>
-  <h1 class="hero-title" id="hero-title">Find your next destination —<br /><span>and the best time to go.</span></h1>
-  <p class="hero-subtitle">Travel Advisor matches your style, budget, season, and preferred currency with international cities — then builds a complete plan.</p>
+  <p class="eyebrow">{% translate "PERSONALIZED INTERNATIONAL TRAVEL PLANNER" %}</p>
+  <h1 class="hero-title" id="hero-title">{% translate "Find your next destination —" %}<br /><span>{% translate "and the best time to go." %}</span></h1>
+  <p class="hero-subtitle">{% translate "Travel Advisor matches your style, budget, season, and preferred currency with international cities — then builds a complete plan." %}</p>
 
   <section class="form-card" id="quiz" aria-labelledby="form-title">
     <div class="form-heading">
-      <h2 id="form-title">Build your trip profile</h2>
-      <span class="step-counter">4 QUICK CHOICES</span>
+      <h2 id="form-title">{% translate "Build your trip profile" %}</h2>
+      <span class="step-counter">{% translate "5 QUICK CHOICES" %}</span>
     </div>
 
-    <form class="preference-form" method="get" action="{% url 'home' %}">
+    <form class="preference-form" method="get" action="{% url 'home' %}#results">
       <fieldset class="quiz-step">
-        <legend class="step-label"><span class="step-number">1</span> Travel vibe</legend>
+        <legend class="step-label"><span class="step-number">1</span> {% translate "Travel vibe" %}</legend>
         <div class="option-row">
-          <input class="option-input" type="radio" id="vibe-cultural" name="vibe" value="cultural" {% if vibe == "cultural" %}checked{% endif %} />
-          <label class="option" for="vibe-cultural">Cultural City</label>
-
-          <input class="option-input" type="radio" id="vibe-relaxing" name="vibe" value="relaxing" {% if vibe == "relaxing" %}checked{% endif %} />
-          <label class="option" for="vibe-relaxing">Relaxing Beach</label>
-
-          <input class="option-input" type="radio" id="vibe-nature" name="vibe" value="nature" {% if vibe == "nature" %}checked{% endif %} />
-          <label class="option" for="vibe-nature">Nature &amp; Adventure</label>
-
-          <input class="option-input" type="radio" id="vibe-food" name="vibe" value="food" {% if vibe == "food" %}checked{% endif %} />
-          <label class="option" for="vibe-food">Food &amp; Culinary</label>
+          {% for key, label in vibe_options %}
+          <input class="option-input" type="radio" required id="vibe-{{ key }}" name="vibe" value="{{ key }}" {% if vibe == key %}checked{% endif %} />
+          <label class="option" for="vibe-{{ key }}">{{ label }}</label>
+          {% endfor %}
         </div>
       </fieldset>
 
       <fieldset class="quiz-step">
-        <legend class="step-label"><span class="step-number">2</span> Budget tier</legend>
+        <legend class="step-label"><span class="step-number">2</span> {% translate "Budget tier" %}</legend>
         <div class="option-row">
-          <input class="option-input budget-input" type="radio" id="budget-1" name="budget" value="1" {% if budget == "1" %}checked{% endif %} />
-          <label class="option budget-option" for="budget-1">$</label>
+          <input class="option-input budget-input" type="radio" required id="budget-1" name="budget" value="1" {% if budget == "1" %}checked{% endif %} />
+          <label class="option budget-option" for="budget-1" aria-label="{% translate "Budget tier 1: Low" %}">$</label>
 
-          <input class="option-input budget-input" type="radio" id="budget-2" name="budget" value="2" {% if budget == "2" %}checked{% endif %} />
-          <label class="option budget-option" for="budget-2">$$</label>
+          <input class="option-input budget-input" type="radio" required id="budget-2" name="budget" value="2" {% if budget == "2" %}checked{% endif %} />
+          <label class="option budget-option" for="budget-2" aria-label="{% translate "Budget tier 2: Mid-range" %}">$$</label>
 
-          <input class="option-input budget-input" type="radio" id="budget-3" name="budget" value="3" {% if budget == "3" %}checked{% endif %} />
-          <label class="option budget-option" for="budget-3">$$$</label>
+          <input class="option-input budget-input" type="radio" required id="budget-3" name="budget" value="3" {% if budget == "3" %}checked{% endif %} />
+          <label class="option budget-option" for="budget-3" aria-label="{% translate "Budget tier 3: High" %}">$$$</label>
         </div>
       </fieldset>
 
       <fieldset class="quiz-step">
-        <legend class="step-label"><span class="step-number">3</span> Season &amp; travel window</legend>
+        <legend class="step-label"><span class="step-number">3</span> {% translate "Season &amp; travel window" %}</legend>
         <div class="option-row season-row">
           <div class="season-options">
-            <input class="option-input season-input" type="radio" id="season-spring" name="season" value="spring" {% if season == "spring" %}checked{% endif %} />
-            <label class="option season-option" for="season-spring">Spring</label>
+            <input class="option-input season-input" type="radio" required id="season-spring" name="season" value="spring" {% if season == "spring" %}checked{% endif %} />
+            <label class="option season-option" for="season-spring">{% translate "Spring" %}</label>
 
-            <input class="option-input season-input" type="radio" id="season-summer" name="season" value="summer" {% if season == "summer" %}checked{% endif %} />
-            <label class="option season-option" for="season-summer">Summer</label>
+            <input class="option-input season-input" type="radio" required id="season-summer" name="season" value="summer" {% if season == "summer" %}checked{% endif %} />
+            <label class="option season-option" for="season-summer">{% translate "Summer" %}</label>
 
-            <input class="option-input season-input" type="radio" id="season-autumn" name="season" value="autumn" {% if season == "autumn" %}checked{% endif %} />
-            <label class="option season-option" for="season-autumn">Autumn</label>
+            <input class="option-input season-input" type="radio" required id="season-autumn" name="season" value="autumn" {% if season == "autumn" %}checked{% endif %} />
+            <label class="option season-option" for="season-autumn">{% translate "Autumn" %}</label>
 
-            <input class="option-input season-input" type="radio" id="season-winter" name="season" value="winter" {% if season == "winter" %}checked{% endif %} />
-            <label class="option season-option" for="season-winter">Winter</label>
+            <input class="option-input season-input" type="radio" required id="season-winter" name="season" value="winter" {% if season == "winter" %}checked{% endif %} />
+            <label class="option season-option" for="season-winter">{% translate "Winter" %}</label>
           </div>
         </div>
       </fieldset>
 
       <fieldset class="quiz-step">
-        <legend class="step-label"><span class="step-number">4</span> Currency &amp; country</legend>
+        <legend class="step-label"><span class="step-number">4</span> {% translate "Currency &amp; country" %}</legend>
         <div class="filter-row">
           <div class="select-field">
-            <label for="currency">Local currency</label>
+            <label for="currency">{% translate "Local currency" %}</label>
             <select id="currency" name="currency">
-              <option value="any" {% if currency == "any" %}selected{% endif %}>Any currency</option>
+              <option value="any" {% if not currency or currency == "any" %}selected{% endif %}>{% translate "Any currency" %}</option>
               {% for option in currency_options %}
               <option value="{{ option.code }}" {% if currency == option.code %}selected{% endif %}>{{ option.name }} ({{ option.code }})</option>
               {% endfor %}
             </select>
           </div>
           <div class="select-field">
-            <label for="country">Country</label>
+            <label for="country">{% translate "Country" %}</label>
             <select id="country" name="country">
-              <option value="any" {% if country == "any" %}selected{% endif %}>All countries</option>
+              <option value="any" {% if not country or country == "any" %}selected{% endif %}>{% translate "All countries" %}</option>
               {% for option in country_options %}
               <option value="{{ option }}" {% if country == option %}selected{% endif %}>{{ option }}</option>
               {% endfor %}
             </select>
           </div>
-          <p class="form-hint">Matching across {{ destination_count }} curated destinations and {{ currency_options|length }} local currencies.</p>
+          <p class="form-hint">
+            {% with currency_count=currency_options|length %}{% blocktranslate %}Matching across {{ destination_count }} destinations and {{ currency_count }} local currencies.{% endblocktranslate %}{% endwith %}
+          </p>
         </div>
       </fieldset>
 
+      <fieldset class="quiz-step">
+        <legend class="step-label"><span class="step-number">5</span> {% translate "Trip length &amp; budget" %}</legend>
+        <div class="filter-row">
+          <div class="select-field days-field">
+            <label for="days">{% translate "Number of days" %}</label>
+            <input id="days" name="days" type="number" min="{{ min_days }}" max="{{ max_days }}" value="{{ days }}" required />
+          </div>
+          <div class="select-field days-field">
+            <label for="max_budget">{% blocktranslate %}Total budget ({{ show }}, optional){% endblocktranslate %}</label>
+            <input id="max_budget" name="max_budget" type="number" min="1" max="{{ max_budget_amount }}" step="1" value="{{ max_budget|default_if_none:'' }}" placeholder="{% if show == "TRY" %}{% translate "e.g. 80000" %}{% else %}{% translate "e.g. 2000" %}{% endif %}" />
+          </div>
+          <div class="select-field days-field">
+            <label for="show">{% translate "Show prices in" %}</label>
+            <select id="show" name="show">
+              {% for code, symbol in display_currencies %}<option value="{{ code }}" {% if code == show %}selected{% endif %}>{{ symbol }} {{ code }}</option>{% endfor %}
+            </select>
+          </div>
+          <p class="form-hint">{% translate "Days set your hotel nights. Add a total budget to see which trips fit it (flight, stay and daily spending)." %}</p>
+        </div>
+      </fieldset>
+
+      {% include "partials/result_option_inputs.html" %}
       <div class="quiz-actions">
-        <button class="btn btn-teal generate-btn" type="submit">Generate My Trip Plan <span aria-hidden="true">→</span></button>
-        <p class="quiz-helper">Server-rendered results. No account needed.</p>
+        <button class="btn btn-teal generate-btn" type="submit">{% translate "Generate My Trip Plan" %} <span aria-hidden="true">→</span></button>
+        <a class="quiz-reset" href="{% url 'home' %}#quiz">{% translate "Reset" %}</a>
+        <p class="quiz-helper">{% translate "Free to use. No account needed." %}</p>
       </div>
     </form>
   </section>
 </section>
 
 <section class="results container" id="results" aria-labelledby="results-heading">
-  <p class="eyebrow">YOUR SHORTLIST</p>
-  <h2 class="section-title" id="results-heading">Destinations matched to your profile</h2>
+  <p class="eyebrow">{% translate "YOUR SHORTLIST" %}</p>
+  <h2 class="section-title" id="results-heading">{% translate "Destinations matched to your profile" %}</h2>
   <p class="section-subtitle">
-    {{ vibe_label }} · {{ budget_label }} budget · {{ season_label }} travel ·
-    {% if currency == "any" %}any currency{% else %}{{ currency }}{% endif %} ·
-    {% if country == "any" %}all countries{% else %}{{ country }}{% endif %}
+    {{ vibe_label }} · {% blocktranslate %}{{ budget_label }} budget{% endblocktranslate %} · {% blocktranslate %}{{ season_label }} travel{% endblocktranslate %} · {% blocktranslate count counter=days %}{{ counter }} day{% plural %}{{ counter }} days{% endblocktranslate %} ·{% if max_budget %} {% blocktranslate with amount=max_budget|in_currency:show %}up to {{ amount }}{% endblocktranslate %} ·{% endif %}
+    {% if not currency or currency == "any" %}{% translate "any currency" %}{% else %}{{ currency }}{% endif %} ·
+    {% if not country or country == "any" %}{% translate "all countries" %}{% else %}{{ country }}{% endif %}
   </p>
-  <p class="result-count">Showing {{ destinations|length }} of {{ match_count }} matching destinations.</p>
+  <p class="result-count">
+    {% with shown=destinations|length %}{% blocktranslate %}Showing {{ shown }} of {{ match_count }} matching destinations{% endblocktranslate %}{% endwith %}{% if fits_only %} {% blocktranslate with amount=max_budget|in_currency:show %}within your {{ amount }} budget{% endblocktranslate %}{% endif %}{% if order == "price" %}, {% translate "cheapest trip first" %}{% endif %}.
+  </p>
+
+  <form class="result-options" method="get" action="{% url 'home' %}#results">
+    <input type="hidden" name="vibe" value="{{ vibe }}" />
+    <input type="hidden" name="budget" value="{{ budget }}" />
+    <input type="hidden" name="season" value="{{ season }}" />
+    <input type="hidden" name="currency" value="{{ currency }}" />
+    <input type="hidden" name="country" value="{{ country }}" />
+    <input type="hidden" name="days" value="{{ days }}" />
+    {% if max_budget %}<input type="hidden" name="max_budget" value="{{ max_budget }}" />{% endif %}
+    <label for="order">{% translate "Sort by" %}</label>
+    <select id="order" name="order">
+      {% for key, label in order_options %}<option value="{{ key }}" {% if key == order %}selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select>
+    {% if max_budget %}
+      <label class="check"><input type="checkbox" name="fits" value="1" {% if fits %}checked{% endif %} /> {% blocktranslate with amount=max_budget|in_currency:show %}Only trips within my {{ amount }} budget{% endblocktranslate %}</label>
+    {% else %}
+      <span class="form-hint">{% translate "Add a total budget above to filter by budget." %}</span>
+    {% endif %}
+    <button class="btn btn-teal" type="submit">{% translate "Apply" %}</button>
+    {% if order == "price" %}<span class="form-hint">{% translate "Trips marked “+ flight” are compared without the flight." %}</span>{% endif %}
+  </form>
 
   {% if destinations %}
   <div class="destination-grid">
@@ -118,61 +161,124 @@
         <span class="card-media-label">{{ destination.country }}</span>
         <span class="weather-pill">
           {% if destination.live_weather %}
-            ☀ {{ destination.live_weather.temp }}°C
-          {% else %}
+            {{ destination.live_weather.icon }} {% blocktranslate with temp=destination.live_weather.temp %}{{ temp }}°C now{% endblocktranslate %}
+          {% elif destination.dates and destination.dates.weather %}
             ☀ {{ destination.dates.weather }}
+          {% else %}
+            ☀ {% translate "Seasonal forecast" %}
           {% endif %}
         </span>
       </div>
 
       <header class="destination-header">
         <div>
-          <p class="card-eyebrow">MATCH {{ forloop.counter }}</p>
+          <p class="card-eyebrow">{% if forloop.first %}{% translate "TOP PICK" %} · {% endif %}{% blocktranslate with number=forloop.counter %}MATCH {{ number }}{% endblocktranslate %}</p>
           <h3 class="destination-name">{{ destination.name }}</h3>
-          <p class="destination-location">{{ destination.region }}</p>
-          <p class="destination-descriptor">{{ destination.descriptor }}</p>
+          {% if destination.region %}
+            <p class="destination-location">{{ destination.region }}</p>
+          {% endif %}
+          {% if destination.descriptor %}
+            <p class="destination-descriptor">{{ destination.descriptor }}</p>
+          {% endif %}
         </div>
-        <span class="match-badge">{{ destination.match_score }}% Match</span>
+        {% if destination.match_score %}
+          <span class="match-badge">{% blocktranslate with score=destination.match_score %}{{ score }}% Match{% endblocktranslate %}</span>
+        {% endif %}
       </header>
 
       <p class="card-summary">{{ destination.summary }}</p>
 
       <div class="tag-row">
-        <span class="tag">{{ destination.vibe_label }}</span>
-        <span class="tag tag-teal">{{ destination.budget_label|capfirst }}</span>
-        <span class="tag">{{ destination.dates.range }}</span>
+        {% for label in destination.destination_vibe_labels %}
+          <span class="tag{% if label == destination.vibe_label %} tag-teal{% endif %}">{{ label }}</span>
+        {% endfor %}
+        {% if destination.source == "database" %}
+          <span class="tag">{% translate "From hotel database" %}</span>
+        {% endif %}
+        {% if destination.budget_check %}
+          {% if destination.budget_check.fits %}
+            <span class="tag tag-ok">{% blocktranslate with amount=max_budget|in_currency:show %}Fits your {{ amount }} budget{% endblocktranslate %}{% if not destination.budget_check.includes_flight %} {% translate "(excl. flight)" %}{% endif %}</span>
+          {% else %}
+            <span class="tag tag-over">{% blocktranslate with amount=destination.budget_check.difference_usd|money:show %}{{ amount }} over budget{% endblocktranslate %}{% if not destination.budget_check.includes_flight %} {% translate "(excl. flight)" %}{% endif %}</span>
+          {% endif %}
+        {% endif %}
+        {% if destination.dates and destination.dates.range %}
+          <span class="tag">{{ destination.dates.range }}</span>
+        {% endif %}
       </div>
 
       <div class="card-quick-stats">
         <div>
-          <span class="info-label">DAILY BUDGET</span>
+          <span class="info-label">{% translate "DAILY BUDGET" %}</span>
           <strong>{{ destination.daily_budget_display }}</strong>
         </div>
         <div>
-          <span class="info-label">STAYS FROM</span>
+          <span class="info-label">{% translate "STAYS FROM" %}</span>
           <strong>
-            {% with first_hotel=destination.hotels.0 %}
-              {% if first_hotel %}
-                {% if first_hotel.converted_price %}{{ first_hotel.converted_price }}{% else %}${{ first_hotel.price }}/night{% endif %}
-              {% endif %}
-            {% endwith %}
+            {% if destination.cheapest_hotel %}
+              {% blocktranslate with price=destination.cheapest_hotel.price|money:show %}{{ price }}/night{% endblocktranslate %}
+            {% else %}
+              {% translate "Varies" %}
+            {% endif %}
+          </strong>
+        </div>
+        <div>
+          <span class="info-label">{% blocktranslate count counter=days %}TRIP TOTAL · {{ counter }} DAY{% plural %}TRIP TOTAL · {{ counter }} DAYS{% endblocktranslate %}</span>
+          <strong>
+            {% if destination.trip_total %}≈ {{ destination.trip_total.total_usd|money:show }}{% if not destination.trip_total.includes_flight %}<span class="stat-note"> {% translate "+ flight" %}</span>{% endif %}{% else %}—{% endif %}
           </strong>
         </div>
       </div>
 
+      {% if destination.id %}
       <div class="card-footer-actions">
-        <a class="btn btn-teal card-detail-btn" href="{% url 'destination_detail' destination.id %}?vibe={{ vibe }}&budget={{ budget }}&season={{ season }}">
-          View Full 3-Day Plan <span aria-hidden="true">→</span>
+        <a class="btn btn-teal card-detail-btn" href="{% url 'destination_detail' destination.id %}?{{ destination.detail_query }}">
+          {% translate "View Plan, Hotels &amp; Routes" %} <span aria-hidden="true">→</span>
         </a>
       </div>
+      {% endif %}
     </article>
     {% endfor %}
   </div>
+  {% if destinations|length > 1 %}
+  <form class="compare-form" method="get" action="{% url 'compare' %}">
+    <input type="hidden" name="vibe" value="{{ vibe }}" />
+    <input type="hidden" name="budget" value="{{ budget }}" />
+    <input type="hidden" name="season" value="{{ season }}" />
+    <input type="hidden" name="currency" value="{{ currency }}" />
+    <input type="hidden" name="country" value="{{ country }}" />
+    <input type="hidden" name="days" value="{{ days }}" />
+    {% if max_budget %}<input type="hidden" name="max_budget" value="{{ max_budget }}" />{% endif %}
+    {% include "partials/result_option_inputs.html" %}
+    <p class="compare-title">⚖️ {% translate "Compare two cities side by side" %}</p>
+    <div class="select-field">
+      <label for="compare-a">{% translate "First city" %}</label>
+      <select id="compare-a" name="a">
+        {% for d in all_destinations %}<option value="{{ d.id }}" {% if d.id == destinations.0.id %}selected{% endif %}>{{ d.name }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="select-field">
+      <label for="compare-b">{% translate "Second city" %}</label>
+      <select id="compare-b" name="b">
+        {% for d in all_destinations %}<option value="{{ d.id }}" {% if d.id == destinations.1.id %}selected{% endif %}>{{ d.name }}</option>{% endfor %}
+      </select>
+    </div>
+    <button class="btn btn-teal trip-form-btn" type="submit">{% translate "Compare" %}</button>
+  </form>
+  {% endif %}
   {% else %}
   <div class="empty-state">
-    <h3>No destinations match those filters</h3>
-    <p>Try another currency or country, or reset the form to see all {{ destination_count }} destinations.</p>
-    <a class="btn btn-teal" href="{% url 'home' %}">Reset filters</a>
+    <h3>{% translate "No destinations match those filters" %}</h3>
+    <p>{% if fits_only %}{% blocktranslate with amount=max_budget|in_currency:show %}No trip fits your {{ amount }} budget for {{ days }} days. Try fewer days, a higher budget, or untick “Only trips within my budget”.{% endblocktranslate %}{% else %}{% translate "Your combination is quite specific. Try one of these:" %}{% endif %}</p>
+    <ul class="empty-tips">
+      <li>{% blocktranslate %}Set currency to <strong>Any currency</strong>{% endblocktranslate %}</li>
+      <li>{% blocktranslate %}Set country to <strong>All countries</strong>{% endblocktranslate %}</li>
+      <li>{% translate "Try a different season or budget tier" %}</li>
+    </ul>
+    <div class="empty-actions">
+      <a class="btn btn-teal" href="{% url 'home' %}#quiz">{% translate "Edit my filters" %}</a>
+      <a class="btn btn-coral" href="{% url 'home' %}">{% blocktranslate %}Reset all ({{ destination_count }} destinations){% endblocktranslate %}</a>
+    </div>
   </div>
   {% endif %}
 </section>

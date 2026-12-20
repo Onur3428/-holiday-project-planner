@@ -1,6 +1,33 @@
+# Dependencies & environment files
 node_modules/
 .venv/
 __pycache__/
 .idea/
 .env
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# SQLite database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Raw data files (remove these lines only if your CSVs are small and meant to be in Git)
+db_backend/data/
+
+# IDE / OS files
+.vscode/
+.idea/
+.DS_Store
 .DS_STORE
+Thumbs.db

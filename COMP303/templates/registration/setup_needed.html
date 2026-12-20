@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "One setup step needed" %} — Travel Advisor{% endblock %}
+{% block content %}
+<section class="container auth-page">
+  <div class="auth-card">
+    <p class="eyebrow">{% translate "ACCOUNTS" %}</p>
+    <h1 class="section-title">{% translate "One setup step needed" %}</h1>
+    <p class="section-subtitle">{% blocktranslate %}Accounts and saved trips need their database tables. Stop the server, run this once in the <code>COMP303</code> folder, then start the server again:{% endblocktranslate %}</p>
+    <pre class="code-box">python manage.py migrate</pre>
+    <p class="info-note">{% translate "Everything else on the site works without this step." %}</p>
+    <a class="btn btn-teal" href="{% url 'home' %}">{% translate "Back to home" %}</a>
+  </div>
+</section>
+{% endblock %}
