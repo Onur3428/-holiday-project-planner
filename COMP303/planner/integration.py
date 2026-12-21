@@ -212,6 +212,32 @@ def backend_planner():
 
 
 @lru_cache(maxsize=1)
+def backend_itinerary():
+    """Kaan's backend/itinerary.py (Gemini AI day plans), or None."""
+    try:
+        return _load_module("itinerary.py", "team_backend_itinerary")
+    except (FileNotFoundError, ImportError, SyntaxError) as error:
+        logger.warning("backend/itinerary.py not loaded: %s", error)
+        return None
+
+
+def city_activities(city):
+    """Activities of one database city, for the AI prompt (Kaan's data.load_activities)."""
+    data_module = backend_data()
+    if data_module is None or not hasattr(data_module, "load_activities") or not DB_PATH.exists():
+        return []
+    try:
+        activities = data_module.load_activities(str(DB_PATH), city)
+    except sqlite3.Error:
+        return []
+    # Sights first, transport and festivals left out, as for the database day plans.
+    ranked = rank_activities(
+        [{"name": a["name"], "is_free": a.get("cost") == 0, "hours": a.get("duration_hours"), **a} for a in activities]
+    )
+    return [{"name": a["name"], "cost": a.get("cost", 0), "duration_hours": a.get("duration_hours", 2)} for a in ranked]
+
+
+@lru_cache(maxsize=1)
 def backend_data():
     """Kaan's backend/data.py, or None if it cannot be loaded."""
     try:

@@ -1709,3 +1709,109 @@ button:focus-visible {
   background: #f0fdfa;
   border-color: rgba(15, 118, 110, 0.22);
 }
+
+
+
+/* === Share a trip === */
+.share-label { display: block; margin: 8px 0 6px; font-size: 12px; font-weight: 700; color: var(--muted); }
+.share-url { width: 100%; height: 42px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); color: var(--ink); font: inherit; font-size: 13px; }
+.share-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+.share-actions .btn { text-decoration: none; }
+.share-local { margin-top: 12px; }
+@media print { .share-box { display: none; } }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .share-url { background-color: #1e293b; border-color: rgba(148, 163, 184, 0.25); color: #f8fafc; }
+}
+:root[data-theme="dark"] .share-url { background-color: #1e293b; border-color: rgba(148, 163, 184, 0.25); color: #f8fafc; }
+
+/* === Packing & weather tips === */
+.packing-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; margin: 14px 0 0; padding: 0; list-style: none; }
+.packing-list li { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); font-size: 13px; line-height: 1.45; }
+.packing-icon { font-size: 18px; line-height: 1; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .packing-list li { background-color: #111827; border-color: rgba(148, 163, 184, 0.16); color: #e2e8f0; }
+}
+:root[data-theme="dark"] .packing-list li { background-color: #111827; border-color: rgba(148, 163, 184, 0.16); color: #e2e8f0; }
+
+/* The logo's dark-teal "Travel" needs a light backdrop on the dark header. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .brand-logo { background: #f8fafc; border-radius: 10px; padding: 3px 6px; }
+}
+:root[data-theme="dark"] .brand-logo { background: #f8fafc; border-radius: 10px; padding: 3px 6px; }
+
+/* === AI itinerary: note under the intro === */
+.itinerary-note { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+@media (max-width: 1100px) {
+  /* The AI page is also linked from every city plan, so the header link can go first on smaller screens. */
+  .nav-links .nav-ai { display: none; }
+}
+
+/* AI itinerary: use the light card colours also in Auto mode when the
+   computer is set to light (before, they applied only with the Light button). */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .itinerary-hero h1,
+  :root:not([data-theme="dark"]) .day-card-header h2,
+  :root:not([data-theme="dark"]) .time-block h3,
+  :root:not([data-theme="dark"]) .meal-chip strong {
+    color: #0f172a;
+    }
+  :root:not([data-theme="dark"]) .itinerary-accent,
+  :root:not([data-theme="dark"]) .day-area,
+  :root:not([data-theme="dark"]) .block-tip,
+  :root:not([data-theme="dark"]) .meal-type {
+    color: #0f766e;
+    }
+  :root:not([data-theme="dark"]) .itinerary-sub,
+  :root:not([data-theme="dark"]) .block-time,
+  :root:not([data-theme="dark"]) .meals-label,
+  :root:not([data-theme="dark"]) .meal-chip span:last-child {
+    color: #475569;
+    }
+  :root:not([data-theme="dark"]) .itinerary-form,
+  :root:not([data-theme="dark"]) .day-card {
+    background: #ffffff;
+    border-color: rgba(15, 23, 42, 0.12);
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+    }
+  :root:not([data-theme="dark"]) .itinerary-field label {
+    color: #1e293b;
+    }
+  :root:not([data-theme="dark"]) .itinerary-field input {
+    background: #f8fafc;
+    color: #0f172a;
+    border-color: rgba(15, 23, 42, 0.2);
+    }
+  :root:not([data-theme="dark"]) .itinerary-alert {
+    background: rgba(220, 38, 38, 0.08);
+    border-color: rgba(220, 38, 38, 0.35);
+    color: #991b1b;
+    }
+  :root:not([data-theme="dark"]) .day-card-header,
+  :root:not([data-theme="dark"]) .day-meals {
+    border-color: rgba(15, 23, 42, 0.1);
+    }
+  :root:not([data-theme="dark"]) .day-card .day-badge {
+    background: rgba(15, 118, 110, 0.12);
+    color: #0f766e;
+    border-color: rgba(15, 118, 110, 0.3);
+    }
+  :root:not([data-theme="dark"]) .time-block {
+    background: #f8fafc;
+    border-color: rgba(15, 23, 42, 0.1);
+    }
+  :root:not([data-theme="dark"]) .period-pill {
+    background: rgba(234, 88, 12, 0.12);
+    color: #c2410c;
+    }
+  :root:not([data-theme="dark"]) .block-detail {
+    color: #334155;
+    }
+  :root:not([data-theme="dark"]) .block-tip {
+    color: #0f766e;
+    border-top-color: rgba(15, 23, 42, 0.14);
+    }
+  :root:not([data-theme="dark"]) .meal-chip {
+    background: #f0fdfa;
+    border-color: rgba(15, 118, 110, 0.22);
+    }
+}

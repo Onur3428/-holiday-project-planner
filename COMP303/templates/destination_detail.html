@@ -206,6 +206,7 @@
     <div class="plan-actions">
       <a class="btn btn-teal" href="{% url 'destination_calendar' destination.id %}?{{ calendar_query }}">📅 {% translate "Add to my calendar (.ics)" %}</a>
       <a class="btn btn-coral" href="{% url 'destination_print' destination.id %}?{{ calendar_query }}">🖨️ {% translate "Printable plan / PDF" %}</a>
+      <a class="btn btn-teal" href="{% url 'itinerary_page' %}?{{ ai_query }}">✨ {% translate "Detailed AI itinerary" %}</a>
       {% if logged_in %}
       <form method="post" action="{% url 'save_trip' %}" class="save-trip-form">
         {% csrf_token %}

@@ -1,37 +1,42 @@
 {% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "AI itinerary" %} — Travel Advisor{% endblock %}
 
 {% block content %}
 <div class="container">
   <section class="itinerary-page">
     <div class="itinerary-hero">
-      <p class="itinerary-eyebrow">AI TRAVEL PLANNER</p>
-      <h1>Build your <span class="itinerary-accent">day-by-day</span> itinerary</h1>
-      <p class="itinerary-sub">Enter any city, trip length, and vibe to generate a structured schedule with timings, local tips, and meal spots.</p>
+      <p class="itinerary-eyebrow">{% translate "AI TRAVEL PLANNER" %}</p>
+      <h1>{% blocktranslate %}Build your <span class="itinerary-accent">day-by-day</span> itinerary{% endblocktranslate %}</h1>
+      <p class="itinerary-sub">{% translate "Enter any city, trip length, and vibe to generate a structured schedule with timings, local tips, and meal spots." %}</p>
+      <p class="itinerary-note">{% translate "Made by an AI (Google Gemini): check opening hours and places before you go. Generating can take up to a minute." %}</p>
     </div>
 
     <form class="itinerary-form" method="post" action="{% url 'generate_itinerary_view' %}">
       {% csrf_token %}
       <div class="itinerary-field">
-        <label for="city">City</label>
+        <label for="city">{% translate "City" %}</label>
         <input id="city" type="text" name="city" value="{{ destination.city|default:'Rome' }}" required>
       </div>
 
       <div class="itinerary-field">
-        <label for="country">Country</label>
+        <label for="country">{% translate "Country" %}</label>
         <input id="country" type="text" name="country" value="{{ destination.country|default:'Italy' }}" required>
       </div>
 
       <div class="itinerary-field itinerary-field--small">
-        <label for="days">Days</label>
-        <input id="days" type="number" name="days" min="1" max="14" value="{{ days|default:3 }}" required>
+        <label for="days">{% translate "Days" %}</label>
+        <input id="days" type="number" name="days" min="1" max="{{ ai_max_days }}" value="{{ days|default:3 }}" required>
       </div>
 
       <div class="itinerary-field">
-        <label for="style">Style</label>
-        <input id="style" type="text" name="style" value="{{ style|default:'Cultural' }}" placeholder="Cultural, Foodie, Relaxed...">
+        <label for="style">{% translate "Style" %}</label>
+        <input id="style" type="text" name="style" list="ai-styles" value="{{ style|default:'Cultural' }}" placeholder="{% translate "Cultural, Foodie, Relaxed..." %}">
+        <datalist id="ai-styles">{% for option in ai_styles %}<option value="{{ option }}">{% endfor %}</datalist>
       </div>
 
-      <button type="submit" class="btn btn-coral itinerary-submit">Generate Itinerary</button>
+      <button type="submit" class="btn btn-coral itinerary-submit">{% translate "Generate Itinerary" %}</button>
     </form>
 
     {% if itinerary_error %}
@@ -43,7 +48,7 @@
         {% for day in itinerary.days %}
           <article class="day-card">
             <header class="day-card-header">
-              <span class="day-badge">Day {{ day.day }}</span>
+              <span class="day-badge">{% blocktranslate with number=day.day %}Day {{ number }}{% endblocktranslate %}</span>
               <div>
                 <h2>{{ day.title }}</h2>
                 {% if day.area %}
@@ -62,7 +67,7 @@
                   <h3>{{ block.activity }}</h3>
                   <p class="block-detail">{{ block.detail }}</p>
                   {% if block.tip %}
-                    <p class="block-tip"><strong>Tip:</strong> {{ block.tip }}</p>
+                    <p class="block-tip"><strong>{% translate "Tip:" %}</strong> {{ block.tip }}</p>
                   {% endif %}
                 </div>
               {% endfor %}
@@ -70,25 +75,25 @@
 
             {% if day.meals %}
               <div class="day-meals">
-                <span class="meals-label">Where to eat</span>
+                <span class="meals-label">{% translate "Where to eat" %}</span>
                 <div class="meals-grid">
                   {% if day.meals.breakfast %}
                     <div class="meal-chip">
-                      <span class="meal-type">Breakfast</span>
+                      <span class="meal-type">{% translate "Breakfast" %}</span>
                       <strong>{{ day.meals.breakfast.place }}</strong>
                       <span>{{ day.meals.breakfast.dish }}</span>
                     </div>
                   {% endif %}
                   {% if day.meals.lunch %}
                     <div class="meal-chip">
-                      <span class="meal-type">Lunch</span>
+                      <span class="meal-type">{% translate "Lunch" %}</span>
                       <strong>{{ day.meals.lunch.place }}</strong>
                       <span>{{ day.meals.lunch.dish }}</span>
                     </div>
                   {% endif %}
                   {% if day.meals.dinner %}
                     <div class="meal-chip">
-                      <span class="meal-type">Dinner</span>
+                      <span class="meal-type">{% translate "Dinner" %}</span>
                       <strong>{{ day.meals.dinner.place }}</strong>
                       <span>{{ day.meals.dinner.dish }}</span>
                     </div>

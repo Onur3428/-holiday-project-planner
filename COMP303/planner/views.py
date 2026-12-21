@@ -8,11 +8,11 @@ from pathlib import Path
 from django.conf import settings
 from django.shortcuts import render
 from django.http import Http404, HttpResponse
+from django.views.decorators.http import require_POST
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy, gettext_noop
-from django.views.decorators.http import require_POST
 
-from . import calendar_export, integration, live_data
+from . import calendar_export, integration, live_data, packing
 from . import trip_details as td
 from .itinerary_ai import generate_itinerary
 
@@ -123,6 +123,12 @@ def load_destinations():
     path = Path(settings.BASE_DIR) / "data" / "destinations.json"
     with path.open(encoding="utf-8") as handle:
         curated = json.load(handle)["destinations"]
+    # More curated cities, kept in their own file so destinations.json stays as the team wrote it.
+    extra_path = Path(settings.BASE_DIR) / "data" / "extra_destinations.json"
+    if extra_path.exists():
+        with extra_path.open(encoding="utf-8") as handle:
+            known = {d["id"] for d in curated}
+            curated += [d for d in json.load(handle)["destinations"] if d["id"] not in known]
     return add_extra_vibes(integration.combine_destinations(curated))
 
 
@@ -315,23 +321,26 @@ def home(request):
     if country != ANY and country not in valid_countries:
         country = ANY
     days = td.parse_days(request)
-    max_budget = td.parse_budget_usd(request)
+    max_budget = td.parse_budget_amount(request)
+    show = request.display_currency
+    budget_usd = integration.budget_to_usd(max_budget, show)
     order = request.GET.get("order", "match")
     if order not in RESULT_SORTS:
         order = "match"
     fits = "1" if request.GET.get("fits") == "1" else ""
-    fits_only = bool(fits and max_budget)
+    fits_only = bool(fits and budget_usd)
 
     if order == "match" and not fits_only:
         ranked, match_count = pick_destinations(vibe, budget, season, currency, country)
     else:
         ranked, match_count = pick_with_options(
-            vibe, budget, season, currency, country, days, max_budget, order, fits_only
+            vibe, budget, season, currency, country, days, budget_usd, order, fits_only
         )
     images = td.fetch_all(destination_image, ranked)
     detail_query = td.build_query(
         vibe=vibe, budget=budget, season=season, currency=currency, country=country,
         days=days, max_budget=max_budget, order=order if order != "match" else None, fits=fits,
+        show=show,
     )
     destinations = []
     for destination, image_url in zip(ranked, images):
@@ -341,7 +350,7 @@ def home(request):
         hotel = decorated["recommended_hotel"]
         price = hotel["price"] if hotel else None
         decorated["trip_total"] = integration.trip_total(destination, price, days)
-        decorated["budget_check"] = integration.budget_check(destination, price, days, max_budget)
+        decorated["budget_check"] = integration.budget_check(destination, price, days, budget_usd)
         destinations.append(decorated)
 
     context = {
@@ -362,8 +371,7 @@ def home(request):
         "fits_only": fits_only,
         "min_days": td.MIN_DAYS,
         "max_days": td.MAX_DAYS,
-        "min_budget_usd": td.MIN_BUDGET_USD,
-        "max_budget_usd": td.MAX_BUDGET_USD,
+        "max_budget_amount": td.MAX_BUDGET_AMOUNT,
         "destination_count": len(load_destinations()),
         "all_destinations": sorted(load_destinations(), key=lambda d: d["name"]),
         "compare_query": detail_query,
@@ -445,10 +453,16 @@ def read_preferences(request):
         "currency": currency,
         "country": country,
         "days": td.parse_days(request),
-        "max_budget": td.parse_budget_usd(request),
+        "max_budget": td.parse_budget_amount(request),
+        "show": request.display_currency,
         # Trip start date for the calendar; kept only when it is a real date.
         "start": start.isoformat() if start else "",
     }
+
+
+def budget_usd(prefs):
+    """The typed budget (in the display currency) converted to USD, or None."""
+    return integration.budget_to_usd(prefs.get("max_budget"), prefs.get("show", "USD"))
 
 
 def preference_context(prefs):
@@ -458,8 +472,7 @@ def preference_context(prefs):
         "budget": str(prefs["budget"]),
         "min_days": td.MIN_DAYS,
         "max_days": td.MAX_DAYS,
-        "min_budget_usd": td.MIN_BUDGET_USD,
-        "max_budget_usd": td.MAX_BUDGET_USD,
+        "max_budget_amount": td.MAX_BUDGET_AMOUNT,
         "back_query": td.build_query(**prefs),
     }
 
@@ -501,7 +514,7 @@ def build_plan(request, destination, prefs):
     selected_price = selected["price"] if selected else None
     plan["trip_total"] = integration.trip_total(destination, selected_price, days)
     plan["budget_check"] = integration.budget_check(
-        destination, selected_price, days, prefs["max_budget"]
+        destination, selected_price, days, budget_usd(prefs)
     )
     plan["map_views"], plan["active_map"] = td.build_map_views(
         request, destination, selected, plan["routes"]
@@ -516,9 +529,34 @@ def build_plan(request, destination, prefs):
         **({"stay": stay["stay_id"]} if stay else {}),
         hotel=plan["selected_hotel"]["index"] if plan["selected_hotel"] else None,
     )
+    plan["share"] = build_share(request, destination, plan["calendar_query"])
+    plan["packing_tips"] = packing.build_tips(decorated, days, prefs["vibe"])
+    plan["ai_query"] = td.build_query(
+        city=destination.get("city", ""), country=destination.get("country", ""),
+        days=min(days, AI_MAX_DAYS), style=AI_STYLE_FOR_VIBE.get(prefs["vibe"], "Cultural"),
+    )
     plan["stay_id"] = stay["stay_id"] if stay else None
     plan["stays_count"] = count_stays(destination)
     return decorated, plan
+
+
+LOCAL_HOSTS = ("127.0.0.1", "localhost", "0.0.0.0", "[::1]")
+
+
+def build_share(request, destination, query):
+    """Link to this exact plan, plus ready-made WhatsApp and e-mail links."""
+    url = request.build_absolute_uri(f"/destination/{destination['id']}/?{query}")
+    message = _("My trip plan for %(city)s on Travel Advisor: %(url)s") % {
+        "city": destination.get("name", ""), "url": url,
+    }
+    subject = _("Trip plan: %(city)s") % {"city": destination.get("name", "")}
+    return {
+        "url": url,
+        "whatsapp": "https://wa.me/?" + urllib.parse.urlencode({"text": message}),
+        "email": "mailto:?" + urllib.parse.urlencode({"subject": subject, "body": message}, quote_via=urllib.parse.quote),
+        "is_local": request.get_host().split(":")[0] in LOCAL_HOSTS
+        or request.get_host().startswith("[::1]"),
+    }
 
 
 def destination_detail(request, dest_id):
@@ -577,7 +615,7 @@ def compare_summary(destination, prefs, image_url):
         "destination": decorated,
         "hotel": hotel,
         "trip_total": integration.trip_total(destination, price, days),
-        "budget_check": integration.budget_check(destination, price, days, prefs["max_budget"]),
+        "budget_check": integration.budget_check(destination, price, days, budget_usd(prefs)),
         "stays_count": count_stays(destination),
         "things_to_do": db_info.get("activity_count"),
         "detail_query": td.build_query(**prefs),
@@ -652,12 +690,19 @@ def destination_stays(request, dest_id):
     if sort not in STAY_SORTS:
         sort = "price"
     prices = [s["price"] for s in stays if s["price"]]
-    max_price = td.parse_int(request.GET.get("max_price"), None, 1, 100000) if request.GET.get("max_price") else None
+    # The price limit is typed in the display currency; listings are in USD.
+    max_price = td.parse_int(request.GET.get("max_price"), None, 1, td.MAX_BUDGET_AMOUNT) if request.GET.get("max_price") else None
+    show = request.display_currency
+
+    def shown_price(stay):
+        """The price exactly as the page shows it, so the filter matches what you see."""
+        price = stay["price"] or 0
+        return price if show == "USD" else integration.from_usd(price, show)
 
     shown = [
         s for s in stays
         if (not room or s["room_type"] == room)
-        and (max_price is None or (s["price"] or 0) <= max_price)
+        and (max_price is None or shown_price(s) <= max_price)
     ]
     shown.sort(key=STAY_SORTS[sort][1])
 
@@ -695,39 +740,62 @@ def destination_stays(request, dest_id):
             "next_query": td.build_query(**prefs, **filter_values, page=page + 1) if page < page_count else "",
         },
     )
-@require_POST
-def generate_itinerary_view(request):
-    city = request.POST.get("city", "Rome")
-    country = request.POST.get("country", "Italy")
-    style = request.POST.get("style", "Cultural")
-    try:
-        days = int(request.POST.get("days", 3))
-    except (TypeError, ValueError):
-        days = 3
 
-    load_fn = getattr(integration, "load_activities", None)
-    db_path = Path(settings.BASE_DIR).parent / "backend" / "travel_planner.db"
-    activities = load_fn(db_path, city) if callable(load_fn) else []
 
-    answers = {"style": style, "days": days}
-    result = generate_itinerary(city, country, days, answers, activities)
+# ---------------------------------------------------------------------------
+# AI itinerary (Iman: page and form; Kaan: backend/itinerary.py with Gemini)
+# ---------------------------------------------------------------------------
 
-    context = {
+AI_MAX_DAYS = 14
+AI_STYLES = ("Cultural", "Adventure", "Relaxing", "Foodie", "Nightlife", "Romantic", "Family")
+AI_STYLE_FOR_VIBE = {
+    "cultural": "Cultural", "nature": "Adventure", "relaxing": "Relaxing", "food": "Foodie",
+    "nightlife": "Nightlife", "romantic": "Romantic", "family": "Family",
+}
+_ai_cache = {}
+AI_CACHE_SIZE = 50
+
+
+def itinerary_form_values(source):
+    """City, country, days and style from a form or a link, cleaned up."""
+    city = (source.get("city") or "Rome").strip()[:80]
+    country = (source.get("country") or "Italy").strip()[:80]
+    style = (source.get("style") or "Cultural").strip()[:30]
+    days = td.parse_int(source.get("days"), 3, 1, AI_MAX_DAYS)
+    return city, country, days, style
+
+
+def itinerary_context(city, country, days, style):
+    return {
         "destination": {"city": city, "country": country},
         "days": days,
         "style": style,
-        "itinerary": None if "error" in result else result,
-        "itinerary_error": result.get("error"),
+        "ai_styles": AI_STYLES,
+        "ai_max_days": AI_MAX_DAYS,
     }
-    return render(request, "itinerary.html", context)
+
 
 def itinerary_page_view(request):
-    return render(
-        request,
-        "itinerary.html",
-        {
-            "destination": {"city": "Rome", "country": "Italy"},
-            "days": 3,
-            "style": "Cultural",
-        },
-    )
+    """The AI itinerary form; city pages link here with the city filled in."""
+    return render(request, "itinerary.html", itinerary_context(*itinerary_form_values(request.GET)))
+
+
+@require_POST
+def generate_itinerary_view(request):
+    city, country, days, style = itinerary_form_values(request.POST)
+    key = (city.lower(), country.lower(), days, style.lower())
+    result = _ai_cache.get(key)
+    if result is None:
+        activities = integration.city_activities(city)
+        result = generate_itinerary(city, country, days, {"style": style, "days": days}, activities)
+        # Keep good answers so the same plan does not call Gemini again.
+        if "error" not in result:
+            if len(_ai_cache) >= AI_CACHE_SIZE:
+                _ai_cache.pop(next(iter(_ai_cache)))
+            _ai_cache[key] = result
+    context = itinerary_context(city, country, days, style)
+    context.update({
+        "itinerary": None if "error" in result else result,
+        "itinerary_error": result.get("error"),
+    })
+    return render(request, "itinerary.html", context)

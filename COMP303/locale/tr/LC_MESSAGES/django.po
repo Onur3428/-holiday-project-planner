@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 22:00+0000\n"
+"POT-Creation-Date: 2026-12-21 20:45+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Travel Advisor team\n"
 "Language-Team: Turkish\n"
@@ -17,195 +17,195 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: planner/live_data.py:59
+#: planner/live_data.py:82
 msgid "Clear sky"
 msgstr "Açık"
 
-#: planner/live_data.py:60
+#: planner/live_data.py:83
 msgid "Mainly clear"
 msgstr "Çoğunlukla açık"
 
-#: planner/live_data.py:61
+#: planner/live_data.py:84
 msgid "Partly cloudy"
 msgstr "Parçalı bulutlu"
 
-#: planner/live_data.py:62
+#: planner/live_data.py:85
 msgid "Overcast"
 msgstr "Kapalı"
 
-#: planner/live_data.py:63 planner/live_data.py:64
+#: planner/live_data.py:86 planner/live_data.py:87
 msgid "Fog"
 msgstr "Sis"
 
-#: planner/live_data.py:65
+#: planner/live_data.py:88
 msgid "Light drizzle"
 msgstr "Hafif çisenti"
 
-#: planner/live_data.py:66
+#: planner/live_data.py:89
 msgid "Drizzle"
 msgstr "Çisenti"
 
-#: planner/live_data.py:67
+#: planner/live_data.py:90
 msgid "Heavy drizzle"
 msgstr "Yoğun çisenti"
 
-#: planner/live_data.py:68 planner/live_data.py:69
+#: planner/live_data.py:91 planner/live_data.py:92
 msgid "Freezing drizzle"
 msgstr "Donan çisenti"
 
-#: planner/live_data.py:70
+#: planner/live_data.py:93
 msgid "Light rain"
 msgstr "Hafif yağmur"
 
-#: planner/live_data.py:71
+#: planner/live_data.py:94
 msgid "Rain"
 msgstr "Yağmur"
 
-#: planner/live_data.py:72
+#: planner/live_data.py:95
 msgid "Heavy rain"
 msgstr "Şiddetli yağmur"
 
-#: planner/live_data.py:73 planner/live_data.py:74
+#: planner/live_data.py:96 planner/live_data.py:97
 msgid "Freezing rain"
 msgstr "Donan yağmur"
 
-#: planner/live_data.py:75
+#: planner/live_data.py:98
 msgid "Light snow"
 msgstr "Hafif kar"
 
-#: planner/live_data.py:76
+#: planner/live_data.py:99
 msgid "Snow"
 msgstr "Kar"
 
-#: planner/live_data.py:77
+#: planner/live_data.py:100
 msgid "Heavy snow"
 msgstr "Yoğun kar"
 
-#: planner/live_data.py:78
+#: planner/live_data.py:101
 msgid "Snow grains"
 msgstr "Kar taneleri"
 
-#: planner/live_data.py:79 planner/live_data.py:80
+#: planner/live_data.py:102 planner/live_data.py:103
 msgid "Rain showers"
 msgstr "Sağanak yağmur"
 
-#: planner/live_data.py:81
+#: planner/live_data.py:104
 msgid "Violent rain showers"
 msgstr "Şiddetli sağanak"
 
-#: planner/live_data.py:82
+#: planner/live_data.py:105
 msgid "Snow showers"
 msgstr "Kar sağanağı"
 
-#: planner/live_data.py:83
+#: planner/live_data.py:106
 msgid "Heavy snow showers"
 msgstr "Yoğun kar sağanağı"
 
-#: planner/live_data.py:84
+#: planner/live_data.py:107
 msgid "Thunderstorm"
 msgstr "Gök gürültülü fırtına"
 
-#: planner/live_data.py:85 planner/live_data.py:86
+#: planner/live_data.py:108 planner/live_data.py:109
 msgid "Thunderstorm with hail"
 msgstr "Dolulu fırtına"
 
-#: planner/live_data.py:119
+#: planner/live_data.py:142
 msgid "Current weather"
 msgstr "Şu anki hava"
 
-#: planner/packing.py:62
+#: planner/packing.py:79
 #, python-format
 msgid "Light, breathable clothes, a hat and sunscreen (about %(temp)s°C)"
 msgstr ""
 "Hafif, nefes alan kıyafetler, şapka ve güneş kremi (yaklaşık %(temp)s°C)"
 
-#: planner/packing.py:63
+#: planner/packing.py:80
 msgid "A refillable water bottle for hot days"
 msgstr "Sıcak günler için doldurulabilir su şişesi"
 
-#: planner/packing.py:65
+#: planner/packing.py:82
 #, python-format
 msgid "Light layers and a thin jacket (about %(temp)s°C)"
 msgstr "İnce katmanlar ve hafif bir ceket (yaklaşık %(temp)s°C)"
 
-#: planner/packing.py:67
+#: planner/packing.py:84
 #, python-format
 msgid "Warm layers and a proper jacket (about %(temp)s°C)"
 msgstr "Sıcak tutan katmanlar ve kalın bir ceket (yaklaşık %(temp)s°C)"
 
-#: planner/packing.py:69
+#: planner/packing.py:86
 #, python-format
 msgid "A warm coat, hat and gloves (about %(temp)s°C)"
 msgstr "Kalın mont, bere ve eldiven (yaklaşık %(temp)s°C)"
 
-#: planner/packing.py:71
+#: planner/packing.py:88
 msgid "A sweater for cool evenings"
 msgstr "Serin akşamlar için bir kazak"
 
-#: planner/packing.py:73
+#: planner/packing.py:90
 msgid "Check the forecast a few days before you go and pack in layers"
 msgstr "Gitmeden birkaç gün önce hava tahminine bakın ve katmanlı giyinin"
 
-#: planner/packing.py:78
+#: planner/packing.py:95
 msgid "A small umbrella or rain jacket"
 msgstr "Küçük bir şemsiye ya da yağmurluk"
 
-#: planner/packing.py:80
+#: planner/packing.py:97
 msgid "Waterproof shoes with good grip for snow"
 msgstr "Kar için kaymayan, su geçirmez ayakkabılar"
 
-#: planner/packing.py:84
+#: planner/packing.py:101
 msgid "Swimwear, sandals and a beach towel"
 msgstr "Mayo, sandalet ve plaj havlusu"
 
-#: planner/packing.py:86
+#: planner/packing.py:103
 msgid "Comfortable walking or hiking shoes"
 msgstr "Rahat yürüyüş ya da doğa yürüyüşü ayakkabıları"
 
-#: planner/packing.py:88
+#: planner/packing.py:105
 msgid "Comfortable shoes for long walks in the city"
 msgstr "Şehirde uzun yürüyüşler için rahat ayakkabılar"
 
-#: planner/packing.py:90
+#: planner/packing.py:107
 msgid ""
 "Clothes that cover shoulders and knees for mosques, temples and churches"
 msgstr ""
 "Camiler, tapınaklar ve kiliseler için omuzları ve dizleri örten kıyafetler"
 
-#: planner/packing.py:92
+#: planner/packing.py:109
 msgid "A smarter outfit for evenings out"
 msgstr "Akşam dışarı çıkmak için daha şık bir kıyafet"
 
-#: planner/packing.py:94
+#: planner/packing.py:111
 msgid "Snacks and something to keep children busy on the way"
 msgstr "Yolda çocukları oyalayacak atıştırmalıklar ve oyuncaklar"
 
-#: planner/packing.py:98
+#: planner/packing.py:115
 msgid "A carry-on bag is enough for a short trip"
 msgstr "Kısa bir gezi için kabin çantası yeterli"
 
-#: planner/packing.py:100
+#: planner/packing.py:117
 msgid "Pack for about a week and plan one laundry stop"
 msgstr ""
 "Yaklaşık bir haftalık hazırlanın ve bir kez çamaşır yıkamayı planlayın"
 
-#: planner/packing.py:107
+#: planner/packing.py:124
 #, python-format
 msgid ""
 "Plugs: type %(types)s, %(volts)s V — Turkish and most European plugs fit"
 msgstr "Prizler: %(types)s tipi, %(volts)s V — Türk ve çoğu Avrupa fişi uyar"
 
-#: planner/packing.py:109
+#: planner/packing.py:126
 #, python-format
 msgid "Plugs: type %(types)s, %(volts)s V — bring an adapter"
 msgstr "Prizler: %(types)s tipi, %(volts)s V — adaptör götürün"
 
-#: planner/packing.py:112
+#: planner/packing.py:129
 #, python-format
 msgid "Some cash in %(currency)s for markets and small shops"
 msgstr "Pazarlar ve küçük dükkânlar için biraz nakit %(currency)s"
 
-#: planner/packing.py:114
+#: planner/packing.py:131
 msgid ""
 "Your passport or ID card, and check the entry rules on the official website "
 "before you book"
@@ -293,89 +293,89 @@ msgstr[1] "%(count)s gün"
 msgid "Day %(number)s route"
 msgstr "%(number)s. gün rotası"
 
-#: planner/views.py:18
+#: planner/views.py:20
 msgid "Cultural City"
 msgstr "Kültürel Şehir"
 
-#: planner/views.py:19
+#: planner/views.py:21
 msgid "Relaxing Beach"
 msgstr "Dinlendirici Sahil"
 
-#: planner/views.py:20
+#: planner/views.py:22
 msgid "Nature & Adventure"
 msgstr "Doğa ve Macera"
 
-#: planner/views.py:21
+#: planner/views.py:23
 msgid "Food & Culinary"
 msgstr "Yemek ve Gastronomi"
 
-#: planner/views.py:26
+#: planner/views.py:28
 msgid "Nightlife & Fun"
 msgstr "Gece Hayatı ve Eğlence"
 
-#: planner/views.py:27
+#: planner/views.py:29
 msgid "Romantic Getaway"
 msgstr "Romantik Kaçamak"
 
-#: planner/views.py:28
+#: planner/views.py:30
 msgid "Family Friendly"
 msgstr "Aile Dostu"
 
-#: planner/views.py:47
+#: planner/views.py:49
 msgid "value-conscious"
 msgstr "ekonomik"
 
-#: planner/views.py:48
+#: planner/views.py:50
 msgid "mid-range"
 msgstr "orta seviye"
 
-#: planner/views.py:49
+#: planner/views.py:51
 msgid "premium"
 msgstr "lüks"
 
-#: planner/views.py:52
+#: planner/views.py:54
 msgid "spring"
 msgstr "ilkbahar"
 
-#: planner/views.py:53
+#: planner/views.py:55
 msgid "summer"
 msgstr "yaz"
 
-#: planner/views.py:54
+#: planner/views.py:56
 msgid "autumn"
 msgstr "sonbahar"
 
-#: planner/views.py:55
+#: planner/views.py:57
 msgid "winter"
 msgstr "kış"
 
-#: planner/views.py:204
+#: planner/views.py:212
 msgid "Best match"
 msgstr "En iyi eşleşme"
 
-#: planner/views.py:204
+#: planner/views.py:212
 msgid "Cheapest trip"
 msgstr "En ucuz gezi"
 
-#: planner/views.py:537
+#: planner/views.py:549
 #, python-format
 msgid "My trip plan for %(city)s on Travel Advisor: %(url)s"
 msgstr "Travel Advisor'daki %(city)s gezi planım: %(url)s"
 
-#: planner/views.py:540
+#: planner/views.py:552
 #, python-format
 msgid "Trip plan: %(city)s"
 msgstr "Gezi planı: %(city)s"
 
-#: planner/views.py:654
+#: planner/views.py:666
 msgid "Cheapest first"
 msgstr "Önce en ucuz"
 
-#: planner/views.py:655
+#: planner/views.py:667
 msgid "Most expensive first"
 msgstr "Önce en pahalı"
 
-#: planner/views.py:656
+#: planner/views.py:668
 msgid "Best rated first"
 msgstr "Önce en yüksek puanlı"
 
@@ -411,12 +411,12 @@ msgstr ""
 msgid "Back to home"
 msgstr "Ana sayfaya dön"
 
-#: templates/404.html:16 templates/base.html:58 templates/base.html:74
+#: templates/404.html:16 templates/base.html:61 templates/base.html:77
 msgid "Plan My Trip"
 msgstr "Gezimi Planla"
 
-#: templates/about.html:4 templates/about.html:6 templates/base.html:34
-#: templates/base.html:73
+#: templates/about.html:4 templates/about.html:6 templates/base.html:36
+#: templates/base.html:76
 msgid "About Us"
 msgstr "Hakkımızda"
 
@@ -573,51 +573,55 @@ msgstr ""
 msgid "Skip to main content"
 msgstr "Ana içeriğe geç"
 
-#: templates/base.html:27
+#: templates/base.html:28
 msgid "Travel Advisor home"
 msgstr "Travel Advisor ana sayfa"
 
-#: templates/base.html:31
+#: templates/base.html:33
 msgid "Main navigation"
 msgstr "Ana menü"
 
-#: templates/base.html:32 templates/base.html:71
+#: templates/base.html:34 templates/base.html:74
 msgid "Home"
 msgstr "Ana Sayfa"
 
-#: templates/base.html:33 templates/base.html:72
+#: templates/base.html:35 templates/base.html:75
 msgid "How It Works"
 msgstr "Nasıl Çalışır"
 
-#: templates/base.html:36 templates/my_trips.html:3
+#: templates/base.html:38 templates/my_trips.html:3
 msgid "My trips"
 msgstr "Gezilerim"
 
-#: templates/base.html:38 templates/registration/login.html:3
+#: templates/base.html:40 templates/registration/login.html:3
 #: templates/registration/login.html:8 templates/registration/login.html:15
 #: templates/registration/signup.html:16
 msgid "Log in"
 msgstr "Giriş yap"
 
-#: templates/base.html:48
+#: templates/base.html:42
+msgid "AI Itinerary"
+msgstr "AI Gezi Planı"
+
+#: templates/base.html:51
 #, python-format
 msgid "Theme: %(theme_label)s. Click for %(next_theme_label)s."
 msgstr "Tema: %(theme_label)s. %(next_theme_label)s için tıklayın."
 
-#: templates/base.html:49
+#: templates/base.html:52
 #, python-format
 msgid "Theme: %(theme_label)s. Switch to %(next_theme_label)s."
 msgstr "Tema: %(theme_label)s. %(next_theme_label)s temaya geç."
 
-#: templates/base.html:55
+#: templates/base.html:58
 msgid "Log out"
 msgstr "Çıkış yap"
 
-#: templates/base.html:69
+#: templates/base.html:72
 msgid "international destinations, local currency, the right time."
 msgstr "yurt dışı yerler, yerel para birimi, doğru zaman."
 
-#: templates/base.html:78
+#: templates/base.html:81
 msgid ""
 "© COMP303 group project · Yeditepe University. Prices and weather are "
 "estimates; check before you book."
@@ -885,7 +889,7 @@ msgstr "Tüm konaklamalardan seçildi"
 msgid "Selected"
 msgstr "Seçili"
 
-#: templates/destination_detail.html:101 templates/destination_detail.html:279
+#: templates/destination_detail.html:101 templates/destination_detail.html:280
 #: templates/destination_stays.html:63
 msgid "Map"
 msgstr "Harita"
@@ -894,7 +898,7 @@ msgstr "Harita"
 msgid "Use this hotel"
 msgstr "Bu oteli kullan"
 
-#: templates/destination_detail.html:107 templates/destination_detail.html:303
+#: templates/destination_detail.html:107 templates/destination_detail.html:304
 #: templates/destination_print.html:28 templates/destination_stays.html:68
 msgid "/ night"
 msgstr "/ gece"
@@ -1083,52 +1087,56 @@ msgstr "Takvimime ekle (.ics)"
 msgid "Printable plan / PDF"
 msgstr "Yazdırılabilir plan / PDF"
 
-#: templates/destination_detail.html:218
+#: templates/destination_detail.html:209
+msgid "Detailed AI itinerary"
+msgstr "Ayrıntılı AI gezi planı"
+
+#: templates/destination_detail.html:219
 msgid "Save this trip"
 msgstr "Bu geziyi kaydet"
 
-#: templates/destination_detail.html:221
+#: templates/destination_detail.html:222
 msgid "Log in to save this trip"
 msgstr "Bu geziyi kaydetmek için giriş yap"
 
-#: templates/destination_detail.html:223
+#: templates/destination_detail.html:224
 msgid "Works with Google Calendar, Outlook and Apple Calendar."
 msgstr "Google Takvim, Outlook ve Apple Takvim ile çalışır."
 
-#: templates/destination_detail.html:229
+#: templates/destination_detail.html:230
 #, python-format
 msgid "DAY %(number)s"
 msgstr "%(number)s. GÜN"
 
-#: templates/destination_detail.html:239
+#: templates/destination_detail.html:240
 msgid "Activities for this day are being finalized."
 msgstr "Bu günün etkinlikleri hazırlanıyor."
 
-#: templates/destination_detail.html:244
+#: templates/destination_detail.html:245
 #, python-format
 msgid "Open day %(number)s route in Maps"
 msgstr "%(number)s. gün rotasını Haritalar'da aç"
 
-#: templates/destination_detail.html:250
+#: templates/destination_detail.html:251
 msgid "Day-by-day itinerary coming soon."
 msgstr "Gün gün plan yakında."
 
-#: templates/destination_detail.html:255
+#: templates/destination_detail.html:256
 msgid "Packing &amp; Weather Tips"
 msgstr "Bavul ve Hava Durumu İpuçları"
 
-#: templates/destination_detail.html:256
+#: templates/destination_detail.html:257
 #, python-format
 msgid "For a %(counter)s-day %(season)s trip to %(city)s."
 msgid_plural "For a %(counter)s-day %(season)s trip to %(city)s."
 msgstr[0] "%(city)s için %(counter)s günlük %(season)s gezisi."
 msgstr[1] "%(city)s için %(counter)s günlük %(season)s gezisi."
 
-#: templates/destination_detail.html:265
+#: templates/destination_detail.html:266
 msgid "Share this trip"
 msgstr "Bu geziyi paylaş"
 
-#: templates/destination_detail.html:266
+#: templates/destination_detail.html:267
 msgid ""
 "Anyone with this link sees the same plan: city, stay, days, dates and "
 "currency. No account needed."
@@ -1136,19 +1144,19 @@ msgstr ""
 "Bu bağlantıya sahip herkes aynı planı görür: şehir, konaklama, günler, "
 "tarihler ve para birimi. Hesap gerekmez."
 
-#: templates/destination_detail.html:267
+#: templates/destination_detail.html:268
 msgid "Link to this plan (select it and copy)"
 msgstr "Bu planın bağlantısı (seçip kopyalayın)"
 
-#: templates/destination_detail.html:270
+#: templates/destination_detail.html:271
 msgid "Share on WhatsApp"
 msgstr "WhatsApp'ta paylaş"
 
-#: templates/destination_detail.html:271
+#: templates/destination_detail.html:272
 msgid "Send by e-mail"
 msgstr "E-postayla gönder"
 
-#: templates/destination_detail.html:274
+#: templates/destination_detail.html:275
 msgid ""
 "Note: the site is running on this computer (127.0.0.1), so this link only "
 "opens here. Once the site is online, the same button gives a link anyone can"
@@ -1158,16 +1166,16 @@ msgstr ""
 "yalnızca burada açılır. Site internete açıldığında aynı buton herkesin "
 "açabileceği bir bağlantı verir."
 
-#: templates/destination_detail.html:280
+#: templates/destination_detail.html:281
 msgid "Choose what the map shows"
 msgstr "Haritada ne gösterileceğini seçin"
 
-#: templates/destination_detail.html:286
+#: templates/destination_detail.html:287
 #, python-format
 msgid "Map: %(label)s"
 msgstr "Harita: %(label)s"
 
-#: templates/destination_detail.html:288
+#: templates/destination_detail.html:289
 msgid ""
 "Map by Google Maps. Day routes are walking routes that start and end at your"
 " stay."
@@ -1175,43 +1183,43 @@ msgstr ""
 "Harita: Google Haritalar. Günlük rotalar, konaklama yerinizde başlayıp biten"
 " yürüyüş rotalarıdır."
 
-#: templates/destination_detail.html:294
+#: templates/destination_detail.html:295
 msgid "From Our Travel Database"
 msgstr "Seyahat Veritabanımızdan"
 
-#: templates/destination_detail.html:297
+#: templates/destination_detail.html:298
 msgid "AVERAGE FLIGHT"
 msgstr "ORTALAMA UÇUŞ"
 
-#: templates/destination_detail.html:299
+#: templates/destination_detail.html:300
 #, python-format
 msgid "Typical flight price to %(city)s"
 msgstr "%(city)s için tipik uçuş fiyatı"
 
-#: templates/destination_detail.html:302
+#: templates/destination_detail.html:303
 msgid "TYPICAL STAY"
 msgstr "TİPİK KONAKLAMA"
 
-#: templates/destination_detail.html:304
+#: templates/destination_detail.html:305
 #, python-format
 msgid "Median of %(count)s Airbnb listings"
 msgstr "%(count)s Airbnb ilanının ortancası"
 
-#: templates/destination_detail.html:305
+#: templates/destination_detail.html:306
 #, python-format
 msgid "Original prices in %(code)s."
 msgstr "Orijinal fiyatlar %(code)s cinsinden."
 
-#: templates/destination_detail.html:308
+#: templates/destination_detail.html:309
 msgid "THINGS TO DO"
 msgstr "YAPILACAKLAR"
 
-#: templates/destination_detail.html:309
+#: templates/destination_detail.html:310
 #, python-format
 msgid "%(count)s places"
 msgstr "%(count)s yer"
 
-#: templates/destination_detail.html:312
+#: templates/destination_detail.html:313
 msgid "free"
 msgstr "ücretsiz"
 
@@ -1304,6 +1312,7 @@ msgid "Plan"
 msgstr "Plan"
 
 #: templates/destination_print.html:59 templates/destination_print.html:83
+#: templates/itinerary.html:51
 #, python-format
 msgid "Day %(number)s"
 msgstr "%(number)s. gün"
@@ -1534,7 +1543,7 @@ msgstr "Yerel para birimi"
 msgid "Any currency"
 msgstr "Tüm para birimleri"
 
-#: templates/home.html:78
+#: templates/home.html:78 templates/itinerary.html:24
 msgid "Country"
 msgstr "Ülke"
 
@@ -1733,6 +1742,74 @@ msgstr "Filtrelerimi düzenle"
 #, python-format
 msgid "Reset all (%(destination_count)s destinations)"
 msgstr "Hepsini sıfırla (%(destination_count)s yer)"
+
+#: templates/itinerary.html:4
+msgid "AI itinerary"
+msgstr "AI gezi planı"
+
+#: templates/itinerary.html:10
+msgid "AI TRAVEL PLANNER"
+msgstr "AI GEZİ PLANLAYICI"
+
+#: templates/itinerary.html:11
+msgid "Build your <span class=\"itinerary-accent\">day-by-day</span> itinerary"
+msgstr "<span class=\"itinerary-accent\">Gün gün</span> gezi planınızı oluşturun"
+
+#: templates/itinerary.html:12
+msgid ""
+"Enter any city, trip length, and vibe to generate a structured schedule with"
+" timings, local tips, and meal spots."
+msgstr ""
+"Bir şehir, gezi süresi ve tarz girin; saatleri, yerel ipuçları ve yemek "
+"yerleriyle düzenli bir program oluşturalım."
+
+#: templates/itinerary.html:13
+msgid ""
+"Made by an AI (Google Gemini): check opening hours and places before you go."
+" Generating can take up to a minute."
+msgstr ""
+"Yapay zekâ (Google Gemini) tarafından hazırlanır: gitmeden önce açılış "
+"saatlerini ve yerleri kontrol edin. Oluşturmak bir dakikaya kadar sürebilir."
+
+#: templates/itinerary.html:19
+msgid "City"
+msgstr "Şehir"
+
+#: templates/itinerary.html:29
+msgid "Days"
+msgstr "Gün"
+
+#: templates/itinerary.html:34
+msgid "Style"
+msgstr "Tarz"
+
+#: templates/itinerary.html:35
+msgid "Cultural, Foodie, Relaxed..."
+msgstr "Kültürel, Gastronomi, Dinlendirici..."
+
+#: templates/itinerary.html:39
+msgid "Generate Itinerary"
+msgstr "Gezi Planı Oluştur"
+
+#: templates/itinerary.html:70
+msgid "Tip:"
+msgstr "İpucu:"
+
+#: templates/itinerary.html:78
+msgid "Where to eat"
+msgstr "Nerede yenir"
+
+#: templates/itinerary.html:82
+msgid "Breakfast"
+msgstr "Kahvaltı"
+
+#: templates/itinerary.html:89
+msgid "Lunch"
+msgstr "Öğle yemeği"
+
+#: templates/itinerary.html:96
+msgid "Dinner"
+msgstr "Akşam yemeği"
 
 #: templates/my_trips.html:6
 msgid "MY TRIPS"
