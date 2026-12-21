@@ -32,8 +32,9 @@
 
       <div class="itinerary-field">
         <label for="style">{% translate "Style" %}</label>
-        <input id="style" type="text" name="style" list="ai-styles" value="{{ style|default:'Cultural' }}" placeholder="{% translate "Cultural, Foodie, Relaxed..." %}">
-        <datalist id="ai-styles">{% for option in ai_styles %}<option value="{{ option }}">{% endfor %}</datalist>
+        <select id="style" name="style">
+          {% for option in ai_styles %}<option value="{{ option }}" {% if option == style %}selected{% endif %}>{{ option }}</option>{% endfor %}
+        </select>
       </div>
 
       <button type="submit" class="btn btn-coral itinerary-submit">{% translate "Generate Itinerary" %}</button>
