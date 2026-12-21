@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+  <section class="itinerary-page">
+    <div class="itinerary-hero">
+      <p class="itinerary-eyebrow">AI TRAVEL PLANNER</p>
+      <h1>Build your <span class="itinerary-accent">day-by-day</span> itinerary</h1>
+      <p class="itinerary-sub">Enter any city, trip length, and vibe to generate a structured schedule with timings, local tips, and meal spots.</p>
+    </div>
+
+    <form class="itinerary-form" method="post" action="{% url 'generate_itinerary_view' %}">
+      {% csrf_token %}
+      <div class="itinerary-field">
+        <label for="city">City</label>
+        <input id="city" type="text" name="city" value="{{ destination.city|default:'Rome' }}" required>
+      </div>
+
+      <div class="itinerary-field">
+        <label for="country">Country</label>
+        <input id="country" type="text" name="country" value="{{ destination.country|default:'Italy' }}" required>
+      </div>
+
+      <div class="itinerary-field itinerary-field--small">
+        <label for="days">Days</label>
+        <input id="days" type="number" name="days" min="1" max="14" value="{{ days|default:3 }}" required>
+      </div>
+
+      <div class="itinerary-field">
+        <label for="style">Style</label>
+        <input id="style" type="text" name="style" value="{{ style|default:'Cultural' }}" placeholder="Cultural, Foodie, Relaxed...">
+      </div>
+
+      <button type="submit" class="btn btn-coral itinerary-submit">Generate Itinerary</button>
+    </form>
+
+    {% if itinerary_error %}
+      <div class="itinerary-alert" role="alert">{{ itinerary_error }}</div>
+    {% endif %}
+
+    {% if itinerary.days %}
+      <div class="itinerary-days">
+        {% for day in itinerary.days %}
+          <article class="day-card">
+            <header class="day-card-header">
+              <span class="day-badge">Day {{ day.day }}</span>
+              <div>
+                <h2>{{ day.title }}</h2>
+                {% if day.area %}
+                  <p class="day-area">{{ day.area }}</p>
+                {% endif %}
+              </div>
+            </header>
+
+            <div class="day-blocks">
+              {% for block in day.blocks %}
+                <div class="time-block">
+                  <div class="time-block-top">
+                    <span class="period-pill">{{ block.period }}</span>
+                    <span class="block-time">{{ block.time }}</span>
+                  </div>
+                  <h3>{{ block.activity }}</h3>
+                  <p class="block-detail">{{ block.detail }}</p>
+                  {% if block.tip %}
+                    <p class="block-tip"><strong>Tip:</strong> {{ block.tip }}</p>
+                  {% endif %}
+                </div>
+              {% endfor %}
+            </div>
+
+            {% if day.meals %}
+              <div class="day-meals">
+                <span class="meals-label">Where to eat</span>
+                <div class="meals-grid">
+                  {% if day.meals.breakfast %}
+                    <div class="meal-chip">
+                      <span class="meal-type">Breakfast</span>
+                      <strong>{{ day.meals.breakfast.place }}</strong>
+                      <span>{{ day.meals.breakfast.dish }}</span>
+                    </div>
+                  {% endif %}
+                  {% if day.meals.lunch %}
+                    <div class="meal-chip">
+                      <span class="meal-type">Lunch</span>
+                      <strong>{{ day.meals.lunch.place }}</strong>
+                      <span>{{ day.meals.lunch.dish }}</span>
+                    </div>
+                  {% endif %}
+                  {% if day.meals.dinner %}
+                    <div class="meal-chip">
+                      <span class="meal-type">Dinner</span>
+                      <strong>{{ day.meals.dinner.place }}</strong>
+                      <span>{{ day.meals.dinner.dish }}</span>
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

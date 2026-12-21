@@ -17,4 +17,6 @@ urlpatterns = [
     path("destination/<slug:dest_id>/stays/", views.destination_stays, name="destination_stays"),
     path("destination/<slug:dest_id>/print/", views.destination_print, name="destination_print"),
     path("destination/<slug:dest_id>/calendar.ics", views.destination_calendar, name="destination_calendar"),
+    path("itinerary/", views.itinerary_page_view, name="itinerary_page"),
+    path("itinerary/generate/", views.generate_itinerary_view, name="generate_itinerary_view"),
 ]
