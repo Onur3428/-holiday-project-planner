@@ -6,13 +6,15 @@ from functools import lru_cache
 from pathlib import Path
 
 from django.conf import settings
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 from django.http import Http404, HttpResponse
+from django.urls import reverse
+from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 from django.utils.translation import gettext as _
-from django.utils.translation import gettext_lazy, gettext_noop
+from django.utils.translation import get_language, gettext_lazy, gettext_noop
 
-from . import calendar_export, integration, live_data, packing
+from . import calendar_export, integration, live_data, packing, theme, travel_history
 from . import trip_details as td
 from .itinerary_ai import generate_itinerary
 
@@ -212,17 +214,28 @@ def pick_destinations(vibe, budget, season, currency, country):
 RESULT_SORTS = {"match": gettext_lazy("Best match"), "price": gettext_lazy("Cheapest trip")}
 
 
-def pick_with_options(vibe, budget, season, currency, country, days, max_budget, order, fits_only):
-    """Like pick_destinations, plus "only within my budget" and "cheapest first".
+def pick_with_options(
+    vibe, budget, season, currency, country, days, max_budget, order, fits_only, history=None
+):
+    """Like pick_destinations, plus the visitor's options and travel history.
 
     The order starts from the same ranking as pick_destinations (score, then
-    base_score); the options only filter or re-sort that list.
+    base_score). The travel history adds a small bonus to the score; the
+    other options only filter or re-sort that list.
     """
-    matches = filter_destinations(load_destinations(), currency, country)
+    everything = load_destinations()
+    matches = filter_destinations(everything, currency, country)
+    bonus = {}
+    if history and history.is_active:
+        matches = [item for item in matches if travel_history.keep(item, history, country)]
+        bonus = {
+            item["id"]: travel_history.assess(item, history, everything, VIBE_LABELS)[0]
+            for item in matches
+        }
     ranked = sorted(
         matches,
         key=lambda item: (
-            score_destination(item, vibe, budget, season),
+            score_destination(item, vibe, budget, season) + bonus.get(item["id"], 0),
             item.get("base_score", 0),
         ),
         reverse=True,
@@ -330,11 +343,13 @@ def home(request):
     fits = "1" if request.GET.get("fits") == "1" else ""
     fits_only = bool(fits and budget_usd)
 
-    if order == "match" and not fits_only:
+    history = travel_history.from_cookie(request, load_destinations())
+
+    if order == "match" and not fits_only and not history.is_active:
         ranked, match_count = pick_destinations(vibe, budget, season, currency, country)
     else:
         ranked, match_count = pick_with_options(
-            vibe, budget, season, currency, country, days, budget_usd, order, fits_only
+            vibe, budget, season, currency, country, days, budget_usd, order, fits_only, history
         )
     images = td.fetch_all(destination_image, ranked)
     detail_query = td.build_query(
@@ -346,6 +361,9 @@ def home(request):
     for destination, image_url in zip(ranked, images):
         decorated = decorate_destination(destination, vibe, budget, season, days, image_url)
         decorated["detail_query"] = detail_query
+        decorated["history_note"] = travel_history.card_note(
+            destination, history, load_destinations(), VIBE_LABELS
+        )
         # Card estimate uses the hotel recommended for the chosen budget tier.
         hotel = decorated["recommended_hotel"]
         price = hotel["price"] if hotel else None
@@ -379,8 +397,51 @@ def home(request):
         "budget_label": str(BUDGET_LABELS[budget]),
         "season_label": str(SEASON_LABELS[season]),
         "vibe_label": str(VIBE_LABELS[vibe]),
+        **travel_history.form_context(
+            history, load_destinations(), turkish=(get_language() or "").startswith("tr")
+        ),
     }
     return render(request, "home.html", context)
+
+
+TRIP_FORM_FIELDS = (
+    "vibe", "budget", "season", "currency", "country", "days", "max_budget", "show", "order", "fits",
+)
+
+
+# No CSRF check: it only sets the visitor's own preference cookie, like the
+# theme link, and the main form must keep working when cookies are blocked.
+@csrf_exempt
+@require_POST
+def plan_trip(request):
+    """Receive the trip form: history to the cookie, the rest to the address."""
+    answers = {name: request.POST[name] for name in TRIP_FORM_FIELDS if request.POST.get(name)}
+    response = redirect(f"{reverse('home')}?{urllib.parse.urlencode(answers)}#results")
+    travel_history.save(response, travel_history.from_form(request.POST, load_destinations()))
+    return response
+
+
+@require_POST
+def clear_travel_history(request):
+    response = redirect(theme.safe_url(request, request.POST.get("next")))
+    travel_history.save(response, travel_history.History())
+    return response
+
+
+@require_POST
+def mark_visited(request, dest_id):
+    """"Have you been here?" on a city page: add, change or remove the city."""
+    destination = get_destination(dest_id)
+    history = travel_history.from_cookie(request, load_destinations())
+    feeling = request.POST.get("feeling")
+    if feeling in travel_history.FEELINGS and not history.is_home(destination):
+        history.been = "yes"
+        history.visited[destination["id"]] = feeling
+    else:
+        history.visited.pop(destination["id"], None)
+    response = redirect(theme.safe_url(request, request.POST.get("next")))
+    travel_history.save(response, history)
+    return response
 
 
 def about(request):
@@ -531,6 +592,14 @@ def build_plan(request, destination, prefs):
     )
     plan["share"] = build_share(request, destination, plan["calendar_query"])
     plan["packing_tips"] = packing.build_tips(decorated, days, prefs["vibe"])
+    history = travel_history.from_cookie(request, load_destinations())
+    decorated["history_note"] = travel_history.card_note(
+        destination, history, load_destinations(), VIBE_LABELS
+    )
+    plan["visited_feeling"] = history.visited.get(destination["id"], "")
+    plan["history_feelings"] = travel_history.FEELINGS.items()
+    if history.first_trip and not history.is_home(destination):
+        plan["packing_tips"] = travel_history.first_trip_tips() + plan["packing_tips"]
     plan["ai_query"] = td.build_query(
         city=destination.get("city", ""), country=destination.get("country", ""),
         days=min(days, AI_MAX_DAYS), style=AI_STYLE_FOR_VIBE.get(prefs["vibe"], "Cultural"),

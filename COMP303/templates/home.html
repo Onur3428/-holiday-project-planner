@@ -15,10 +15,10 @@
   <section class="form-card" id="quiz" aria-labelledby="form-title">
     <div class="form-heading">
       <h2 id="form-title">{% translate "Build your trip profile" %}</h2>
-      <span class="step-counter">{% translate "5 QUICK CHOICES" %}</span>
+      <span class="step-counter">{% translate "5 QUICK CHOICES + 1 OPTIONAL" %}</span>
     </div>
 
-    <form class="preference-form" method="get" action="{% url 'home' %}#results">
+    <form class="preference-form" method="post" action="{% url 'plan_trip' %}">
       <fieldset class="quiz-step">
         <legend class="step-label"><span class="step-number">1</span> {% translate "Travel vibe" %}</legend>
         <div class="option-row">
@@ -110,6 +110,8 @@
         </div>
       </fieldset>
 
+      {% include "partials/travel_history_step.html" %}
+
       {% include "partials/result_option_inputs.html" %}
       <div class="quiz-actions">
         <button class="btn btn-teal generate-btn" type="submit">{% translate "Generate My Trip Plan" %} <span aria-hidden="true">→</span></button>
@@ -131,6 +133,26 @@
   <p class="result-count">
     {% with shown=destinations|length %}{% blocktranslate %}Showing {{ shown }} of {{ match_count }} matching destinations{% endblocktranslate %}{% endwith %}{% if fits_only %} {% blocktranslate with amount=max_budget|in_currency:show %}within your {{ amount }} budget{% endblocktranslate %}{% endif %}{% if order == "price" %}, {% translate "cheapest trip first" %}{% endif %}.
   </p>
+
+  {% if history.been %}
+  <form class="history-bar" method="post" action="{% url 'clear_travel_history' %}">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.get_full_path }}#results" />
+    <p>
+      {% if history.first_trip %}
+        🌱 {% if history.home %}{% translate "First trip abroad: cities closer to home get a small boost." %}{% else %}{% translate "First trip abroad: choose your home country in step 6 to see closer cities first." %}{% endif %}
+      {% elif history_cities %}
+        🧳 {% blocktranslate count counter=history_cities %}{{ counter }} city visited{% plural %}{{ counter }} cities visited{% endblocktranslate %} · {% blocktranslate count counter=history_country_count %}{{ counter }} country{% plural %}{{ counter }} countries{% endblocktranslate %}.
+        {% if history.mood == "new" %}{% translate "Cities unlike those get a small boost." %}{% else %}{% translate "Cities like the ones you enjoyed get a small boost." %}{% endif %}
+        {% if history.hide %}{% translate "Places you've been are hidden." %}{% endif %}
+      {% else %}
+        🧳 {% translate "Tick the cities you have visited in step 6 to personalise this list." %}
+      {% endif %}
+    </p>
+    <a href="#history">{% translate "Change" %}</a>
+    <button class="link-button" type="submit">{% translate "Clear my travel history" %}</button>
+  </form>
+  {% endif %}
 
   <form class="result-options" method="get" action="{% url 'home' %}#results">
     <input type="hidden" name="vibe" value="{{ vibe }}" />
@@ -187,11 +209,17 @@
       </header>
 
       <p class="card-summary">{{ destination.summary }}</p>
+      {% if destination.history_note.reason %}<p class="history-reason">🧭 {{ destination.history_note.reason }}</p>{% endif %}
 
       <div class="tag-row">
         {% for label in destination.destination_vibe_labels %}
           <span class="tag{% if label == destination.vibe_label %} tag-teal{% endif %}">{{ label }}</span>
         {% endfor %}
+        {% if destination.history_note.visited %}
+          <span class="tag tag-visited">📍 {% translate "You've been here" %} · {{ destination.history_note.visited }}</span>
+        {% elif destination.history_note.home %}
+          <span class="tag">🏠 {% translate "In your home country" %}</span>
+        {% endif %}
         {% if destination.source == "database" %}
           <span class="tag">{% translate "From hotel database" %}</span>
         {% endif %}

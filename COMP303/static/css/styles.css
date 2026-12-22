@@ -1815,3 +1815,54 @@ button:focus-visible {
     border-color: rgba(15, 118, 110, 0.22);
     }
 }
+
+/* ---------- Step 6: travel history (no JavaScript) ---------- */
+.step-optional { margin-left: 6px; font-size: 11px; font-weight: 600; color: var(--muted); text-transform: lowercase; }
+.history-details { margin-top: 16px; }
+.history-question { margin: 18px 0 8px; font-size: 13px; font-weight: 700; color: var(--ink); }
+.history-region-name { margin: 12px 0 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.history-cities { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+.history-city { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 42px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); color: var(--ink); }
+.history-city label { flex: 1 1 auto; font-size: 13px; font-weight: 600; cursor: pointer; }
+.history-city small { font-weight: 400; color: var(--muted); }
+.history-city select { flex: 0 0 auto; max-width: 110px; height: 30px; border: 1px solid var(--line); border-radius: 8px; background: var(--white); color: var(--ink); font: inherit; font-size: 12px; }
+@media (max-width: 600px) {
+  .history-cities { grid-template-columns: 1fr 1fr; }
+  .history-city { flex-wrap: wrap; }
+  .history-city small { display: block; }
+  .history-city select { flex: 1 1 100%; max-width: none; }
+}
+.history-hide { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 13px; font-weight: 600; color: var(--ink); cursor: pointer; }
+/* Only show what the answers so far need. A browser without :has() ignores
+   these lines and simply shows everything. */
+.history-step:has(#been-skip:checked) .history-details,
+.history-step:not(:has(#been-yes:checked)) .history-visited,
+.history-city:not(:has(:checked[type="checkbox"])) select { display: none; }
+.history-city:has(:checked[type="checkbox"]) { border-color: var(--teal); background: var(--mist); }
+
+.history-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0 0 20px; padding: 10px 14px; border-radius: 12px; background: var(--mist); color: var(--ink); font-size: 13px; }
+.history-bar p { flex: 1 1 320px; margin: 0; }
+.history-bar a, .link-button { padding: 0; border: 0; background: none; color: var(--teal); font: inherit; font-size: 13px; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.history-reason { margin: 8px 0 0; font-size: 13px; font-weight: 600; color: var(--teal); }
+.destination-card .history-reason { margin: 0 0 12px; }
+.tag-visited { background: var(--mist); color: var(--teal); }
+.visited-form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; font-size: 13px; scroll-margin-top: 100px; }
+.visited-form button.tag { border: 0; font-family: inherit; cursor: pointer; }
+.history-step { scroll-margin-top: 100px; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) :is(.history-question, .history-hide, .history-city, .history-city select, .history-bar) { color: #f8fafc; }
+  :root:not([data-theme="light"]) :is(.history-city, .history-city select) { background-color: #1e293b; border-color: rgba(148, 163, 184, 0.25); }
+  :root:not([data-theme="light"]) .history-city:has(:checked[type="checkbox"]) { background-color: #134e4a; border-color: #2dd4bf; }
+  :root:not([data-theme="light"]) .history-bar { background: #1e293b; }
+  :root:not([data-theme="light"]) :is(.history-city small, .history-region-name, .step-optional) { color: #94a3b8; }
+  :root:not([data-theme="light"]) :is(.history-reason, .history-bar a, .link-button) { color: #5eead4; }
+  :root:not([data-theme="light"]) .tag-visited { background: #134e4a; color: #ccfbf1; }
+}
+:root[data-theme="dark"] :is(.history-question, .history-hide, .history-city, .history-city select, .history-bar) { color: #f8fafc; }
+:root[data-theme="dark"] :is(.history-city, .history-city select) { background-color: #1e293b; border-color: rgba(148, 163, 184, 0.25); }
+:root[data-theme="dark"] .history-city:has(:checked[type="checkbox"]) { background-color: #134e4a; border-color: #2dd4bf; }
+:root[data-theme="dark"] .history-bar { background: #1e293b; }
+:root[data-theme="dark"] :is(.history-city small, .history-region-name, .step-optional) { color: #94a3b8; }
+:root[data-theme="dark"] :is(.history-reason, .history-bar a, .link-button) { color: #5eead4; }
+:root[data-theme="dark"] .tag-visited { background: #134e4a; color: #ccfbf1; }

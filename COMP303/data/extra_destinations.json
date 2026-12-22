@@ -998,6 +998,1665 @@
           "note": "per person / day, mid-range travel"
         }
       }
+    },
+    {
+      "id": "vienna",
+      "city": "Vienna",
+      "country": "Austria",
+      "name": "Vienna, Austria",
+      "region": "Eastern Austria",
+      "descriptor": "Palaces · Music · Coffee Houses",
+      "vibes": [
+        "cultural",
+        "romantic"
+      ],
+      "related_vibes": [
+        "food",
+        "family"
+      ],
+      "best_seasons": [
+        "spring",
+        "autumn"
+      ],
+      "budget_fit": [
+        2,
+        3
+      ],
+      "base_score": 89,
+      "date_windows": {
+        "spring": {
+          "range": "May 08 – May 15",
+          "note": "7 days · Palace gardens in bloom",
+          "weather": "Mild 20°C days",
+          "reason": "Comfortable sightseeing · 8.7/10 experience score",
+          "context": "palace gardens in bloom, mild 20°C days, open-air cafés"
+        },
+        "summer": {
+          "range": "Jul 10 – Jul 17",
+          "note": "7 days · Danube summer",
+          "weather": "Warm 27°C days",
+          "reason": "Busy but lively · 8.1/10 experience score",
+          "context": "open-air film and music evenings, warm 27°C days, river beaches"
+        },
+        "autumn": {
+          "range": "Oct 02 – Oct 09",
+          "note": "7 days · Wine tavern season",
+          "weather": "Crisp 16°C days",
+          "reason": "Fewer crowds · 8.6/10 experience score",
+          "context": "new wine in the taverns, crisp 16°C days, concert season"
+        },
+        "winter": {
+          "range": "Dec 04 – Dec 11",
+          "note": "7 days · Christmas markets",
+          "weather": "Cold 4°C days",
+          "reason": "Festive but cold · 8.5/10 experience score",
+          "context": "Christmas markets, cold 4°C days, coffee houses"
+        },
+        "flexible": {
+          "range": "May 08 – May 15",
+          "note": "7 days · Palace gardens in bloom",
+          "weather": "Mild 20°C days",
+          "reason": "Comfortable sightseeing · 8.7/10 experience score",
+          "context": "palace gardens in bloom, mild 20°C days, open-air cafés"
+        }
+      },
+      "hotels": [
+        {
+          "name": "Guesthouse in Leopoldstadt",
+          "neighborhood": "Leopoldstadt",
+          "price": 95,
+          "type_note": "typical price"
+        },
+        {
+          "name": "Hotel near Naschmarkt",
+          "neighborhood": "Wieden",
+          "price": 160,
+          "type_note": "typical price"
+        },
+        {
+          "name": "Classic hotel by the Ringstrasse",
+          "neighborhood": "Innere Stadt",
+          "price": 290,
+          "type_note": "typical price"
+        }
+      ],
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Imperial Centre",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:30 AM",
+              "activity": "St. Stephen's Cathedral",
+              "detail": "Climb the south tower for the patterned roof"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Hofburg & Spanish Riding School",
+              "detail": "The winter palace of the Habsburgs"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Vienna State Opera",
+              "detail": "Opera, ballet or a guided visit"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "title": "Schönbrunn & Markets",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:30 AM",
+              "activity": "Schönbrunn Palace",
+              "detail": "State rooms, gardens and the Gloriette view"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Naschmarkt",
+              "detail": "Food stalls and small restaurants"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Coffee house evening",
+              "detail": "Sachertorte or apple strudel with a melange"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "title": "Art & the Prater",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:30 AM",
+              "activity": "Belvedere Palace",
+              "detail": "Klimt's The Kiss in a baroque palace"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Kunsthistorisches Museum",
+              "detail": "Bruegel, Vermeer and a grand staircase"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Prater & Giant Ferris Wheel",
+              "detail": "City lights from the 1897 wheel"
+            }
+          ]
+        }
+      ],
+      "currency": {
+        "name": "Euro",
+        "code": "EUR",
+        "symbol": "€",
+        "daily_budget": {
+          "min": 100,
+          "max": 240,
+          "note": "per person / day, mid-range travel"
+        }
+      }
+    },
+    {
+      "id": "athens",
+      "city": "Athens",
+      "country": "Greece",
+      "name": "Athens, Greece",
+      "region": "Attica, Greece",
+      "descriptor": "Acropolis · Tavernas · Sea Nearby",
+      "vibes": [
+        "cultural",
+        "food"
+      ],
+      "related_vibes": [
+        "nightlife",
+        "relaxing"
+      ],
+      "best_seasons": [
+        "spring",
+        "autumn"
+      ],
+      "budget_fit": [
+        1,
+        2
+      ],
+      "base_score": 90,
+      "date_windows": {
+        "spring": {
+          "range": "Apr 24 – May 01",
+          "note": "7 days · Wildflowers around the ruins",
+          "weather": "Warm 23°C days",
+          "reason": "Best walking weather · 8.8/10 experience score",
+          "context": "wildflowers around the ruins, warm 23°C days, long evenings"
+        },
+        "summer": {
+          "range": "Jul 03 – Jul 10",
+          "note": "7 days · Festival nights",
+          "weather": "Hot 34°C days",
+          "reason": "Very hot at midday · 7.6/10 experience score",
+          "context": "open-air theatre festival, hot 34°C days, rooftop evenings"
+        },
+        "autumn": {
+          "range": "Oct 02 – Oct 09",
+          "note": "7 days · Warm sea, calmer sights",
+          "weather": "Warm 25°C days",
+          "reason": "Sea still warm · 8.8/10 experience score",
+          "context": "warm sea, 25°C days, calmer sights"
+        },
+        "winter": {
+          "range": "Jan 23 – Jan 30",
+          "note": "7 days · Quiet museums",
+          "weather": "Mild 14°C days, some rain",
+          "reason": "Low prices · 7.8/10 experience score",
+          "context": "quiet museums, mild 14°C days, some rain"
+        },
+        "flexible": {
+          "range": "Oct 02 – Oct 09",
+          "note": "7 days · Warm sea, calmer sights",
+          "weather": "Warm 25°C days",
+          "reason": "Sea still warm · 8.8/10 experience score",
+          "context": "warm sea, 25°C days, calmer sights"
+        }
+      },
+      "hotels": [
+        {
+          "name": "Guesthouse in Koukaki",
+          "neighborhood": "Koukaki",
+          "price": 70,
+          "type_note": "typical price"
+        },
+        {
+          "name": "Hotel near Syntagma",
+          "neighborhood": "Syntagma",
+          "price": 130,
+          "type_note": "typical price"
+        },
+        {
+          "name": "Acropolis-view hotel in Plaka",
+          "neighborhood": "Plaka",
+          "price": 240,
+          "type_note": "typical price"
+        }
+      ],
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "The Acropolis",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:30 AM",
+              "activity": "Acropolis & Parthenon",
+              "detail": "Go early, before the heat and the groups"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Acropolis Museum",
+              "detail": "The original sculptures, one floor per era"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Dinner in Plaka",
+              "detail": "Old lanes and tavernas under the rock"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "title": "Ancient Agora & Markets",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:30 AM",
+              "activity": "Ancient Agora & Temple of Hephaestus",
+              "detail": "The best-preserved Greek temple"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Monastiraki & Central Market",
+              "detail": "Flea market, spices and street food"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Lycabettus Hill",
+              "detail": "Sunset over the whole city"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "title": "Museums & the Sea",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:30 AM",
+              "activity": "National Archaeological Museum",
+              "detail": "The Mask of Agamemnon and Cycladic figures"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Temple of Poseidon at Sounion",
+              "detail": "Clifftop temple, about 70 km from the city"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Seafood by the Athens Riviera",
+              "detail": "Grilled fish near the water"
+            }
+          ]
+        }
+      ],
+      "currency": {
+        "name": "Euro",
+        "code": "EUR",
+        "symbol": "€",
+        "daily_budget": {
+          "min": 75,
+          "max": 180,
+          "note": "per person / day, mid-range travel"
+        }
+      }
+    },
+    {
+      "id": "sarajevo",
+      "city": "Sarajevo",
+      "country": "Bosnia and Herzegovina",
+      "name": "Sarajevo, Bosnia and Herzegovina",
+      "region": "Sarajevo Canton, Bosnia and Herzegovina",
+      "descriptor": "Ottoman Bazaar · Mountains · Coffee",
+      "vibes": [
+        "cultural",
+        "food"
+      ],
+      "related_vibes": [
+        "nature",
+        "family"
+      ],
+      "best_seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "budget_fit": [
+        1
+      ],
+      "base_score": 88,
+      "date_windows": {
+        "spring": {
+          "range": "May 15 – May 22",
+          "note": "7 days · Green hills",
+          "weather": "Mild 19°C days",
+          "reason": "Pleasant walking weather · 8.5/10 experience score",
+          "context": "green hills, mild 19°C days, café terraces"
+        },
+        "summer": {
+          "range": "Jul 17 – Jul 24",
+          "note": "7 days · Cool mountain evenings",
+          "weather": "Warm 27°C days",
+          "reason": "Cooler than the coast · 8.4/10 experience score",
+          "context": "warm 27°C days, cool evenings, mountain walks"
+        },
+        "autumn": {
+          "range": "Sep 25 – Oct 02",
+          "note": "7 days · Golden hills",
+          "weather": "Pleasant 20°C days",
+          "reason": "Fewer visitors · 8.5/10 experience score",
+          "context": "golden hills, pleasant 20°C days, fewer visitors"
+        },
+        "winter": {
+          "range": "Jan 23 – Jan 30",
+          "note": "7 days · Olympic ski slopes",
+          "weather": "Cold 3°C days, snow in the hills",
+          "reason": "Good for skiing · 8.0/10 experience score",
+          "context": "ski slopes nearby, cold 3°C days, snow in the hills"
+        },
+        "flexible": {
+          "range": "May 15 – May 22",
+          "note": "7 days · Green hills",
+          "weather": "Mild 19°C days",
+          "reason": "Pleasant walking weather · 8.5/10 experience score",
+          "context": "green hills, mild 19°C days, café terraces"
+        }
+      },
+      "hotels": [
+        {
+          "name": "Guesthouse in Bistrik",
+          "neighborhood": "Bistrik",
+          "price": 40,
+          "type_note": "typical price"
+        },
+        {
+          "name": "Hotel near Baščaršija",
+          "neighborhood": "Baščaršija",
+          "price": 75,
+          "type_note": "typical price"
+        },
+        {
+          "name": "City hotel in Marijin Dvor",
+          "neighborhood": "Marijin Dvor",
+          "price": 130,
+          "type_note": "typical price"
+        }
+      ],
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Baščaršija",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:30 AM",
+              "activity": "Baščaršija bazaar & Sebilj fountain",
+              "detail": "Coppersmith lanes in the Ottoman quarter"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Gazi Husrev-beg Mosque",
+              "detail": "The city's great 16th-century mosque"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Ćevapi and Bosnian coffee",
+              "detail": "The classic Sarajevo evening"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "title": "History & Views",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:30 AM",
+              "activity": "Latin Bridge & museum",
+              "detail": "Where the 1914 assassination took place"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Vijećnica (City Hall)",
+              "detail": "The restored Moorish-style library"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Yellow Fortress",
+              "detail": "The favourite sunset spot above the old town"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "title": "Tunnel & Trebević",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:30 AM",
+              "activity": "Tunnel of Hope",
+              "detail": "The wartime tunnel under the airport"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Trebević cable car",
+              "detail": "The abandoned Olympic bobsleigh track"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Dinner in the old town",
+              "detail": "Burek, dolma and grilled meat"
+            }
+          ]
+        }
+      ],
+      "currency": {
+        "name": "Convertible Mark",
+        "code": "BAM",
+        "symbol": "KM ",
+        "daily_budget": {
+          "min": 70,
+          "max": 160,
+          "note": "per person / day, mid-range travel"
+        }
+      }
+    },
+    {
+      "id": "tbilisi",
+      "city": "Tbilisi",
+      "country": "Georgia",
+      "name": "Tbilisi, Georgia",
+      "region": "Eastern Georgia",
+      "descriptor": "Sulphur Baths · Wine · Old Balconies",
+      "vibes": [
+        "food",
+        "cultural"
+      ],
+      "related_vibes": [
+        "nature",
+        "nightlife",
+        "relaxing"
+      ],
+      "best_seasons": [
+        "spring",
+        "autumn"
+      ],
+      "budget_fit": [
+        1
+      ],
+      "base_score": 88,
+      "date_windows": {
+        "spring": {
+          "range": "May 08 – May 15",
+          "note": "7 days · Green hills",
+          "weather": "Mild 22°C days",
+          "reason": "Best walking weather · 8.6/10 experience score",
+          "context": "green hills, mild 22°C days, open-air dining"
+        },
+        "summer": {
+          "range": "Jul 03 – Jul 10",
+          "note": "7 days · Escape to the mountains",
+          "weather": "Hot 32°C days",
+          "reason": "Hot in the city · 7.7/10 experience score",
+          "context": "hot 32°C days, cool mountain trips"
+        },
+        "autumn": {
+          "range": "Sep 25 – Oct 02",
+          "note": "7 days · Wine harvest",
+          "weather": "Warm 24°C days",
+          "reason": "Harvest season · 8.9/10 experience score",
+          "context": "wine harvest, warm 24°C days, clear skies"
+        },
+        "winter": {
+          "range": "Jan 23 – Jan 30",
+          "note": "7 days · Baths and ski trips",
+          "weather": "Cool 7°C days",
+          "reason": "Quiet and cheap · 7.8/10 experience score",
+          "context": "hot sulphur baths, cool 7°C days, ski resorts nearby"
+        },
+        "flexible": {
+          "range": "Sep 25 – Oct 02",
+          "note": "7 days · Wine harvest",
+          "weather": "Warm 24°C days",
+          "reason": "Harvest season · 8.9/10 experience score",
+          "context": "wine harvest, warm 24°C days, clear skies"
+        }
+      },
+      "hotels": [
+        {
+          "name": "Guesthouse in Avlabari",
+          "neighborhood": "Avlabari",
+          "price": 35,
+          "type_note": "typical price"
+        },
+        {
+          "name": "Hotel in Sololaki",
+          "neighborhood": "Sololaki",
+          "price": 75,
+          "type_note": "typical price"
+        },
+        {
+          "name": "Design hotel in Vera",
+          "neighborhood": "Vera",
+          "price": 150,
+          "type_note": "typical price"
+        }
+      ],
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Old Tbilisi",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:30 AM",
+              "activity": "Old town & Abanotubani baths",
+              "detail": "Carved balconies and domed sulphur baths"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Narikala Fortress",
+              "detail": "Cable car up, views over the Kura river"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Georgian feast",
+              "detail": "Khachapuri, khinkali and amber wine"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "title": "Mtskheta",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:30 AM",
+              "activity": "Jvari Monastery",
+              "detail": "Hilltop church above two rivers"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Svetitskhoveli Cathedral",
+              "detail": "The old capital Mtskheta, half an hour away"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Rustaveli Avenue",
+              "detail": "Theatres, cafés and evening walks"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "title": "City Views",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:30 AM",
+              "activity": "Holy Trinity Cathedral",
+              "detail": "One of the largest Orthodox churches"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Dry Bridge flea market",
+              "detail": "Soviet cameras, art and antiques"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Mtatsminda Park",
+              "detail": "Funicular and city lights"
+            }
+          ]
+        }
+      ],
+      "currency": {
+        "name": "Georgian Lari",
+        "code": "GEL",
+        "symbol": "₾",
+        "daily_budget": {
+          "min": 100,
+          "max": 240,
+          "note": "per person / day, mid-range travel"
+        }
+      }
+    },
+    {
+      "id": "seoul",
+      "city": "Seoul",
+      "country": "South Korea",
+      "name": "Seoul, South Korea",
+      "region": "Seoul Capital Area, South Korea",
+      "descriptor": "Palaces · Street Food · Night Markets",
+      "vibes": [
+        "food",
+        "nightlife",
+        "cultural"
+      ],
+      "related_vibes": [
+        "family"
+      ],
+      "best_seasons": [
+        "spring",
+        "autumn"
+      ],
+      "budget_fit": [
+        2,
+        3
+      ],
+      "base_score": 91,
+      "date_windows": {
+        "spring": {
+          "range": "Apr 03 – Apr 10",
+          "note": "7 days · Cherry blossoms",
+          "weather": "Mild 16°C days",
+          "reason": "Blossom season · 8.9/10 experience score",
+          "context": "cherry blossoms, mild 16°C days, palace gardens"
+        },
+        "summer": {
+          "range": "Jul 10 – Jul 17",
+          "note": "7 days · Monsoon season",
+          "weather": "Hot 29°C days, rainy spells",
+          "reason": "Humid and wet · 7.2/10 experience score",
+          "context": "monsoon season, hot 29°C days, rainy spells"
+        },
+        "autumn": {
+          "range": "Oct 16 – Oct 23",
+          "note": "7 days · Autumn colours",
+          "weather": "Crisp 19°C days",
+          "reason": "Clear skies · 9.0/10 experience score",
+          "context": "autumn colours, crisp 19°C days, clear skies"
+        },
+        "winter": {
+          "range": "Jan 23 – Jan 30",
+          "note": "7 days · Palaces in winter",
+          "weather": "Cold 2°C days, dry air",
+          "reason": "Cold but bright · 7.7/10 experience score",
+          "context": "cold 2°C days, dry air, saunas and hot soups"
+        },
+        "flexible": {
+          "range": "Oct 16 – Oct 23",
+          "note": "7 days · Autumn colours",
+          "weather": "Crisp 19°C days",
+          "reason": "Clear skies · 9.0/10 experience score",
+          "context": "autumn colours, crisp 19°C days, clear skies"
+        }
+      },
+      "hotels": [
+        {
+          "name": "Guesthouse in Hongdae",
+          "neighborhood": "Hongdae",
+          "price": 60,
+          "type_note": "typical price"
+        },
+        {
+          "name": "Hotel in Myeong-dong",
+          "neighborhood": "Myeong-dong",
+          "price": 130,
+          "type_note": "typical price"
+        },
+        {
+          "name": "Hanok stay in Bukchon",
+          "neighborhood": "Bukchon",
+          "price": 230,
+          "type_note": "typical price"
+        }
+      ],
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Royal Seoul",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:30 AM",
+              "activity": "Gyeongbokgung Palace",
+              "detail": "The changing of the guard ceremony"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Bukchon Hanok Village",
+              "detail": "Traditional houses on a hillside"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Gwangjang Market",
+              "detail": "Bindaetteok and other street food"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "title": "Views & Shopping",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:30 AM",
+              "activity": "Changdeokgung & Secret Garden",
+              "detail": "Garden visits are by guided tour"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Insadong",
+              "detail": "Tea houses, crafts and galleries"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "N Seoul Tower",
+              "detail": "Night view from Namsan"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "title": "Modern Seoul",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:30 AM",
+              "activity": "Bongeunsa Temple",
+              "detail": "A quiet temple among Gangnam towers"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Hongdae",
+              "detail": "Buskers, cafés and small shops"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Hangang river park",
+              "detail": "Picnic by the water at night"
+            }
+          ]
+        }
+      ],
+      "currency": {
+        "name": "South Korean Won",
+        "code": "KRW",
+        "symbol": "₩",
+        "daily_budget": {
+          "min": 90000,
+          "max": 210000,
+          "note": "per person / day, mid-range travel"
+        }
+      }
+    },
+    {
+      "id": "marrakech",
+      "city": "Marrakech",
+      "country": "Morocco",
+      "name": "Marrakech, Morocco",
+      "region": "Marrakesh-Safi, Morocco",
+      "descriptor": "Souks · Riads · Atlas Mountains",
+      "vibes": [
+        "cultural",
+        "food"
+      ],
+      "related_vibes": [
+        "romantic",
+        "nature"
+      ],
+      "best_seasons": [
+        "spring",
+        "autumn"
+      ],
+      "budget_fit": [
+        1,
+        2
+      ],
+      "base_score": 89,
+      "date_windows": {
+        "spring": {
+          "range": "Apr 03 – Apr 10",
+          "note": "7 days · Gardens in bloom",
+          "weather": "Warm 25°C days, cool evenings",
+          "reason": "Best weather · 8.8/10 experience score",
+          "context": "gardens in bloom, warm 25°C days, cool evenings"
+        },
+        "summer": {
+          "range": "Jul 10 – Jul 17",
+          "note": "7 days · Very hot season",
+          "weather": "Hot 37°C days, dry air",
+          "reason": "Too hot at midday · 6.9/10 experience score",
+          "context": "hot 37°C days, dry air, pool afternoons"
+        },
+        "autumn": {
+          "range": "Oct 16 – Oct 23",
+          "note": "7 days · Pleasant autumn",
+          "weather": "Warm 28°C days, cool evenings",
+          "reason": "Great for day trips · 8.7/10 experience score",
+          "context": "warm 28°C days, cool evenings, clear mountain views"
+        },
+        "winter": {
+          "range": "Jan 23 – Jan 30",
+          "note": "7 days · Mild winter sun",
+          "weather": "Mild 18°C days, cool evenings",
+          "reason": "Snow on the Atlas · 8.1/10 experience score",
+          "context": "mild 18°C days, cool evenings, snow-capped Atlas"
+        },
+        "flexible": {
+          "range": "Apr 03 – Apr 10",
+          "note": "7 days · Gardens in bloom",
+          "weather": "Warm 25°C days, cool evenings",
+          "reason": "Best weather · 8.8/10 experience score",
+          "context": "gardens in bloom, warm 25°C days, cool evenings"
+        }
+      },
+      "hotels": [
+        {
+          "name": "Small riad in the Medina",
+          "neighborhood": "Medina",
+          "price": 50,
+          "type_note": "typical price"
+        },
+        {
+          "name": "Garden riad near Bahia Palace",
+          "neighborhood": "Mellah",
+          "price": 110,
+          "type_note": "typical price"
+        },
+        {
+          "name": "Resort in the Palmeraie",
+          "neighborhood": "Palmeraie",
+          "price": 260,
+          "type_note": "typical price"
+        }
+      ],
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "The Medina",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:30 AM",
+              "activity": "Bahia Palace",
+              "detail": "Painted ceilings and quiet courtyards"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Souks of the Medina",
+              "detail": "Leather, lamps, spices and carpets"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Jemaa el-Fnaa",
+              "detail": "Food stalls and storytellers at dusk"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "title": "Gardens & Palaces",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:30 AM",
+              "activity": "Jardin Majorelle",
+              "detail": "The famous blue villa and cactus garden"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Ben Youssef Madrasa",
+              "detail": "Carved cedar and tilework"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Hammam evening",
+              "detail": "A traditional steam bath and scrub"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "title": "Atlas Day Trip",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:30 AM",
+              "activity": "Ourika Valley",
+              "detail": "Berber villages in the foothills"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Setti Fatma waterfalls",
+              "detail": "Short uphill walk, good shoes needed"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Rooftop tagine dinner",
+              "detail": "Koutoubia minaret in the background"
+            }
+          ]
+        }
+      ],
+      "currency": {
+        "name": "Moroccan Dirham",
+        "code": "MAD",
+        "symbol": "DH ",
+        "daily_budget": {
+          "min": 500,
+          "max": 1300,
+          "note": "per person / day, mid-range travel"
+        }
+      }
+    },
+    {
+      "id": "dubai",
+      "city": "Dubai",
+      "country": "United Arab Emirates",
+      "name": "Dubai, United Arab Emirates",
+      "region": "Dubai, United Arab Emirates",
+      "descriptor": "Skyscrapers · Desert · Beaches",
+      "vibes": [
+        "family",
+        "relaxing"
+      ],
+      "related_vibes": [
+        "nightlife",
+        "food"
+      ],
+      "best_seasons": [
+        "winter",
+        "spring"
+      ],
+      "budget_fit": [
+        2,
+        3
+      ],
+      "base_score": 88,
+      "date_windows": {
+        "spring": {
+          "range": "Mar 06 – Mar 13",
+          "note": "7 days · Last mild weeks",
+          "weather": "Warm 28°C days",
+          "reason": "Beach weather · 8.5/10 experience score",
+          "context": "beach weather, warm 28°C days, outdoor markets"
+        },
+        "summer": {
+          "range": "Jul 10 – Jul 17",
+          "note": "7 days · Indoor season",
+          "weather": "Hot 41°C days, humid",
+          "reason": "Extreme heat · 6.3/10 experience score",
+          "context": "hot 41°C days, humid air, malls and indoor parks"
+        },
+        "autumn": {
+          "range": "Nov 13 – Nov 20",
+          "note": "7 days · Outdoor season begins",
+          "weather": "Warm 30°C days",
+          "reason": "Terraces reopen · 8.6/10 experience score",
+          "context": "outdoor season begins, warm 30°C days, warm sea"
+        },
+        "winter": {
+          "range": "Jan 23 – Jan 30",
+          "note": "7 days · Best weather of the year",
+          "weather": "Pleasant 24°C days",
+          "reason": "Peak season · 8.9/10 experience score",
+          "context": "pleasant 24°C days, warm enough to swim, desert trips"
+        },
+        "flexible": {
+          "range": "Jan 23 – Jan 30",
+          "note": "7 days · Best weather of the year",
+          "weather": "Pleasant 24°C days",
+          "reason": "Peak season · 8.9/10 experience score",
+          "context": "pleasant 24°C days, warm enough to swim, desert trips"
+        }
+      },
+      "hotels": [
+        {
+          "name": "Hotel in Deira",
+          "neighborhood": "Deira",
+          "price": 80,
+          "type_note": "typical price"
+        },
+        {
+          "name": "Apartment hotel in Dubai Marina",
+          "neighborhood": "Dubai Marina",
+          "price": 170,
+          "type_note": "typical price"
+        },
+        {
+          "name": "Beach resort in Jumeirah",
+          "neighborhood": "Jumeirah",
+          "price": 380,
+          "type_note": "typical price"
+        }
+      ],
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Downtown",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:30 AM",
+              "activity": "Burj Khalifa observation deck",
+              "detail": "Book a time slot in advance"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Dubai Mall & Aquarium",
+              "detail": "A huge aquarium inside the mall"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Dubai Fountain",
+              "detail": "Evening water shows"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "title": "Old Dubai",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:30 AM",
+              "activity": "Al Fahidi Historical District",
+              "detail": "Wind towers and small museums"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Gold & Spice Souks",
+              "detail": "Cross the creek on a wooden abra"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Desert safari",
+              "detail": "Dunes at sunset and dinner in a camp"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "title": "Beaches & the Palm",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:30 AM",
+              "activity": "Kite Beach",
+              "detail": "Swimming with a view of Burj Al Arab"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Palm Jumeirah",
+              "detail": "Monorail and viewpoint over the palm"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Dubai Marina walk",
+              "detail": "Restaurants along the water"
+            }
+          ]
+        }
+      ],
+      "currency": {
+        "name": "UAE Dirham",
+        "code": "AED",
+        "symbol": "AED ",
+        "daily_budget": {
+          "min": 300,
+          "max": 750,
+          "note": "per person / day, mid-range travel"
+        }
+      }
+    },
+    {
+      "id": "cairo",
+      "city": "Cairo",
+      "country": "Egypt",
+      "name": "Cairo, Egypt",
+      "region": "Greater Cairo, Egypt",
+      "descriptor": "Pyramids · Nile · Bazaars",
+      "vibes": [
+        "cultural"
+      ],
+      "related_vibes": [
+        "food",
+        "family"
+      ],
+      "best_seasons": [
+        "winter",
+        "spring",
+        "autumn"
+      ],
+      "budget_fit": [
+        1,
+        2
+      ],
+      "base_score": 89,
+      "date_windows": {
+        "spring": {
+          "range": "Mar 06 – Mar 13",
+          "note": "7 days · Before the heat",
+          "weather": "Warm 24°C days",
+          "reason": "Good for the pyramids · 8.5/10 experience score",
+          "context": "warm 24°C days, clear mornings, before the heat"
+        },
+        "summer": {
+          "range": "Jul 10 – Jul 17",
+          "note": "7 days · Very hot season",
+          "weather": "Hot 35°C days, dry air",
+          "reason": "Very hot outdoors · 6.8/10 experience score",
+          "context": "hot 35°C days, dry air, late evenings"
+        },
+        "autumn": {
+          "range": "Nov 06 – Nov 13",
+          "note": "7 days · Comfortable autumn",
+          "weather": "Warm 26°C days",
+          "reason": "Comfortable sightseeing · 8.7/10 experience score",
+          "context": "warm 26°C days, soft light, comfortable sightseeing"
+        },
+        "winter": {
+          "range": "Jan 23 – Jan 30",
+          "note": "7 days · High season",
+          "weather": "Mild 19°C days, cool evenings",
+          "reason": "Best walking weather · 8.8/10 experience score",
+          "context": "mild 19°C days, cool evenings, best walking weather"
+        },
+        "flexible": {
+          "range": "Nov 06 – Nov 13",
+          "note": "7 days · Comfortable autumn",
+          "weather": "Warm 26°C days",
+          "reason": "Comfortable sightseeing · 8.7/10 experience score",
+          "context": "warm 26°C days, soft light, comfortable sightseeing"
+        }
+      },
+      "hotels": [
+        {
+          "name": "Guesthouse in Downtown",
+          "neighborhood": "Downtown",
+          "price": 35,
+          "type_note": "typical price"
+        },
+        {
+          "name": "Pyramid-view hotel in Giza",
+          "neighborhood": "Giza",
+          "price": 85,
+          "type_note": "typical price"
+        },
+        {
+          "name": "Nile-side hotel in Garden City",
+          "neighborhood": "Garden City",
+          "price": 190,
+          "type_note": "typical price"
+        }
+      ],
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Giza",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:30 AM",
+              "activity": "Pyramids of Giza",
+              "detail": "Arrive at opening time"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Great Sphinx",
+              "detail": "Beside the valley temple of Khafre"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Nile felucca ride",
+              "detail": "A sailing boat at sunset"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "title": "Museums & Bazaar",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:30 AM",
+              "activity": "Egyptian Museum",
+              "detail": "Statues and treasures on Tahrir Square"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Khan el-Khalili bazaar",
+              "detail": "Lanterns, spices and copper"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Al-Muizz Street",
+              "detail": "Lit-up medieval Cairo"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "title": "Saqqara & Old Cairo",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:30 AM",
+              "activity": "Step Pyramid of Saqqara",
+              "detail": "The oldest pyramid in Egypt"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Coptic Cairo & Hanging Church",
+              "detail": "The oldest Christian quarter"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Koshari dinner",
+              "detail": "Egypt's favourite street dish"
+            }
+          ]
+        }
+      ],
+      "currency": {
+        "name": "Egyptian Pound",
+        "code": "EGP",
+        "symbol": "E£",
+        "daily_budget": {
+          "min": 1200,
+          "max": 3200,
+          "note": "per person / day, mid-range travel"
+        }
+      }
+    },
+    {
+      "id": "new-york",
+      "city": "New York City",
+      "country": "United States",
+      "name": "New York City, United States",
+      "region": "New York, United States",
+      "descriptor": "Skyline · Museums · Broadway",
+      "vibes": [
+        "nightlife",
+        "food",
+        "cultural"
+      ],
+      "related_vibes": [
+        "family",
+        "romantic"
+      ],
+      "best_seasons": [
+        "spring",
+        "autumn"
+      ],
+      "budget_fit": [
+        3
+      ],
+      "base_score": 92,
+      "date_windows": {
+        "spring": {
+          "range": "May 08 – May 15",
+          "note": "7 days · Central Park in bloom",
+          "weather": "Mild 21°C days",
+          "reason": "Best walking weather · 8.8/10 experience score",
+          "context": "Central Park in bloom, mild 21°C days, rooftop season"
+        },
+        "summer": {
+          "range": "Jul 10 – Jul 17",
+          "note": "7 days · Outdoor events",
+          "weather": "Hot 29°C days, humid",
+          "reason": "Humid and busy · 7.9/10 experience score",
+          "context": "free outdoor events, hot 29°C days, humid evenings"
+        },
+        "autumn": {
+          "range": "Oct 09 – Oct 16",
+          "note": "7 days · Autumn colours",
+          "weather": "Crisp 18°C days",
+          "reason": "Clear skies · 9.0/10 experience score",
+          "context": "autumn colours, crisp 18°C days, clear skies"
+        },
+        "winter": {
+          "range": "Dec 04 – Dec 11",
+          "note": "7 days · Holiday lights",
+          "weather": "Cold 6°C days",
+          "reason": "Festive but pricey · 8.4/10 experience score",
+          "context": "holiday lights, cold 6°C days, ice rinks"
+        },
+        "flexible": {
+          "range": "Oct 09 – Oct 16",
+          "note": "7 days · Autumn colours",
+          "weather": "Crisp 18°C days",
+          "reason": "Clear skies · 9.0/10 experience score",
+          "context": "autumn colours, crisp 18°C days, clear skies"
+        }
+      },
+      "hotels": [
+        {
+          "name": "Hotel in Long Island City",
+          "neighborhood": "Queens",
+          "price": 160,
+          "type_note": "typical price"
+        },
+        {
+          "name": "Hotel in Midtown",
+          "neighborhood": "Midtown",
+          "price": 270,
+          "type_note": "typical price"
+        },
+        {
+          "name": "Boutique hotel in SoHo",
+          "neighborhood": "SoHo",
+          "price": 450,
+          "type_note": "typical price"
+        }
+      ],
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Lower Manhattan",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:30 AM",
+              "activity": "Statue of Liberty & Ellis Island",
+              "detail": "Ferry from Battery Park, book early"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "9/11 Memorial",
+              "detail": "Reflecting pools and museum"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Brooklyn Bridge walk",
+              "detail": "Walk towards Manhattan at sunset"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "title": "Midtown",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:30 AM",
+              "activity": "Empire State Building",
+              "detail": "Views from the 86th floor"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Times Square & Bryant Park",
+              "detail": "Neon signs and a green break"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Broadway show",
+              "detail": "Look for same-day discount tickets"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "title": "Park & Museums",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:30 AM",
+              "activity": "Central Park",
+              "detail": "Bethesda Terrace and Bow Bridge"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Metropolitan Museum of Art",
+              "detail": "Pick two or three wings"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "The High Line & Chelsea",
+              "detail": "An elevated park and galleries"
+            }
+          ]
+        }
+      ],
+      "currency": {
+        "name": "US Dollar",
+        "code": "USD",
+        "symbol": "$",
+        "daily_budget": {
+          "min": 130,
+          "max": 320,
+          "note": "per person / day, mid-range travel"
+        }
+      }
+    },
+    {
+      "id": "interlaken",
+      "city": "Interlaken",
+      "country": "Switzerland",
+      "name": "Interlaken, Switzerland",
+      "region": "Bernese Oberland, Switzerland",
+      "descriptor": "Alps · Lakes · Mountain Trains",
+      "vibes": [
+        "nature",
+        "romantic"
+      ],
+      "related_vibes": [
+        "family",
+        "relaxing"
+      ],
+      "best_seasons": [
+        "summer",
+        "winter"
+      ],
+      "budget_fit": [
+        3
+      ],
+      "base_score": 88,
+      "date_windows": {
+        "spring": {
+          "range": "May 15 – May 22",
+          "note": "7 days · Waterfalls at their strongest",
+          "weather": "Mild 18°C days, rainy spells",
+          "reason": "Quiet, some trails closed · 7.9/10 experience score",
+          "context": "strong waterfalls, mild 18°C days, rainy spells"
+        },
+        "summer": {
+          "range": "Jul 10 – Jul 17",
+          "note": "7 days · Hiking season",
+          "weather": "Warm 24°C days, cool evenings",
+          "reason": "All trails open · 9.1/10 experience score",
+          "context": "all trails open, warm 24°C days, cool evenings"
+        },
+        "autumn": {
+          "range": "Sep 18 – Sep 25",
+          "note": "7 days · Clear mountain views",
+          "weather": "Mild 18°C days",
+          "reason": "Fewer hikers · 8.6/10 experience score",
+          "context": "clear mountain views, mild 18°C days, fewer hikers"
+        },
+        "winter": {
+          "range": "Jan 23 – Jan 30",
+          "note": "7 days · Ski season",
+          "weather": "Cold 2°C days, snow in the mountains",
+          "reason": "Good for skiing · 8.7/10 experience score",
+          "context": "ski season, cold 2°C days, snow in the mountains"
+        },
+        "flexible": {
+          "range": "Jul 10 – Jul 17",
+          "note": "7 days · Hiking season",
+          "weather": "Warm 24°C days, cool evenings",
+          "reason": "All trails open · 9.1/10 experience score",
+          "context": "all trails open, warm 24°C days, cool evenings"
+        }
+      },
+      "hotels": [
+        {
+          "name": "Hostel or guesthouse in Matten",
+          "neighborhood": "Matten",
+          "price": 110,
+          "type_note": "typical price"
+        },
+        {
+          "name": "Hotel near Interlaken West",
+          "neighborhood": "Interlaken",
+          "price": 200,
+          "type_note": "typical price"
+        },
+        {
+          "name": "Mountain hotel in Grindelwald",
+          "neighborhood": "Grindelwald",
+          "price": 360,
+          "type_note": "typical price"
+        }
+      ],
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Jungfrau Region",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:30 AM",
+              "activity": "Jungfraujoch",
+              "detail": "The highest railway station in Europe"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Kleine Scheidegg",
+              "detail": "Views of the Eiger north face"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Cheese fondue dinner",
+              "detail": "A Swiss classic after the mountain"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "title": "Lauterbrunnen",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:30 AM",
+              "activity": "Staubbach & Trümmelbach Falls",
+              "detail": "Waterfalls in a glacier valley"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Mürren village",
+              "detail": "A car-free village on a cliff"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Harder Kulm",
+              "detail": "Sunset over both lakes"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "title": "Lakes",
+          "blocks": [
+            {
+              "period": "MORNING",
+              "time": "09:30 AM",
+              "activity": "Lake Brienz boat trip",
+              "detail": "Bright turquoise glacier water"
+            },
+            {
+              "period": "AFTERNOON",
+              "time": "02:00 PM",
+              "activity": "Oeschinensee or Lake Thun",
+              "detail": "Swimming, rowing or a castle visit"
+            },
+            {
+              "period": "EVENING",
+              "time": "07:00 PM",
+              "activity": "Höhematte park",
+              "detail": "Watch paragliders land"
+            }
+          ]
+        }
+      ],
+      "currency": {
+        "name": "Swiss Franc",
+        "code": "CHF",
+        "symbol": "CHF ",
+        "daily_budget": {
+          "min": 110,
+          "max": 260,
+          "note": "per person / day, mid-range travel"
+        }
+      }
     }
   ]
 }

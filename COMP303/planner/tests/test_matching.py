@@ -8,7 +8,7 @@ class MatchingTests(OfflineTestCase):
     def test_ranking_functions_still_rank_istanbul_first_for_cultural_spring(self):
         ranked, count = views.pick_destinations("cultural", 2, "spring", "any", "any")
         self.assertEqual(ranked[0]["id"], "istanbul")
-        self.assertEqual(count, 20)
+        self.assertEqual(count, 30)
 
     def test_travel_style_decides_the_winner(self):
         # Tokyo also fits summer and $$ and has a higher base score, so only
@@ -47,7 +47,7 @@ class MatchingTests(OfflineTestCase):
         totals = [d["trip_total"]["total_usd"] for d in cards]
         self.assertEqual(totals, sorted(totals))
         self.assertTrue(all(d["budget_check"]["fits"] for d in cards))
-        self.assertLess(response.context["match_count"], 20)
+        self.assertLess(response.context["match_count"], 30)
 
     def test_fits_filter_needs_a_budget(self):
         response = self.client.get("/?fits=1")

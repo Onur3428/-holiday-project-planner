@@ -78,6 +78,14 @@ USD_RATES = {
     "HUF": 370.0,
     "ISK": 138.0,
     "IDR": 16000.0,
+    "CHF": 0.81,
+    "KRW": 1430.0,
+    # Not in the European Central Bank list, so these stay fixed:
+    "AED": 3.67,  # pegged to the US dollar
+    "BAM": 1.70,  # pegged to the euro (1.956 per EUR)
+    "EGP": 48.0,
+    "GEL": 2.7,
+    "MAD": 9.2,
 }
 
 CURRENCY_INFO = {
@@ -96,6 +104,13 @@ CURRENCY_INFO = {
     "HUF": {"name": "Hungarian Forint", "symbol": "Ft "},
     "ISK": {"name": "Icelandic Króna", "symbol": "kr "},
     "IDR": {"name": "Indonesian Rupiah", "symbol": "Rp "},
+    "CHF": {"name": "Swiss Franc", "symbol": "CHF "},
+    "KRW": {"name": "South Korean Won", "symbol": "₩"},
+    "AED": {"name": "UAE Dirham", "symbol": "AED "},
+    "BAM": {"name": "Convertible Mark", "symbol": "KM "},
+    "EGP": {"name": "Egyptian Pound", "symbol": "E£"},
+    "GEL": {"name": "Georgian Lari", "symbol": "₾"},
+    "MAD": {"name": "Moroccan Dirham", "symbol": "DH "},
 }
 
 # Local currency of each country (keys as normalised by _country_key).
@@ -123,6 +138,14 @@ COUNTRY_CURRENCY = {
     "hungary": "HUF",
     "iceland": "ISK",
     "indonesia": "IDR",
+    "austria": "EUR",
+    "switzerland": "CHF",
+    "south korea": "KRW",
+    "united arab emirates": "AED",
+    "bosnia and herzegovina": "BAM",
+    "egypt": "EGP",
+    "georgia": "GEL",
+    "morocco": "MAD",
 }
 
 # Official country names (as in Furkan's data source) -> the short form.

@@ -75,6 +75,16 @@ CITY_COORDINATES = {
     "santorini": (36.42, 25.43),
     "ubud-bali": (-8.51, 115.26),
     "reykjavik": (64.15, -21.94),
+    "vienna": (48.21, 16.37),
+    "athens": (37.98, 23.73),
+    "sarajevo": (43.86, 18.41),
+    "tbilisi": (41.72, 44.79),
+    "seoul": (37.57, 126.98),
+    "marrakech": (31.63, -7.99),
+    "dubai": (25.20, 55.27),
+    "cairo": (30.04, 31.24),
+    "new-york": (40.71, -74.01),
+    "interlaken": (46.69, 7.86),
 }
 
 # WMO weather codes used by Open-Meteo -> (icon, description)

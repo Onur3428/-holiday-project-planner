@@ -1,0 +1,54 @@
+{% load i18n %}
+<fieldset class="quiz-step history-step" id="history">
+  <legend class="step-label"><span class="step-number">6</span> {% translate "Have you been abroad before?" %} <span class="step-optional">{% translate "optional" %}</span></legend>
+  <div class="option-row">
+    <input class="option-input" type="radio" id="been-skip" name="been" value="" {% if not history.been %}checked{% endif %} />
+    <label class="option" for="been-skip">{% translate "Skip" %}</label>
+    <input class="option-input" type="radio" id="been-yes" name="been" value="yes" {% if history.been == "yes" %}checked{% endif %} />
+    <label class="option" for="been-yes">{% translate "Yes" %}</label>
+    <input class="option-input" type="radio" id="been-no" name="been" value="no" {% if history.been == "no" %}checked{% endif %} />
+    <label class="option" for="been-no">{% translate "No, this is my first trip" %}</label>
+  </div>
+
+  <div class="history-details">
+    <div class="filter-row">
+      <div class="select-field">
+        <label for="home-country">{% translate "Where do you live?" %}</label>
+        <select id="home-country" name="home">
+          <option value="">{% translate "Another country / prefer not to say" %}</option>
+          {% for country in history_countries %}<option value="{{ country }}" {% if country == history_home %}selected{% endif %}>{{ country }}</option>{% endfor %}
+        </select>
+      </div>
+      <label class="history-hide"><input type="checkbox" name="abroad" value="1" {% if history.abroad or not history.been %}checked{% endif %} /> {% translate "Only show cities abroad" %}</label>
+      <p class="form-hint">{% translate "Cities in your own country do not count as trips abroad. Your answers stay in a cookie in this browser and are never part of a link you share." %}</p>
+    </div>
+
+    <div class="history-visited">
+      <p class="history-question">{% translate "Tick the cities you have visited and say how they were" %}</p>
+      {% for region, cities in history_groups %}
+      <div class="history-region" role="group" aria-label="{{ region }}">
+        <p class="history-region-name">{{ region }}</p>
+        <div class="history-cities">
+          {% for item in cities %}
+          <div class="history-city">
+            <label><input type="checkbox" name="visited" value="{{ item.id }}" {% if item.feeling %}checked{% endif %} /> {{ item.city }} <small>{{ item.country }}</small></label>
+            <select name="feeling-{{ item.id }}" aria-label="{% blocktranslate with city=item.city %}How was {{ city }}?{% endblocktranslate %}">
+              {% for key, label in history_feelings %}<option value="{{ key }}" {% if key == item.feeling %}selected{% endif %}>{{ label }}</option>{% endfor %}
+            </select>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+
+      <p class="history-question">{% translate "What are you in the mood for?" %}</p>
+      <div class="option-row">
+        {% for key, label in history_moods %}
+        <input class="option-input" type="radio" id="mood-{{ key }}" name="mood" value="{{ key }}" {% if history.mood == key %}checked{% endif %} />
+        <label class="option" for="mood-{{ key }}">{{ label }}</label>
+        {% endfor %}
+      </div>
+      <label class="history-hide"><input type="checkbox" name="hide" value="1" {% if history.hide %}checked{% endif %} /> {% translate "Do not show places I have already been" %}</label>
+    </div>
+  </div>
+</fieldset>

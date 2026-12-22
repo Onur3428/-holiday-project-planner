@@ -10,7 +10,7 @@ def destination(dest_id):
 class IntegrationTests(OfflineTestCase):
     def test_json_and_database_cities_are_combined(self):
         ids = [d["id"] for d in views.load_destinations()]
-        self.assertEqual(len(ids), 20)  # 12 + 6 curated extra + 2 database-only
+        self.assertEqual(len(ids), 30)  # 12 + 16 curated extra + 2 database-only
         self.assertIn("amsterdam", ids)
         self.assertIn("barcelona", ids)
         self.assertIn("db_info", destination("istanbul"))

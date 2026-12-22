@@ -62,7 +62,12 @@ def set_theme(request):
 
 
 def _safe_next(request):
-    next_url = request.GET.get("next") or "/"
+    return safe_url(request, request.GET.get("next"))
+
+
+def safe_url(request, next_url):
+    """next_url if it is a page on this site, otherwise the home page."""
+    next_url = next_url or "/"
     if not url_has_allowed_host_and_scheme(
         next_url, allowed_hosts={request.get_host()}, require_https=request.is_secure()
     ):

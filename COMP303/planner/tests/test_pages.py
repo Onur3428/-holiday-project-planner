@@ -33,10 +33,10 @@ class PagesLoadTests(OfflineTestCase):
             with self.subTest(page=page):
                 self.assertEqual(self.client.get(page).status_code, 404)
 
-    def test_home_shows_six_results_of_twenty(self):
+    def test_home_shows_six_results_of_thirty(self):
         response = self.client.get("/?vibe=cultural&budget=2&season=spring")
         self.assertEqual(len(response.context["destinations"]), 6)
-        self.assertEqual(response.context["match_count"], 20)
+        self.assertEqual(response.context["match_count"], 30)
 
     def test_back_link_keeps_filters(self):
         html = self.client.get(
@@ -48,7 +48,9 @@ class PagesLoadTests(OfflineTestCase):
 class ExtraDestinationTests(OfflineTestCase):
     def test_curated_extra_cities_load_with_full_plans(self):
         from planner import views
-        extra = {"prague", "budapest", "dubrovnik", "santorini", "ubud-bali", "reykjavik"}
+        extra = {"prague", "budapest", "dubrovnik", "santorini", "ubud-bali", "reykjavik",
+                 "vienna", "athens", "sarajevo", "tbilisi", "seoul", "marrakech", "dubai", "cairo",
+                 "new-york", "interlaken"}
         cities = {d["id"]: d for d in views.load_destinations()}
         self.assertTrue(extra <= set(cities))
         for dest_id in extra:
@@ -63,4 +65,4 @@ class ExtraDestinationTests(OfflineTestCase):
         ranked, _ = views.pick_destinations("nature", 3, "winter", "any", "any")
         self.assertIn("reykjavik", [d["id"] for d in ranked])
         ranked, _ = views.pick_destinations("romantic", 3, "autumn", "EUR", "Greece")
-        self.assertEqual([d["id"] for d in ranked], ["santorini"])
+        self.assertEqual([d["id"] for d in ranked], ["santorini", "athens"])

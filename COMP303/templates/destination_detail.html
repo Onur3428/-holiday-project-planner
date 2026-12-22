@@ -43,8 +43,25 @@
       {% for label in destination.destination_vibe_labels %}
         <span class="tag{% if label == destination.vibe_label %} tag-teal{% endif %}">{{ label }}</span>
       {% endfor %}
+      {% if destination.history_note.visited %}
+        <span class="tag tag-visited">📍 {% translate "You've been here" %} · {{ destination.history_note.visited }}</span>
+      {% elif destination.history_note.home %}
+        <span class="tag">🏠 {% translate "In your home country" %}</span>
+      {% endif %}
       <a class="tag tag-link" href="{{ destination.map_url }}" target="_blank" rel="noopener">📍 {% translate "View on map" %}</a>
     </div>
+    {% if destination.history_note.reason %}<p class="history-reason">🧭 {{ destination.history_note.reason }}</p>{% endif %}
+    {% if not destination.history_note.home %}
+    <form class="visited-form" id="visited" method="post" action="{% url 'mark_visited' destination.id %}">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.get_full_path }}#visited" />
+      <span>{% translate "Have you been here?" %}</span>
+      {% for key, label in history_feelings %}
+      <button class="tag{% if key == visited_feeling %} tag-teal{% endif %}" type="submit" name="feeling" value="{{ key }}" aria-pressed="{% if key == visited_feeling %}true{% else %}false{% endif %}">{{ label }}</button>
+      {% endfor %}
+      {% if visited_feeling %}<button class="link-button" type="submit" name="feeling" value="">{% translate "Remove" %}</button>{% endif %}
+    </form>
+    {% endif %}
   </div>
 
   <div class="detail-info-grid">
