@@ -42,4 +42,4 @@ How the pieces fit together:
 - `COMP303/locale/tr/` — Turkish translation of the interface (EN/TR button in the header).
   After changing interface text: `python manage.py makemessages -l tr`, translate the new
   lines in `django.po`, then `python manage.py compilemessages` (needs GNU gettext).
-- `frontend/` (React starter) and `db_backend/` (FastAPI, on the `furkan` branch) are not used by the website.
+- `db_backend/` — Furkan's database scripts (`seed.py`) and FastAPI code; the website does not run this code.
